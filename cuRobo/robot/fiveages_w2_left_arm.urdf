@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<!-- FiveAges W2 left arm kinematic URDF for cuRobo (FK-aligned with MuJoCo). -->
+<robot name="fiveages_w2_left_arm">
+  <link name="left_base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+  <link name="left_link1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+  <joint name="left_joint1" type="revolute">
+    <origin xyz="0.00000000 0.00000000 0.17450000" rpy="0.00000000 0.00000000 0.00000000"/>
+    <parent link="left_base_link"/>
+    <child link="left_link1"/>
+    <axis xyz="0.00000000 0.00000000 1.00000000"/>
+    <limit lower="-3.10668607" upper="3.10668607" effort="100" velocity="2.0"/>
+  </joint>
+  <link name="left_link2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+  <joint name="left_joint2" type="revolute">
+    <origin xyz="0.00000000 0.00000000 0.00000000" rpy="1.57079633 0.00000000 0.00000000"/>
+    <parent link="left_link1"/>
+    <child link="left_link2"/>
+    <axis xyz="0.00000000 0.00000000 1.00000000"/>
+    <limit lower="-2.05948852" upper="2.05948852" effort="100" velocity="2.0"/>
+  </joint>
+  <link name="left_link3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+  <joint name="left_joint3" type="revolute">
+    <origin xyz="0.00000000 0.28700000 0.00000000" rpy="-1.57079633 0.00000000 0.00000000"/>
+    <parent link="left_link2"/>
+    <child link="left_link3"/>
+    <axis xyz="0.00000000 0.00000000 1.00000000"/>
+    <limit lower="-2.93215314" upper="2.93215314" effort="100" velocity="2.0"/>
+  </joint>
+  <link name="left_link4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+  <joint name="left_joint4" type="revolute">
+    <origin xyz="0.01800000 0.00000000 0.00000000" rpy="-1.57079633 0.00000000 3.14159265"/>
+    <parent link="left_link3"/>
+    <child link="left_link4"/>
+    <axis xyz="0.00000000 0.00000000 1.00000000"/>
+    <limit lower="-2.49582083" upper="1.01229097" effort="100" velocity="2.0"/>
+  </joint>
+  <link name="left_link5">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+  <joint name="left_joint5" type="revolute">
+    <origin xyz="0.01800000 -0.31400000 0.00000000" rpy="-1.57079633 0.00000000 3.14159265"/>
+    <parent link="left_link4"/>
+    <child link="left_link5"/>
+    <axis xyz="0.00000000 0.00000000 1.00000000"/>
+    <limit lower="-2.93215314" upper="2.93215314" effort="100" velocity="2.0"/>
+  </joint>
+  <link name="left_link6">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+  <joint name="left_joint6" type="revolute">
+    <origin xyz="0.00000000 0.00000000 0.00000000" rpy="1.57079633 -1.57079633 0.00000000"/>
+    <parent link="left_link5"/>
+    <child link="left_link6"/>
+    <axis xyz="0.00000000 0.00000000 1.00000000"/>
+    <limit lower="-1.01229097" upper="1.01229097" effort="100" velocity="2.0"/>
+  </joint>
+  <link name="left_link7">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+  <joint name="left_joint7" type="revolute">
+    <origin xyz="0.00000000 0.00000000 0.00000000" rpy="1.57079633 -1.57079633 0.00000000"/>
+    <parent link="left_link6"/>
+    <child link="left_link7"/>
+    <axis xyz="0.00000000 0.00000000 1.00000000"/>
+    <limit lower="-1.36135682" upper="1.36135682" effort="100" velocity="2.0"/>
+  </joint>
+  <link name="left_tcp">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+  <joint name="left_tcp_fixed" type="fixed">
+    <origin xyz="0.00000000 -0.09500000 0.00000000" rpy="1.57079633 -1.57079633 0.00000000"/>
+    <parent link="left_link7"/>
+    <child link="left_tcp"/>
+  </joint>
+</robot>
