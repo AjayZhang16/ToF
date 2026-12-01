@@ -1,0 +1,14 @@
+# 轻量依赖提示。完整环境说明见仓库根目录：
+#   ../ENVIRONMENT.md
+#
+# 规划 / MPC / Hybrid / GlobalFirst：
+#   source ~/curobo/.venv/bin/activate
+#   （需已按官方安装 curobo + 匹配的 PyTorch/CUDA）
+#
+# 本仓库额外常用包（规划环境）：
+mujoco>=3.2
+viser>=0.2
+numpy
+scipy
+trimesh
+yourdfpy

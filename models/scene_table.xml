@@ -1,0 +1,82 @@
+<!-- 右手前方抓取桌场景：仅桌子绕地面法向（+Z）+90°；水杯/障碍保持原世界位姿。
+     也可用运行时注入：python ... --scene table
+-->
+<mujoco model="FiveAges_W2_table">
+  <include file="scene.xml"/>
+
+  <worldbody>
+    <body name="grasp_table" pos="0.50 -0.55 0" quat="0.70710678 0 0 0.70710678">
+      <geom name="table_top" type="box" size="0.38 0.28 0.02" pos="0 0 1.08"
+            rgba="0.55 0.38 0.22 1" contype="1" conaffinity="1"/>
+      <geom name="table_leg_fl" type="box" size="0.025 0.025 0.52" pos="0.355 0.255 0.54"
+            rgba="0.35 0.25 0.15 1" contype="1" conaffinity="1"/>
+      <geom name="table_leg_fr" type="box" size="0.025 0.025 0.52" pos="0.355 -0.255 0.54"
+            rgba="0.35 0.25 0.15 1" contype="1" conaffinity="1"/>
+      <geom name="table_leg_bl" type="box" size="0.025 0.025 0.52" pos="-0.355 0.255 0.54"
+            rgba="0.35 0.25 0.15 1" contype="1" conaffinity="1"/>
+      <geom name="table_leg_br" type="box" size="0.025 0.025 0.52" pos="-0.355 -0.255 0.54"
+            rgba="0.35 0.25 0.15 1" contype="1" conaffinity="1"/>
+      <!-- 杯槽：子 body −90°Z 抵消桌子 +90°Z，世界朝向/位置与转桌前一致 -->
+      <body name="table_cup_slot_frame" pos="0 0 0" quat="0.70710678 0 0 -0.70710678">
+        <geom name="table_cup_slot_side_0" type="box" size="0.003 0.077 0.009"
+              pos="0.034 -0.06 1.109"
+              rgba="0.42 0.30 0.18 1" contype="1" conaffinity="1" friction="1.5 0.01 0.0001"/>
+        <geom name="table_cup_slot_side_1" type="box" size="0.003 0.077 0.009"
+              pos="-0.034 -0.06 1.109"
+              rgba="0.42 0.30 0.18 1" contype="1" conaffinity="1" friction="1.5 0.01 0.0001"/>
+        <geom name="table_cup_slot_end_0" type="box" size="0.038 0.003 0.009"
+              pos="0 0.011 1.109"
+              rgba="0.42 0.30 0.18 1" contype="1" conaffinity="1" friction="1.5 0.01 0.0001"/>
+        <geom name="table_cup_slot_end_1" type="box" size="0.038 0.003 0.009"
+              pos="0 -0.131 1.109"
+              rgba="0.42 0.30 0.18 1" contype="1" conaffinity="1" friction="1.5 0.01 0.0001"/>
+      </body>
+    </body>
+
+    <!-- 合并障碍：粉墙 + 蓝块沿 +Y 延长堵缝；同一 freejoint，不随桌子旋转 -->
+    <body name="table_obs_left" pos="0.511 -0.416 1.259" quat="0.70710678 -0.70710678 0 0">
+      <freejoint name="table_obs_left_free"/>
+      <geom name="table_obs_left_geom" type="box" size="0.20 0.15 0.02"
+            rgba="0.90 0.40 0.65 1" mass="1.4" contype="1" conaffinity="1"/>
+      <!-- 相对粉墙：RotX(180°)；local Z 加长堵上与粉墙的缝 -->
+      <geom name="table_obs_left_blue_geom" type="box" size="0.045 0.040 0.095"
+            pos="0.004 -0.100 -0.095" quat="0 1 0 0"
+            rgba="0.90 0.40 0.65 1" mass="0.5" contype="1" conaffinity="1"/>
+    </body>
+
+    <!-- 横放绕 X -90°，轴沿 +Y；不随桌子旋转 -->
+    <body name="cup" pos="0.50 -0.61 1.130" quat="0.70710678 -0.70710678 0 0">
+      <freejoint name="cup_free"/>
+      <geom name="cup_body" type="cylinder" size="0.028 0.065"
+            rgba="0.72 0.86 0.95 1" mass="0.12"
+            contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="cup_bottom" type="cylinder" size="0.0258 0.006" pos="0 0 -0.059"
+            rgba="0.55 0.70 0.82 1" mass="0.03"
+            contype="1" conaffinity="1"/>
+    </body>
+  </worldbody>
+
+  <!-- 手指运动学钉扎会挤飞杯子：关闭手-杯接触，抓取靠闩锁 -->
+  <contact>
+    <exclude body1="cup" body2="right_tcp"/>
+    <exclude body1="cup" body2="right_hand_flange"/>
+    <exclude body1="cup" body2="right_hand_hand_base"/>
+    <exclude body1="cup" body2="right_hand_thumb_metacarpals_base1"/>
+    <exclude body1="cup" body2="right_hand_thumb_metacarpals_base2"/>
+    <exclude body1="cup" body2="right_hand_thumb_metacarpals"/>
+    <exclude body1="cup" body2="right_hand_thumb_proximal"/>
+    <exclude body1="cup" body2="right_hand_thumb_distal"/>
+    <exclude body1="cup" body2="right_hand_index_proximal"/>
+    <exclude body1="cup" body2="right_hand_index_middle"/>
+    <exclude body1="cup" body2="right_hand_index_distal"/>
+    <exclude body1="cup" body2="right_hand_middle_proximal"/>
+    <exclude body1="cup" body2="right_hand_middle_middle"/>
+    <exclude body1="cup" body2="right_hand_middle_distal"/>
+    <exclude body1="cup" body2="right_hand_ring_proximal"/>
+    <exclude body1="cup" body2="right_hand_ring_middle"/>
+    <exclude body1="cup" body2="right_hand_ring_distal"/>
+    <exclude body1="cup" body2="right_hand_pinky_proximal"/>
+    <exclude body1="cup" body2="right_hand_pinky_middle"/>
+    <exclude body1="cup" body2="right_hand_pinky_distal"/>
+  </contact>
+</mujoco>

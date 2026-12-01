@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+*.log
+MUJOCO_LOG.TXT
+.DS_Store
+.idea/
+.vscode/
+*.npz
+*.npz.*
+.cache/
+
+# 本地开发笔记，不上传
+docs/
