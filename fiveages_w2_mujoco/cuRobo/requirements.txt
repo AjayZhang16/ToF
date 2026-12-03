@@ -1,0 +1,6 @@
+# 实时桥接（mujoco_w2）
+viser>=0.2
+numpy
+
+# 离线 Mesh.from_pointcloud / 规划：按官方安装 curobo
+# trimesh 一般随 curobo 带上

@@ -1,0 +1,3353 @@
+<?xml version="1.0" ?>
+<sdf version="1.11">
+  <world name="w2_world">
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <gravity>0 0 -9.8</gravity>
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name='fiveages_w2'>
+    <link name='base_footprint'>
+      <inertial>
+        <pose>0.00023489129820144651 -4.4972810656056958e-06 0.42581719354071468 0 0 0</pose>
+        <mass>7495.3229079365901</mass>
+        <inertia>
+          <ixx>1950.6551124622781</ixx>
+          <ixy>68.372739831847014</ixy>
+          <ixz>0.48473349491674411</ixz>
+          <iyy>1100.712988005205</iyy>
+          <iyz>-0.0096519606550903216</iyz>
+          <izz>1453.6932787552671</izz>
+        </inertia>
+      </inertial>
+      <collision name='base_footprint_fixed_joint_lump__chassis_base_collision'>
+        <pose>0 0 0.19 0 0 3.1415926535897931</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.29999999999999999 0.20000000000000001</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__chassis_base_collision_1'>
+        <pose>-2.388061258337339e-17 -0.19500000000000001 0.20000000000000001 0 0 3.1415926535897931</pose>
+        <geometry>
+          <box>
+            <size>0.66000000000000003 0.16 0.29999999999999999</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__chassis_base_collision_2'>
+        <pose>2.388061258337339e-17 0.19500000000000001 0.20000000000000001 0 0 3.1415926535897931</pose>
+        <geometry>
+          <box>
+            <size>0.66000000000000003 0.16 0.29999999999999999</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__fl_wheel_collision_3'>
+        <pose>0.23143653 0.213814 0.070000000000000007 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.045999999999999999</length>
+            <radius>0.070000000000000007</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__fr_wheel_collision_4'>
+        <pose>0.22856346999999999 -0.220946 0.070000000000000007 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.045999999999999999</length>
+            <radius>0.070000000000000007</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__rl_wheel_collision_5'>
+        <pose>-0.22856346999999999 0.220946 0.070000000000000007 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.045999999999999999</length>
+            <radius>0.070000000000000007</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__rr_wheel_collision_6'>
+        <pose>-0.23143653 -0.220946 0.070000000000000007 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.045999999999999999</length>
+            <radius>0.070000000000000007</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='base_footprint_fixed_joint_lump__chassis_base_visual'>
+        <pose>0 0 0.040000000000000001 0 0 3.1415926535897931</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/linkhou_s2/base_link.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__chassis_camera_visual_1'>
+        <pose>0.34379999999999999 0.00032027999999995792 0.19900000000000001 -1.5707963267948957 0 -1.570796326794897</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/sensor_models/share/sensor_models/meshes/linkhou/ds51.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__fl_lidar_visual_2'>
+        <pose>0.221633 0.200715 0.36507400000000001 -6.3803820690003886e-33 -0.26179938779914941 3.1415926535897931</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/sensor_models/share/sensor_models/meshes/robosense/airy.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__rr_lidar_visual_3'>
+        <pose>-0.221633 -0.200715 0.36507400000000001 -1.2760764138000777e-32 -0.26179938779914941 -2.4492935982947074e-16</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/sensor_models/share/sensor_models/meshes/robosense/airy.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__body_base_visual_4'>
+        <pose>0.10525 0 0.26950000000000002 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/body/base.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__fl_steer_visual_5'>
+        <pose>0.23072000000000001 0.21737999999999999 0.20599999999999999 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/linkhou_s2/steer_link.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__fl_wheel_visual_6'>
+        <pose>0.23143653 0.213814 0.070000000000000007 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/linkhou_s2/wheel.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__fr_steer_visual_7'>
+        <pose>0.22928000000000001 -0.21737999999999999 0.20599999999999999 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 -1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/linkhou_s2/steer_link.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__fr_wheel_visual_8'>
+        <pose>0.22856346999999999 -0.220946 0.070000000000000007 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 -1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/linkhou_s2/wheel.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__rl_steer_visual_9'>
+        <pose>-0.22928000000000001 0.21737999999999999 0.20599999999999999 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/linkhou_s2/steer_link.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__rl_wheel_visual_10'>
+        <pose>-0.22856346999999999 0.220946 0.070000000000000007 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/linkhou_s2/wheel.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__rr_steer_visual_11'>
+        <pose>-0.23072000000000001 -0.21737999999999999 0.20599999999999999 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 -1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/linkhou_s2/steer_link.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__rr_wheel_visual_12'>
+        <pose>-0.23143653 -0.220946 0.070000000000000007 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 -1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/linkhou_s2/wheel.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='body_joint1' type='revolute'>
+      <pose relative_to='base_footprint'>0.10525 0 0.26950000000000002 0 0 0</pose>
+      <parent>base_footprint</parent>
+      <child>body_link1</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.352633</lower>
+          <upper>0.56699999999999995</upper>
+          <effort>500</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='body_link1'>
+      <pose relative_to='body_joint1'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-5.2626908090047698e-05 -0.00054692708699355397 0.15984892680601701 0 0 0</pose>
+        <mass>5.6518910145446002</mass>
+        <inertia>
+          <ixx>0.129446325951384</ixx>
+          <ixy>8.5879941284060003e-06</ixy>
+          <ixz>9.3457090541350503e-06</ixz>
+          <iyy>0.118974430850637</iyy>
+          <iyz>0.000463913896532557</iyz>
+          <izz>0.0161870223281112</izz>
+        </inertia>
+      </inertial>
+      <collision name='body_link1_collision'>
+        <pose>0 0 0.17000000000000001 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.14999999999999999 0.14499999999999999 0.47999999999999998</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name='body_link1_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/body/link1.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='body_joint2' type='revolute'>
+      <pose relative_to='body_link1'>0 0 0.32200000000000001 0 0 0</pose>
+      <parent>body_link1</parent>
+      <child>body_link2</child>
+      <axis>
+        <xyz>0 -1 0</xyz>
+        <limit>
+          <lower>-2.6600000000000001</lower>
+          <upper>1.605</upper>
+          <effort>500</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='body_link2'>
+      <pose relative_to='body_joint2'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-5.06261699229071e-14 -1.0902390101819001e-13 0.17244890327291101 0 0 0</pose>
+        <mass>7.6108743790625999</mass>
+        <inertia>
+          <ixx>0.168898657844891</ixx>
+          <ixy>-7.6512678833428898e-08</ixy>
+          <ixz>-2.9991316538807797e-14</ixz>
+          <iyy>0.18958822290355401</iyy>
+          <iyz>-2.80537312130624e-15</iyz>
+          <izz>0.021854781519357901</izz>
+        </inertia>
+      </inertial>
+      <collision name='body_link2_collision'>
+        <pose>0 0 0.17999999999999999 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.16 0.20000000000000001 0.5</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name='body_link2_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/body/link2.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='body_joint3' type='revolute'>
+      <pose relative_to='body_link2'>0 0.0019 0.35499999999999998 0 0 0</pose>
+      <parent>body_link2</parent>
+      <child>body_link3</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.7450000000000001</lower>
+          <upper>1.7450000000000001</upper>
+          <effort>500</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='body_link3'>
+      <pose relative_to='body_joint3'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>2.2476523191539102e-06 -0.017843126813745998 0.019983785151855799 0 0 0</pose>
+        <mass>13.729331580436799</mass>
+        <inertia>
+          <ixx>0.038069141911399901</ixx>
+          <ixy>-6.9076843781302095e-08</ixy>
+          <ixz>3.8859663021313601e-06</ixz>
+          <iyy>0.044396080865277798</iyy>
+          <iyz>8.9791126412981206e-06</iyz>
+          <izz>0.033259312472522097</izz>
+        </inertia>
+      </inertial>
+      <collision name='body_link3_collision'>
+        <pose>0 0 0.032000000000000001 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.13 0.13 0.22</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name='body_link3_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/body/link3.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='body_joint4' type='revolute'>
+      <pose relative_to='body_link3'>-7.1612000000000005e-05 -0.0019 0.14330999999999999 0 0 0</pose>
+      <parent>body_link3</parent>
+      <child>body_link4</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>-3.1415926535897931</lower>
+          <upper>3.1415926535897931</upper>
+          <effort>500</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='body_link4'>
+      <pose relative_to='body_joint4'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.01366764483608441 0.002374115529805417 0.29118054298733331 0 0 0</pose>
+        <mass>26.1370394325596</mass>
+        <inertia>
+          <ixx>0.42068143883190823</ixx>
+          <ixy>0.00017209070245165261</ixy>
+          <ixz>-0.005560843540233007</ixz>
+          <iyy>0.30462105948868867</iyy>
+          <iyz>0.001147302066816569</iyz>
+          <izz>0.16430717166316711</izz>
+        </inertia>
+      </inertial>
+      <collision name='body_link4_collision'>
+        <pose>0.0091000000000000004 0 0.25764999999999999 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.20000000000000001 0.32000000000000001 0.50290000000000001</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name='body_link4_fixed_joint_lump__left_base_link_collision_1'>
+        <pose>7.1612000000000005e-05 0.10383199999999999 0.45765 -1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.083664000000000002</length>
+            <radius>0.051277000000000003</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='body_link4_fixed_joint_lump__right_base_link_collision_2'>
+        <pose>7.1612000000000005e-05 -0.10383199999999999 0.45765 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.083664000000000002</length>
+            <radius>0.051277000000000003</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='body_link4_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/body/link4.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='body_link4_fixed_joint_lump__left_base_link_visual_1'>
+        <pose>7.1612000000000005e-05 0.062 0.45765 -1.5707963267948959 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/m6_ccs_description/share/m6_ccs_description/meshes/base.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='body_link4_fixed_joint_lump__right_base_link_visual_2'>
+        <pose>7.1612000000000005e-05 -0.062 0.45765 1.5707963267948959 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/m6_ccs_description/share/m6_ccs_description/meshes/base.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='body_link4_fixed_joint_lump__body_camera_visual_3'>
+        <pose>0.10065 0.024257000000000001 0.28811999999999999 -1.949481299794896 -5.5511151231257827e-17 -1.5707963267948957</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/sensor_models/share/sensor_models/meshes/orbbec/336.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_joint1' type='revolute'>
+      <pose relative_to='body_link4'>7.1612000000000005e-05 0.23649999999999999 0.45765 -1.5707963267948959 0 0</pose>
+      <parent>body_link4</parent>
+      <child>left_link1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.1066860685499069</lower>
+          <upper>3.1066860685499069</upper>
+          <effort>108</effort>
+          <velocity>3.1415926535897931</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_link1'>
+      <pose relative_to='left_joint1'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>2.3470000000000001e-05 0.0055715000000000001 -0.030759979999999999 0 0 0</pose>
+        <mass>1.9704999999999999</mass>
+        <inertia>
+          <ixx>0.0049229299999999998</ixx>
+          <ixy>5.4999999999999999e-06</ixy>
+          <ixz>1.9300000000000002e-06</ixz>
+          <iyy>0.0052651299999999998</iyy>
+          <iyz>0.00033231999999999999</iyz>
+          <izz>0.0018810700000000001</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_link1_collision'>
+        <pose>0 0 0 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.12595799999999999</length>
+            <radius>0.057588</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='left_link1_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/arm/link1.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_joint2' type='revolute'>
+      <pose relative_to='left_link1'>0 0 0 1.5707963267948959 0 0</pose>
+      <parent>left_link1</parent>
+      <child>left_link2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.0594885173533091</lower>
+          <upper>2.0594885173533091</upper>
+          <effort>108</effort>
+          <velocity>3.1415926535897931</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_link2'>
+      <pose relative_to='left_joint2'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.00013483000000000001 0.061704599999999998 0.00950639 0 0 0</pose>
+        <mass>2.2439800000000001</mass>
+        <inertia>
+          <ixx>0.011949329999999999</ixx>
+          <ixy>3.36e-06</ixy>
+          <ixz>9.0999999999999997e-07</ixz>
+          <iyy>0.0036158100000000001</iyy>
+          <iyz>-0.0013280399999999999</iyz>
+          <izz>0.01098356</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_link2_collision'>
+        <pose>0 0.099086999999999995 0 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.078385999999999997</length>
+            <radius>0.046717000000000002</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='left_link2_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/arm/link2.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_joint3' type='revolute'>
+      <pose relative_to='left_link2'>0 0.28699999999999998 0 -1.5707963267948959 0 0</pose>
+      <parent>left_link2</parent>
+      <child>left_link3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.9321531433504742</lower>
+          <upper>2.9321531433504742</upper>
+          <effort>66</effort>
+          <velocity>3.1415926535897931</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_link3'>
+      <pose relative_to='left_joint3'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0096856200000000007 0.0024659899999999999 -0.046273019999999998 0 0 0</pose>
+        <mass>1.9241999999999999</mass>
+        <inertia>
+          <ixx>0.0071822400000000003</ixx>
+          <ixy>4.4129999999999999e-05</ixy>
+          <ixz>0.00089552000000000002</ixz>
+          <iyy>0.0076256300000000004</iyy>
+          <iyz>0.00022096</iyz>
+          <izz>0.00178597</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_link3_collision'>
+        <pose>0 0 -0.098932000000000006 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.089055999999999996</length>
+            <radius>0.046717000000000002</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='left_link3_collision_1'>
+        <pose>0.018119 0 0 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.117016</length>
+            <radius>0.049964000000000001</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='left_link3_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/arm/link3.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_joint4' type='revolute'>
+      <pose relative_to='left_link3'>0.017999999999999999 0 0 -1.5707963267948959 0 3.1415926535897931</pose>
+      <parent>left_link3</parent>
+      <child>left_link4</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.495820830351891</lower>
+          <upper>1.012290966156711</upper>
+          <effort>66</effort>
+          <velocity>3.1415926535897931</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_link4'>
+      <pose relative_to='left_joint4'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0085041100000000005 -0.047182229999999999 0.0094150899999999992 0 0 0</pose>
+        <mass>1.6085</mass>
+        <inertia>
+          <ixx>0.0058047999999999997</ixx>
+          <ixy>-0.00066668999999999995</ixy>
+          <ixz>-0.00012721999999999999</ixz>
+          <iyy>0.00223807</iyy>
+          <iyz>0.00070523000000000005</iyz>
+          <izz>0.0053305999999999996</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_link4_collision'>
+        <pose>0.017721000000000001 -0.079732999999999998 0 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.080202999999999997</length>
+            <radius>0.041758999999999998</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='left_link4_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/arm/link4.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_joint5' type='revolute'>
+      <pose relative_to='left_link4'>0.017999999999999999 -0.314 0 -1.5707963267948959 0 3.1415926535897931</pose>
+      <parent>left_link4</parent>
+      <child>left_link5</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.9321531433504742</lower>
+          <upper>2.9321531433504742</upper>
+          <effort>18</effort>
+          <velocity>3.1415926535897931</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_link5'>
+      <pose relative_to='left_joint5'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00051126999999999998 -0.0010106399999999999 -0.11271739 0 0 0</pose>
+        <mass>2.0882999999999998</mass>
+        <inertia>
+          <ixx>0.0062660299999999997</ixx>
+          <ixy>4.0089999999999997e-05</ixy>
+          <ixz>-5.3380000000000001e-05</ixz>
+          <iyy>0.0056438699999999996</iyy>
+          <iyz>6.1929999999999998e-05</iyz>
+          <izz>0.0024363200000000001</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_link5_collision'>
+        <pose>0 0 -0.11715299999999999 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.14268</length>
+            <radius>0.056746999999999999</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='left_link5_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/arm/link5.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_joint6' type='revolute'>
+      <pose relative_to='left_link5'>0 0 0 1.5707963267948957 -1.5707963267948966 0</pose>
+      <parent>left_link5</parent>
+      <child>left_link6</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.012290966156711</lower>
+          <upper>1.012290966156711</upper>
+          <effort>18</effort>
+          <velocity>3.1415926535897931</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_link6'>
+      <pose relative_to='left_joint6'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.00032658999999999997 -0.0053133599999999996 0.00030182000000000001 0 0 0</pose>
+        <mass>0.72496000000000005</mass>
+        <inertia>
+          <ixx>0.00046040000000000002</ixx>
+          <ixy>-1.8899999999999999e-06</ixy>
+          <ixz>-8.2999999999999999e-07</ixz>
+          <iyy>0.00051716000000000002</iyy>
+          <iyz>-3.4599999999999999e-06</iyz>
+          <izz>0.00042520999999999998</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_link6_collision'>
+        <pose>0 0 0 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.108046</length>
+            <radius>0.038348</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='left_link6_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/arm/link6.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_joint7' type='revolute'>
+      <pose relative_to='left_link6'>0 0 0 1.5707963267948957 -1.5707963267948966 0</pose>
+      <parent>left_link6</parent>
+      <child>left_link7</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.3613568165555769</lower>
+          <upper>1.3613568165555769</upper>
+          <effort>18</effort>
+          <velocity>3.1415926535897931</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_link7'>
+      <pose relative_to='left_joint7'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>7.5884605629963138e-05 -0.05655209520111374 0.0066080150960423191 0 0 0</pose>
+        <mass>0.8961917016824249</mass>
+        <inertia>
+          <ixx>0.0041929865019174036</ixx>
+          <ixy>9.4023906170107109e-06</ixy>
+          <ixz>-3.4730660573068431e-07</ixz>
+          <iyy>0.001008734037075728</iyy>
+          <iyz>0.0001563614566961643</iyz>
+          <izz>0.003842252379552743</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_link7_collision'>
+        <pose>0 -0.075731999999999994 0 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.038392000000000003</length>
+            <radius>0.041707000000000001</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='left_link7_fixed_joint_lump__left_hand_hand_base_collision_1'>
+        <pose>-3.4694469519536142e-18 -0.11700000000000001 0 -1.570796326794897 -3.1401849173675498e-16 3.1415926535897931</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/base.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_link7_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/arm/link7.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='left_link7_fixed_joint_lump__left_hand_flange_visual_1'>
+        <pose>0 -0.095000000000000001 0 -1.570796326794897 -3.1401849173675498e-16 3.1415926535897931</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/flange.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='left_link7_fixed_joint_lump__left_hand_hand_base_visual_2'>
+        <pose>-3.4694469519536142e-18 -0.11700000000000001 0 -1.570796326794897 -3.1401849173675498e-16 3.1415926535897931</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/base.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_index_joint' type='revolute'>
+      <pose relative_to='left_link7'>-0.0022097000000000232 -0.24385000000000001 0.027176999999999979 -1.570796326794897 -3.1401849173675508e-16 3.1415926535897931</pose>
+      <parent>left_link7</parent>
+      <child>left_hand_index_proximal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.3607</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_index_proximal'>
+      <pose relative_to='left_hand_index_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0012318512330124101 -2.0454814335657499e-06 0.018240421330998301 0 0 0</pose>
+        <mass>0.0031624674470753498</mass>
+        <inertia>
+          <ixx>3.57097105403266e-07</ixx>
+          <ixy>-3.4344548451531099e-12</ixy>
+          <ixz>4.1520179041168598e-08</ixz>
+          <iyy>3.5190593087858401e-07</iyy>
+          <iyz>-1.7166381111681699e-10</iyz>
+          <izz>1.40910674767013e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_index_proximal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_index_proximal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_index_pip' type='revolute'>
+      <pose relative_to='left_hand_index_proximal'>-0.0010861 0 0.035633999999999999 0 0 0</pose>
+      <parent>left_hand_index_proximal</parent>
+      <child>left_hand_index_middle</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='left_hand_index_joint'>
+          <multiplier>1.3462000000000001</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>1.8317000000000001</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_index_middle'>
+      <pose relative_to='left_hand_index_pip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0025207974535653402 2.1895824785511702e-06 0.0110357094011752 0 0 0</pose>
+        <mass>0.0028304392049419399</mass>
+        <inertia>
+          <ixx>2.6090842760727703e-07</ixx>
+          <ixy>-5.7671286497873599e-11</ixy>
+          <ixz>4.0226593111105801e-08</ixz>
+          <iyy>2.3307751875395601e-07</iyy>
+          <iyz>2.86057149655759e-11</iyz>
+          <izz>1.26672509764601e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_index_middle_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_index_middle_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_index_dip' type='revolute'>
+      <pose relative_to='left_hand_index_middle'>-0.0052856999999999999 0 0.025703 0 0 0</pose>
+      <parent>left_hand_index_middle</parent>
+      <child>left_hand_index_distal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='left_hand_index_joint'>
+          <multiplier>0.46150000000000002</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>0.628</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_index_distal'>
+      <pose relative_to='left_hand_index_dip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00062239811449639503 -4.7582277233893001e-06 0.0121501692675341 0 0 0</pose>
+        <mass>0.0031445196583355299</mass>
+        <inertia>
+          <ixx>1.63942742295834e-07</ixx>
+          <ixy>-1.9509218922080601e-11</ixy>
+          <ixz>4.2875333048185999e-08</ixz>
+          <iyy>1.4836120642024801e-07</iyy>
+          <iyz>1.96954369466669e-10</iyz>
+          <izz>9.79298337097917e-08</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_index_distal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_index_distal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_middle_joint' type='revolute'>
+      <pose relative_to='left_link7'>-0.0022097000000000371 -0.24884999999999999 0.008177099999999965 -1.570796326794897 -3.1401849173675508e-16 3.1415926535897931</pose>
+      <parent>left_link7</parent>
+      <child>left_hand_middle_proximal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.3607</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_middle_proximal'>
+      <pose relative_to='left_hand_middle_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00123185123301218 -2.0454814320114402e-06 0.018240421330995502 0 0 0</pose>
+        <mass>0.0031624674470754799</mass>
+        <inertia>
+          <ixx>3.5709710540325298e-07</ixx>
+          <ixy>-3.4689947563586198e-12</ixy>
+          <ixz>4.1520179040392299e-08</ixz>
+          <iyy>3.5190593087900398e-07</iyy>
+          <iyz>-8.5279673551746206e-11</iyz>
+          <izz>1.4091067476735901e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_middle_proximal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_middle_proximal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_middle_pip' type='revolute'>
+      <pose relative_to='left_hand_middle_proximal'>-0.0010861 0 0.035633999999999999 0 0 0</pose>
+      <parent>left_hand_middle_proximal</parent>
+      <child>left_hand_middle_middle</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='left_hand_middle_joint'>
+          <multiplier>1.3462000000000001</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>1.8317000000000001</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_middle_middle'>
+      <pose relative_to='left_hand_middle_pip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0025207974535653602 2.1895824786066801e-06 0.011035709401174799 0 0 0</pose>
+        <mass>0.0028304392049419099</mass>
+        <inertia>
+          <ixx>2.6090842760732298e-07</ixx>
+          <ixy>-5.76712865051872e-11</ixy>
+          <ixz>4.0226593110853398e-08</ixz>
+          <iyy>2.3307751875399799e-07</iyy>
+          <iyz>2.8605714965580401e-11</iyz>
+          <izz>1.26672509764487e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_middle_middle_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_middle_middle_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_middle_dip' type='revolute'>
+      <pose relative_to='left_hand_middle_middle'>-0.0052856999999999999 0 0.025703 0 0 0</pose>
+      <parent>left_hand_middle_middle</parent>
+      <child>left_hand_middle_distal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='left_hand_middle_joint'>
+          <multiplier>0.46150000000000002</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>0.628</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_middle_distal'>
+      <pose relative_to='left_hand_middle_dip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00062239695636799597 -4.7554787065695603e-06 0.0121501746972332 0 0 0</pose>
+        <mass>0.0031445221522974102</mass>
+        <inertia>
+          <ixx>1.63942843869602e-07</ixx>
+          <ixy>-1.95108447882703e-11</ixy>
+          <ixz>4.28753700914127e-08</ixz>
+          <iyy>1.4836129003930599e-07</iyy>
+          <iyz>1.9692966137039999e-10</iyz>
+          <izz>9.7929908456389294e-08</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_middle_distal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_middle_distal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_pinky_joint' type='revolute'>
+      <pose relative_to='left_link7'>-0.0022097000000000371 -0.23885000000000001 -0.029822999999999988 -1.570796326794897 -3.1401849173675508e-16 3.1415926535897931</pose>
+      <parent>left_link7</parent>
+      <child>left_hand_pinky_proximal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.3607</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_pinky_proximal'>
+      <pose relative_to='left_hand_pinky_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0012318512330101699 -2.04548143162286e-06 0.018240421330975001 0 0 0</pose>
+        <mass>0.00316246744707885</mass>
+        <inertia>
+          <ixx>3.57097105403429e-07</ixx>
+          <ixy>-3.4344548392201198e-12</ixy>
+          <ixz>4.1520179041122303e-08</ixz>
+          <iyy>3.5190593087902103e-07</iyy>
+          <iyz>-8.5260368689830895e-11</iyz>
+          <izz>1.4091067476732399e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_pinky_proximal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_pinky_proximal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_pinky_pip' type='revolute'>
+      <pose relative_to='left_hand_pinky_proximal'>-0.0010861 0 0.035633999999999999 0 0 0</pose>
+      <parent>left_hand_pinky_proximal</parent>
+      <child>left_hand_pinky_middle</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='left_hand_pinky_joint'>
+          <multiplier>1.3462000000000001</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>1.8317000000000001</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_pinky_middle'>
+      <pose relative_to='left_hand_pinky_pip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00252079745356543 2.1895824784956599e-06 0.0110357094011744 0 0 0</pose>
+        <mass>0.0028304392049419299</mass>
+        <inertia>
+          <ixx>2.6090842760740202e-07</ixx>
+          <ixy>-5.7671286505592099e-11</ixy>
+          <ixz>4.0226593110537601e-08</ixz>
+          <iyy>2.33077518754123e-07</iyy>
+          <iyz>2.8605714962065e-11</iyz>
+          <izz>1.2667250976465799e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_pinky_middle_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_pinky_middle_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_pinky_dip' type='revolute'>
+      <pose relative_to='left_hand_pinky_middle'>-0.0052856999999999999 0 0.025703 0 0 0</pose>
+      <parent>left_hand_pinky_middle</parent>
+      <child>left_hand_pinky_distal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='left_hand_pinky_joint'>
+          <multiplier>0.46150000000000002</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>0.628</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_pinky_distal'>
+      <pose relative_to='left_hand_pinky_dip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00062239723465670402 -4.7574472521461101e-06 0.012150174471306299 0 0 0</pose>
+        <mass>0.00314452214586484</mass>
+        <inertia>
+          <ixx>1.63942853705936e-07</ixx>
+          <ixy>-1.95026824844707e-11</ixy>
+          <ixz>4.2875374771724802e-08</ixz>
+          <iyy>1.48361304396804e-07</iyy>
+          <iyz>1.96929872257974e-10</iyz>
+          <izz>9.7929905873435299e-08</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_pinky_distal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_pinky_distal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_ring_joint' type='revolute'>
+      <pose relative_to='left_link7'>-0.0022097000000000371 -0.24385000000000001 -0.010822999999999999 -1.570796326794897 -3.1401849173675508e-16 3.1415926535897931</pose>
+      <parent>left_link7</parent>
+      <child>left_hand_ring_proximal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.3607</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_ring_proximal'>
+      <pose relative_to='left_hand_ring_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0012318512330168601 -2.0454814369796899e-06 0.018240421331038099 0 0 0</pose>
+        <mass>0.0031624674470694301</mass>
+        <inertia>
+          <ixx>3.57097105403003e-07</ixx>
+          <ixy>-3.4344546542139202e-12</ixy>
+          <ixz>4.1520179041153901e-08</ixz>
+          <iyy>3.5190593087833699e-07</iyy>
+          <iyz>-8.5260368692891799e-11</iyz>
+          <izz>1.4091067476698899e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_ring_proximal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_ring_proximal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_ring_pip' type='revolute'>
+      <pose relative_to='left_hand_ring_proximal'>-0.0010861 0 0.035633999999999999 0 0 0</pose>
+      <parent>left_hand_ring_proximal</parent>
+      <child>left_hand_ring_middle</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='left_hand_ring_joint'>
+          <multiplier>1.3462000000000001</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>1.8317000000000001</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_ring_middle'>
+      <pose relative_to='left_hand_ring_pip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00252079745356525 2.18958247852341e-06 0.011035709401175001 0 0 0</pose>
+        <mass>0.0028304392049419299</mass>
+        <inertia>
+          <ixx>2.6090842760727401e-07</ixx>
+          <ixy>-5.7671286502578202e-11</ixy>
+          <ixz>4.02265931110629e-08</ixz>
+          <iyy>2.3307751875386e-07</iyy>
+          <iyz>2.86057149665485e-11</iyz>
+          <izz>1.26672509764501e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_ring_middle_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_ring_middle_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_ring_dip' type='revolute'>
+      <pose relative_to='left_hand_ring_middle'>-0.0052856999999999999 0 0.025703 0 0 0</pose>
+      <parent>left_hand_ring_middle</parent>
+      <child>left_hand_ring_distal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='left_hand_ring_joint'>
+          <multiplier>0.46150000000000002</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>0.628</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_ring_distal'>
+      <pose relative_to='left_hand_ring_dip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00062239705526124004 -4.7569755871057504e-06 0.0121501695601819 0 0 0</pose>
+        <mass>0.00314452007951333</mass>
+        <inertia>
+          <ixx>1.63942748831931e-07</ixx>
+          <ixy>-1.9520174009670699e-11</ixy>
+          <ixz>4.2875329323102697e-08</ixz>
+          <iyy>1.4836119640342701e-07</iyy>
+          <iyz>1.9695735528036301e-10</iyz>
+          <izz>9.7929850517602395e-08</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_ring_distal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_ring_distal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_thumb_joint3' type='revolute'>
+      <pose relative_to='left_link7'>0.011599999999999991 -0.178651 0.018173999999999999 -1.570796326794897 -3.1401849173675508e-16 3.1415926535897931</pose>
+      <parent>left_link7</parent>
+      <child>left_hand_thumb_metacarpals_base1</child>
+      <axis>
+        <xyz>-1 0 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.1338999999999999</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_thumb_metacarpals_base1'>
+      <pose relative_to='left_hand_thumb_joint3'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.028478889415138601 0.00319256506714694 6.3401816030914104e-05 0 0 0</pose>
+        <mass>0.0084581666021640006</mass>
+        <inertia>
+          <ixx>1.4022552556571799e-06</ixx>
+          <ixy>-1.17424349448493e-07</ixy>
+          <ixz>-2.44371914829917e-08</ixz>
+          <iyy>9.8153990931211203e-07</iyy>
+          <iyz>7.1653181934508006e-08</iyz>
+          <izz>7.37573294246133e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_thumb_metacarpals_base1_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_metacarpals_base1.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_thumb_metacarpals_base1_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_metacarpals_base1.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_thumb_joint2' type='revolute'>
+      <pose relative_to='left_hand_thumb_metacarpals_base1'>0.035799999999999998 0.00065771000000000004 0.0001518 0.22683 0 0</pose>
+      <parent>left_hand_thumb_metacarpals_base1</parent>
+      <child>left_hand_thumb_metacarpals_base2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.9189000000000001</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_thumb_metacarpals_base2'>
+      <pose relative_to='left_hand_thumb_joint2'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0018251638293348799 -0.0060710606829583701 -0.000214940429845767 0 0 0</pose>
+        <mass>0.00244725544623658</mass>
+        <inertia>
+          <ixx>1.15294300077379e-07</ixx>
+          <ixy>-1.36533145830047e-08</ixy>
+          <ixz>3.2384146747857201e-09</ixz>
+          <iyy>9.9274990898761194e-08</iyy>
+          <iyz>1.07600446113149e-08</iyz>
+          <izz>6.88505588241704e-08</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_thumb_metacarpals_base2_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_metacarpals_base2.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_thumb_metacarpals_base2_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_metacarpals_base2.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_thumb_joint1' type='revolute'>
+      <pose relative_to='left_hand_thumb_metacarpals_base2'>0.0045599999999999998 -0.015167999999999999 -0.0019302 0 -0.91630000000000011 1.8628000000000002</pose>
+      <parent>left_hand_thumb_metacarpals_base2</parent>
+      <child>left_hand_thumb_metacarpals</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.51459999999999995</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_thumb_metacarpals'>
+      <pose relative_to='left_hand_thumb_joint1'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0018366101725697101 3.4956662606569501e-06 0.026990478874728899 0 0 0</pose>
+        <mass>0.015201257236574501</mass>
+        <inertia>
+          <ixx>2.9537115808102102e-06</ixx>
+          <ixy>-4.5488127871926703e-11</ixy>
+          <ixz>1.5808578184444399e-07</ixz>
+          <iyy>3.8477165618260603e-06</iyy>
+          <iyz>-4.1766018527945902e-10</iyz>
+          <izz>1.3200838460666599e-06</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_thumb_metacarpals_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_metacarpals.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_thumb_metacarpals_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_metacarpals.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_thumb_mcp' type='revolute'>
+      <pose relative_to='left_hand_thumb_metacarpals'>0.0061722000000000001 0 0.047967999999999997 0 0 0</pose>
+      <parent>left_hand_thumb_metacarpals</parent>
+      <child>left_hand_thumb_proximal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='left_hand_thumb_joint1'>
+          <multiplier>1.3897999999999999</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>0.71519999999999995</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_thumb_proximal'>
+      <pose relative_to='left_hand_thumb_mcp'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.00159261656614682 -4.2627187571836503e-06 0.0151572133876173 0 0 0</pose>
+        <mass>0.00662223485589349</mass>
+        <inertia>
+          <ixx>1.01526067183447e-06</ixx>
+          <ixy>6.5795374182872203e-12</ixy>
+          <ixz>4.4223834401902303e-08</ixz>
+          <iyy>9.1042429855028305e-07</iyy>
+          <iyz>-2.5323246110777801e-11</iyz>
+          <izz>4.4746146926405198e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_thumb_proximal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_thumb_proximal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_hand_thumb_ip' type='revolute'>
+      <pose relative_to='left_hand_thumb_proximal'>-0.00017064000000000001 0 0.038664999999999998 0 0 0</pose>
+      <parent>left_hand_thumb_proximal</parent>
+      <child>left_hand_thumb_distal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='left_hand_thumb_joint1'>
+          <multiplier>1.5085</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>0.77629999999999999</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hand_thumb_distal'>
+      <pose relative_to='left_hand_thumb_ip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0013880494999034001 -1.9443855329842599e-06 0.011576118957584199 0 0 0</pose>
+        <mass>0.0051278976349109296</mass>
+        <inertia>
+          <ixx>3.3078612812505202e-07</ixx>
+          <ixy>3.3811787437221599e-10</ixy>
+          <ixz>1.0468342808867001e-07</ixz>
+          <iyy>3.2360698537806399e-07</iyy>
+          <iyz>1.2456516130763e-10</iyz>
+          <izz>2.4887422668020299e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hand_thumb_distal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hand_thumb_distal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_joint1' type='revolute'>
+      <pose relative_to='body_link4'>7.1612000000000005e-05 -0.23649999999999999 0.45765 1.5707963267948959 0 0</pose>
+      <parent>body_link4</parent>
+      <child>right_link1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.1066860685499069</lower>
+          <upper>3.1066860685499069</upper>
+          <effort>108</effort>
+          <velocity>3.1415926535897931</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_link1'>
+      <pose relative_to='right_joint1'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>2.3470000000000001e-05 0.0055715000000000001 -0.030759979999999999 0 0 0</pose>
+        <mass>1.9704999999999999</mass>
+        <inertia>
+          <ixx>0.0049229299999999998</ixx>
+          <ixy>5.4999999999999999e-06</ixy>
+          <ixz>1.9300000000000002e-06</ixz>
+          <iyy>0.0052651299999999998</iyy>
+          <iyz>0.00033231999999999999</iyz>
+          <izz>0.0018810700000000001</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_link1_collision'>
+        <pose>0 0 0 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.12595799999999999</length>
+            <radius>0.057588</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='right_link1_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/arm/link1.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_joint2' type='revolute'>
+      <pose relative_to='right_link1'>0 0 0 1.5707963267948959 0 0</pose>
+      <parent>right_link1</parent>
+      <child>right_link2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.0594885173533091</lower>
+          <upper>2.0594885173533091</upper>
+          <effort>108</effort>
+          <velocity>3.1415926535897931</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_link2'>
+      <pose relative_to='right_joint2'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.00013483000000000001 0.061704599999999998 0.00950639 0 0 0</pose>
+        <mass>2.2439800000000001</mass>
+        <inertia>
+          <ixx>0.011949329999999999</ixx>
+          <ixy>3.36e-06</ixy>
+          <ixz>9.0999999999999997e-07</ixz>
+          <iyy>0.0036158100000000001</iyy>
+          <iyz>-0.0013280399999999999</iyz>
+          <izz>0.01098356</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_link2_collision'>
+        <pose>0 0.099086999999999995 0 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.078385999999999997</length>
+            <radius>0.046717000000000002</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='right_link2_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 -1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/arm/link2.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_joint3' type='revolute'>
+      <pose relative_to='right_link2'>0 0.28699999999999998 0 -1.5707963267948959 0 0</pose>
+      <parent>right_link2</parent>
+      <child>right_link3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.9321531433504742</lower>
+          <upper>2.9321531433504742</upper>
+          <effort>66</effort>
+          <velocity>3.1415926535897931</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_link3'>
+      <pose relative_to='right_joint3'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0096856200000000007 0.0024659899999999999 -0.046273019999999998 0 0 0</pose>
+        <mass>1.9241999999999999</mass>
+        <inertia>
+          <ixx>0.0071822400000000003</ixx>
+          <ixy>4.4129999999999999e-05</ixy>
+          <ixz>0.00089552000000000002</ixz>
+          <iyy>0.0076256300000000004</iyy>
+          <iyz>0.00022096</iyz>
+          <izz>0.00178597</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_link3_collision'>
+        <pose>0 0 -0.098932000000000006 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.089055999999999996</length>
+            <radius>0.046717000000000002</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='right_link3_collision_1'>
+        <pose>0.018119 0 0 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.117016</length>
+            <radius>0.049964000000000001</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='right_link3_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/arm/link3.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_joint4' type='revolute'>
+      <pose relative_to='right_link3'>0.017999999999999999 0 0 -1.5707963267948959 0 3.1415926535897931</pose>
+      <parent>right_link3</parent>
+      <child>right_link4</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.495820830351891</lower>
+          <upper>1.012290966156711</upper>
+          <effort>66</effort>
+          <velocity>3.1415926535897931</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_link4'>
+      <pose relative_to='right_joint4'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0085041100000000005 -0.047182229999999999 0.0094150899999999992 0 0 0</pose>
+        <mass>1.6085</mass>
+        <inertia>
+          <ixx>0.0058047999999999997</ixx>
+          <ixy>-0.00066668999999999995</ixy>
+          <ixz>-0.00012721999999999999</ixz>
+          <iyy>0.00223807</iyy>
+          <iyz>0.00070523000000000005</iyz>
+          <izz>0.0053305999999999996</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_link4_collision'>
+        <pose>0.017721000000000001 -0.079732999999999998 0 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.080202999999999997</length>
+            <radius>0.041758999999999998</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='right_link4_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/arm/link4.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_joint5' type='revolute'>
+      <pose relative_to='right_link4'>0.017999999999999999 -0.314 0 -1.5707963267948959 0 3.1415926535897931</pose>
+      <parent>right_link4</parent>
+      <child>right_link5</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.9321531433504742</lower>
+          <upper>2.9321531433504742</upper>
+          <effort>18</effort>
+          <velocity>3.1415926535897931</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_link5'>
+      <pose relative_to='right_joint5'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.00051126999999999998 0.0010106399999999999 -0.11271739 0 0 0</pose>
+        <mass>2.0882999999999998</mass>
+        <inertia>
+          <ixx>0.0062660299999999997</ixx>
+          <ixy>4.0089999999999997e-05</ixy>
+          <ixz>5.3380000000000001e-05</ixz>
+          <iyy>0.0056438699999999996</iyy>
+          <iyz>-6.1929999999999998e-05</iyz>
+          <izz>0.0024363200000000001</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_link5_collision'>
+        <pose>0 0 -0.11715299999999999 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.14268</length>
+            <radius>0.056746999999999999</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='right_link5_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 -1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/arm/link5.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_joint6' type='revolute'>
+      <pose relative_to='right_link5'>0 0 0 1.5707963267948957 -1.5707963267948966 0</pose>
+      <parent>right_link5</parent>
+      <child>right_link6</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.012290966156711</lower>
+          <upper>1.012290966156711</upper>
+          <effort>18</effort>
+          <velocity>3.1415926535897931</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_link6'>
+      <pose relative_to='right_joint6'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.00032658999999999997 0.0053133599999999996 -0.00030182000000000001 0 0 0</pose>
+        <mass>0.72496000000000005</mass>
+        <inertia>
+          <ixx>0.00046040000000000002</ixx>
+          <ixy>1.8899999999999999e-06</ixy>
+          <ixz>8.2999999999999999e-07</ixz>
+          <iyy>0.00051716000000000002</iyy>
+          <iyz>-3.4599999999999999e-06</iyz>
+          <izz>0.00042520999999999998</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_link6_collision'>
+        <pose>0 0 0 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.108046</length>
+            <radius>0.038348</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='right_link6_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/arm/link6.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_joint7' type='revolute'>
+      <pose relative_to='right_link6'>0 0 0 1.5707963267948957 -1.5707963267948966 0</pose>
+      <parent>right_link6</parent>
+      <child>right_link7</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.3613568165555769</lower>
+          <upper>1.3613568165555769</upper>
+          <effort>18</effort>
+          <velocity>3.1415926535897931</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_link7'>
+      <pose relative_to='right_joint7'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00019678725649514161 -0.060421740039655558 0.0070712892652187859 0 0 0</pose>
+        <mass>0.91559251035728106</mass>
+        <inertia>
+          <ixx>0.0047810357616289573</ixx>
+          <ixy>-1.138869924639521e-05</ixy>
+          <ixz>-1.062153307376112e-06</ixz>
+          <iyy>0.001003343470055528</iyy>
+          <iyz>0.0001550987666342622</iyz>
+          <izz>0.0044375130717051433</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_link7_collision'>
+        <pose>0 -0.075731999999999994 0 1.5707963267948959 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.038392000000000003</length>
+            <radius>0.041707000000000001</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='right_link7_fixed_joint_lump__right_hand_hand_base_collision_1'>
+        <pose>-3.4694469519536142e-18 -0.11700000000000001 0 1.570796326794897 0 -1.5700924586837749e-16</pose>
+        <geometry>
+          <mesh>
+            <scale>1 -1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/base.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_link7_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/arm/link7_r.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='right_link7_fixed_joint_lump__right_hand_flange_visual_1'>
+        <pose>0 -0.095000000000000001 0 1.570796326794897 0 -1.5700924586837749e-16</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/flange.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='right_link7_fixed_joint_lump__right_hand_hand_base_visual_2'>
+        <pose>-3.4694469519536142e-18 -0.11700000000000001 0 1.570796326794897 0 -1.5700924586837749e-16</pose>
+        <geometry>
+          <mesh>
+            <scale>1 -1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/base.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_index_joint' type='revolute'>
+      <pose relative_to='right_link7'>0.0022096999999999811 -0.24385000000000001 0.02717700000000001 1.570796326794897 0 -1.5700924586837749e-16</pose>
+      <parent>right_link7</parent>
+      <child>right_hand_index_proximal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.3607</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_index_proximal'>
+      <pose relative_to='right_hand_index_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00013475709076318399 2.0454814335657499e-06 0.010481631565207501 0 0 0</pose>
+        <mass>0.0065498259053870496</mass>
+        <inertia>
+          <ixx>4.4387863322219002e-07</ixx>
+          <ixy>3.4344548451531099e-12</ixy>
+          <ixz>2.4938693443622601e-08</ixz>
+          <iyy>4.5869779648519598e-07</iyy>
+          <iyz>1.7166381111681699e-10</iyz>
+          <izz>1.74228691388322e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_index_proximal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_index_proximal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_index_pip' type='revolute'>
+      <pose relative_to='right_hand_index_proximal'>-0.0010861 0 0.035633999999999999 0 0 0</pose>
+      <parent>right_hand_index_proximal</parent>
+      <child>right_hand_index_middle</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='right_hand_index_joint'>
+          <multiplier>1.3462000000000001</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>1.8317000000000001</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_index_middle'>
+      <pose relative_to='right_hand_index_pip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0025207974535653402 -2.1895824785511702e-06 0.0110357094011752 0 0 0</pose>
+        <mass>0.0028304363598988299</mass>
+        <inertia>
+          <ixx>2.6090842760727703e-07</ixx>
+          <ixy>5.7671286497873599e-11</ixy>
+          <ixz>4.0226593111105801e-08</ixz>
+          <iyy>2.3307751875395601e-07</iyy>
+          <iyz>-2.86057149655759e-11</iyz>
+          <izz>1.26672509764601e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_index_middle_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_index_middle_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_index_dip' type='revolute'>
+      <pose relative_to='right_hand_index_middle'>-0.0052856999999999999 0 0.025703 0 0 0</pose>
+      <parent>right_hand_index_middle</parent>
+      <child>right_hand_index_distal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='right_hand_index_joint'>
+          <multiplier>0.46150000000000002</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>0.63800000000000001</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_index_distal'>
+      <pose relative_to='right_hand_index_dip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00062248264113119397 4.7582277233893001e-06 0.0121505004635115 0 0 0</pose>
+        <mass>0.0031445861608987401</mass>
+        <inertia>
+          <ixx>1.6394755675341401e-07</ixx>
+          <ixy>1.9509218922080601e-11</ixy>
+          <ixz>4.2875333048185999e-08</ixz>
+          <iyy>1.4836602823113101e-07</iyy>
+          <iyz>-1.96954369466669e-10</iyz>
+          <izz>9.7932006864963697e-08</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_index_distal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_index_distal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_middle_joint' type='revolute'>
+      <pose relative_to='right_link7'>0.0022096999999999668 -0.24884999999999999 0.0081771000000000205 1.570796326794897 0 -1.5700924586837749e-16</pose>
+      <parent>right_link7</parent>
+      <child>right_hand_middle_proximal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.3607</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_middle_proximal'>
+      <pose relative_to='right_hand_middle_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.000134759525542065 2.0454814320114402e-06 0.010481625625422699 0 0 0</pose>
+        <mass>0.0065498297649233201</mass>
+        <inertia>
+          <ixx>4.4387867768647398e-07</ixx>
+          <ixy>3.4689947563586198e-12</ixy>
+          <ixz>2.49386340433594e-08</ixz>
+          <iyy>4.58697936345066e-07</iyy>
+          <iyz>8.5279673551746206e-11</iyz>
+          <izz>1.74228809222635e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_middle_proximal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_middle_proximal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_middle_pip' type='revolute'>
+      <pose relative_to='right_hand_middle_proximal'>-0.0010861 0 0.035633999999999999 0 0 0</pose>
+      <parent>right_hand_middle_proximal</parent>
+      <child>right_hand_middle_middle</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='right_hand_middle_joint'>
+          <multiplier>1.3462000000000001</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>1.8317000000000001</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_middle_middle'>
+      <pose relative_to='right_hand_middle_pip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0025207974535653602 -2.1895824786066801e-06 0.011035709401174799 0 0 0</pose>
+        <mass>0.0028304363598961298</mass>
+        <inertia>
+          <ixx>2.6090842760732298e-07</ixx>
+          <ixy>5.76712865051872e-11</ixy>
+          <ixz>4.0226593110853398e-08</ixz>
+          <iyy>2.3307751875399799e-07</iyy>
+          <iyz>-2.8605714965580401e-11</iyz>
+          <izz>1.26672509764487e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_middle_middle_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_middle_middle_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_middle_dip' type='revolute'>
+      <pose relative_to='right_hand_middle_middle'>-0.0052856999999999999 0 0.025703 0 0 0</pose>
+      <parent>right_hand_middle_middle</parent>
+      <child>right_hand_middle_distal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='right_hand_middle_joint'>
+          <multiplier>0.46150000000000002</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>0.628</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_middle_distal'>
+      <pose relative_to='right_hand_middle_dip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00062248269890985105 4.7554787065695603e-06 0.012150500551813199 0 0 0</pose>
+        <mass>0.0031445861994195698</mass>
+        <inertia>
+          <ixx>1.63947561150062e-07</ixx>
+          <ixy>1.95108447882703e-11</ixy>
+          <ixz>4.28753700914127e-08</ixz>
+          <iyy>1.48366032281885e-07</iyy>
+          <iyz>-1.9692966137039999e-10</iyz>
+          <izz>9.7932008624232295e-08</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_middle_distal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_middle_distal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_pinky_joint' type='revolute'>
+      <pose relative_to='right_link7'>0.0022096999999999668 -0.23885000000000001 -0.02982300000000002 1.570796326794897 0 -1.5700924586837749e-16</pose>
+      <parent>right_link7</parent>
+      <child>right_hand_pinky_proximal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.3607</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_pinky_proximal'>
+      <pose relative_to='right_hand_pinky_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.000134757090711979 2.04548143162286e-06 0.010481631564746401 0 0 0</pose>
+        <mass>0.0065498259056113702</mass>
+        <inertia>
+          <ixx>4.4387863323196902e-07</ixx>
+          <ixy>3.4344548392201198e-12</ixy>
+          <ixz>2.4938693443963499e-08</ixz>
+          <iyy>4.58697796494382e-07</iyy>
+          <iyz>8.5260368689830895e-11</iyz>
+          <izz>1.7422869138941001e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_pinky_proximal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_pinky_proximal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_pinky_pip' type='revolute'>
+      <pose relative_to='right_hand_pinky_proximal'>-0.0010861 0 0.035633999999999999 0 0 0</pose>
+      <parent>right_hand_pinky_proximal</parent>
+      <child>right_hand_pinky_middle</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='right_hand_pinky_joint'>
+          <multiplier>1.3462000000000001</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>1.8317000000000001</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_pinky_middle'>
+      <pose relative_to='right_hand_pinky_pip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00252079745356543 -2.1895824784956599e-06 0.0110357094011744 0 0 0</pose>
+        <mass>0.0028304363598988299</mass>
+        <inertia>
+          <ixx>2.6090842760740202e-07</ixx>
+          <ixy>5.7671286505592099e-11</ixy>
+          <ixz>4.0226593110537601e-08</ixz>
+          <iyy>2.33077518754123e-07</iyy>
+          <iyz>-2.8605714962065e-11</iyz>
+          <izz>1.2667250976465799e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_pinky_middle_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_pinky_middle_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_pinky_dip' type='revolute'>
+      <pose relative_to='right_hand_pinky_middle'>-0.0052856999999999999 0 0.025703 0 0 0</pose>
+      <parent>right_hand_pinky_middle</parent>
+      <child>right_hand_pinky_distal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='right_hand_pinky_joint'>
+          <multiplier>0.46150000000000002</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>0.628</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_pinky_distal'>
+      <pose relative_to='right_hand_pinky_dip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00062248288568689605 4.7574472521461101e-06 0.012150500926926801 0 0 0</pose>
+        <mass>0.0031445863435686301</mass>
+        <inertia>
+          <ixx>1.6394758015818501e-07</ixx>
+          <ixy>1.95026824844707e-11</ixy>
+          <ixz>4.2875374771724802e-08</ixz>
+          <iyy>1.4836604901917999e-07</iyy>
+          <iyz>-1.96929872257974e-10</iyz>
+          <izz>9.7932013571084503e-08</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_pinky_distal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_pinky_distal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_ring_joint' type='revolute'>
+      <pose relative_to='right_link7'>0.0022096999999999811 -0.24385000000000001 -0.010822999999999999 1.570796326794897 0 -1.5700924586837749e-16</pose>
+      <parent>right_link7</parent>
+      <child>right_hand_ring_proximal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.3607</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_ring_proximal'>
+      <pose relative_to='right_hand_ring_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00013475709065426499 2.0454814369796899e-06 0.010481631564739399 0 0 0</pose>
+        <mass>0.0065498259056002497</mass>
+        <inertia>
+          <ixx>4.4387863322972798e-07</ixx>
+          <ixy>3.4344546542139202e-12</ixy>
+          <ixz>2.4938693441459001e-08</ixz>
+          <iyy>4.5869779649364498e-07</iyy>
+          <iyz>8.5260368692891799e-11</iyz>
+          <izz>1.74228691390674e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_ring_proximal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_ring_proximal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_ring_pip' type='revolute'>
+      <pose relative_to='right_hand_ring_proximal'>-0.0010861 0 0.035633999999999999 0 0 0</pose>
+      <parent>right_hand_ring_proximal</parent>
+      <child>right_hand_ring_middle</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='right_hand_ring_joint'>
+          <multiplier>1.3462000000000001</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>1.8317000000000001</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_ring_middle'>
+      <pose relative_to='right_hand_ring_pip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00252079745356525 -2.18958247852341e-06 0.011035709401175001 0 0 0</pose>
+        <mass>0.0028304363598988299</mass>
+        <inertia>
+          <ixx>2.6090842760727401e-07</ixx>
+          <ixy>5.7671286502578202e-11</ixy>
+          <ixz>4.02265931110629e-08</ixz>
+          <iyy>2.3307751875386e-07</iyy>
+          <iyz>-2.86057149665485e-11</iyz>
+          <izz>1.26672509764501e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_ring_middle_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_ring_middle_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_middle.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_ring_dip' type='revolute'>
+      <pose relative_to='right_hand_ring_middle'>-0.0052856999999999999 0 0.025703 0 0 0</pose>
+      <parent>right_hand_ring_middle</parent>
+      <child>right_hand_ring_distal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='right_hand_ring_joint'>
+          <multiplier>0.46150000000000002</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>0.628</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_ring_distal'>
+      <pose relative_to='right_hand_ring_dip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00062248275196986197 4.7569755871057504e-06 0.012150500706938501 0 0 0</pose>
+        <mass>0.0031445862524451802</mass>
+        <inertia>
+          <ixx>1.63947569170933e-07</ixx>
+          <ixy>1.9520174009670699e-11</ixy>
+          <ixz>4.2875329323102697e-08</ixz>
+          <iyy>1.48366039100571e-07</iyy>
+          <iyz>-1.9695735528036301e-10</iyz>
+          <izz>9.7932009904039799e-08</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_ring_distal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_ring_distal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/index_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_thumb_joint3' type='revolute'>
+      <pose relative_to='right_link7'>-0.01160000000000002 -0.178651 0.018173999999999999 1.570796326794897 0 -1.5700924586837749e-16</pose>
+      <parent>right_link7</parent>
+      <child>right_hand_thumb_metacarpals_base1</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.1338999999999999</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_thumb_metacarpals_base1'>
+      <pose relative_to='right_hand_thumb_joint3'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0243580400165841 -0.00319256506714694 -0.00133528896045803 0 0 0</pose>
+        <mass>0.0140456690808547</mass>
+        <inertia>
+          <ixx>4.0379397759173603e-06</ixx>
+          <ixy>1.17424349448493e-07</ixy>
+          <ixz>-2.44371914829917e-08</ixz>
+          <iyy>1.5257511136052401e-06</iyy>
+          <iyz>-7.1653181934508006e-08</iyz>
+          <izz>2.8530404736591799e-06</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_thumb_metacarpals_base1_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 -1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_metacarpals_base1.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_thumb_metacarpals_base1_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 -1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_metacarpals_base1.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_thumb_joint2' type='revolute'>
+      <pose relative_to='right_hand_thumb_metacarpals_base1'>0.035799999999999998 -0.00065771000000000004 0.0001518 -0.22683 0 0</pose>
+      <parent>right_hand_thumb_metacarpals_base1</parent>
+      <child>right_hand_thumb_metacarpals_base2</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>1.9189000000000001</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_thumb_metacarpals_base2'>
+      <pose relative_to='right_hand_thumb_joint2'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0021368131818013101 0.0060710606829583701 -0.00026331255648791302 0 0 0</pose>
+        <mass>0.0058271053929763901</mass>
+        <inertia>
+          <ixx>3.15922714505223e-07</ixx>
+          <ixy>1.36533145830047e-08</ixy>
+          <ixz>3.2384146747857201e-09</ixz>
+          <iyy>2.7461232074417598e-07</iyy>
+          <iyz>-1.07600446113149e-08</iyz>
+          <izz>1.76908032965576e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_thumb_metacarpals_base2_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 -1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_metacarpals_base2.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_thumb_metacarpals_base2_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 -1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_metacarpals_base2.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_thumb_joint1' type='revolute'>
+      <pose relative_to='right_hand_thumb_metacarpals_base2'>0.0045599999999999998 0.015167999999999999 -0.0019302 0 -0.91630000000000011 -1.8628000000000002</pose>
+      <parent>right_hand_thumb_metacarpals_base2</parent>
+      <child>right_hand_thumb_metacarpals</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.51459999999999995</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_thumb_metacarpals'>
+      <pose relative_to='right_hand_thumb_joint1'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.00183660291644091 -3.4956662606569501e-06 0.026990478874728899 0 0 0</pose>
+        <mass>0.0152012310446388</mass>
+        <inertia>
+          <ixx>2.9537115808102102e-06</ixx>
+          <ixy>4.5488127871926703e-11</ixy>
+          <ixz>1.5808578184444399e-07</ixz>
+          <iyy>3.8477165618260603e-06</iyy>
+          <iyz>4.1766018527945902e-10</iyz>
+          <izz>1.3200838460666599e-06</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_thumb_metacarpals_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 -1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_metacarpals.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_thumb_metacarpals_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 -1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_metacarpals.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_thumb_mcp' type='revolute'>
+      <pose relative_to='right_hand_thumb_metacarpals'>0.0061722000000000001 0 0.047967999999999997 0 0 0</pose>
+      <parent>right_hand_thumb_metacarpals</parent>
+      <child>right_hand_thumb_proximal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='right_hand_thumb_joint1'>
+          <multiplier>1.3897999999999999</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>0.71519999999999995</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_thumb_proximal'>
+      <pose relative_to='right_hand_thumb_mcp'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0015927065531621499 4.2627187571836503e-06 0.0151572133876173 0 0 0</pose>
+        <mass>0.0066222962827978396</mass>
+        <inertia>
+          <ixx>1.01526067183447e-06</ixx>
+          <ixy>-6.5795374182872203e-12</ixy>
+          <ixz>4.4223834401902303e-08</ixz>
+          <iyy>9.1042429855028305e-07</iyy>
+          <iyz>2.5323246110777801e-11</iyz>
+          <izz>4.4746146926405198e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_thumb_proximal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_thumb_proximal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_proximal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_hand_thumb_ip' type='revolute'>
+      <pose relative_to='right_hand_thumb_proximal'>-0.00017064000000000001 0 0.038664999999999998 0 0 0</pose>
+      <parent>right_hand_thumb_proximal</parent>
+      <child>right_hand_thumb_distal</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <mimic joint='right_hand_thumb_joint1'>
+          <multiplier>1.5085</multiplier>
+          <offset>0</offset>
+          <reference>0</reference>
+        </mimic>
+        <limit>
+          <lower>0</lower>
+          <upper>0.77629999999999999</upper>
+          <effort>100</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hand_thumb_distal'>
+      <pose relative_to='right_hand_thumb_ip'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00138915766541476 1.9443855329842599e-06 0.011578971872102601 0 0 0</pose>
+        <mass>0.0051293004660513302</mass>
+        <inertia>
+          <ixx>3.3096790319488002e-07</ixx>
+          <ixy>-3.3811787437221599e-10</ixy>
+          <ixz>1.0468342808867001e-07</ixz>
+          <iyy>3.2360698537806399e-07</iyy>
+          <iyz>-1.2456516130763e-10</iyz>
+          <izz>2.4887422668020299e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hand_thumb_distal_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hand_thumb_distal_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/linkerhand_description/share/linkerhand_description/meshes/o7/thumb_distal.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='head_joint1' type='revolute'>
+      <pose relative_to='body_link4'>-0.023428000000000001 0 0.48475000000000001 0 0 0</pose>
+      <parent>body_link4</parent>
+      <child>head_link1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.436</lower>
+          <upper>0.436</upper>
+          <effort>500</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='head_link1'>
+      <pose relative_to='head_joint1'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0110684120335558 0.027095592965589398 -0.084903742170472807 0 0 0</pose>
+        <mass>1.7659201973255301</mass>
+        <inertia>
+          <ixx>0.0054049421168813902</ixx>
+          <ixy>5.4589958365564603e-06</ixy>
+          <ixz>0.00051250889872062305</ixz>
+          <iyy>0.0045794535946287003</iyy>
+          <iyz>5.7101155318860503e-05</iyz>
+          <izz>0.0044106342634184304</izz>
+        </inertia>
+      </inertial>
+      <visual name='head_link1_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/body/head_yaw.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='head_joint2' type='revolute'>
+      <pose relative_to='head_link1'>0 0 0.14999999999999999 0 0 0</pose>
+      <parent>head_link1</parent>
+      <child>head_link2</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.26000000000000001</lower>
+          <upper>0.26000000000000001</upper>
+          <effort>500</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='head_link2'>
+      <pose relative_to='head_joint2'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.015177142830143899 -0.00143945296196635 -0.052445127119321401 0 0 0</pose>
+        <mass>1.9683667146447901</mass>
+        <inertia>
+          <ixx>0.0037873734553187099</ixx>
+          <ixy>1.2350944200584799e-05</ixy>
+          <ixz>0.000117982756207023</ixz>
+          <iyy>0.0035232084777889199</iyy>
+          <iyz>-1.0394226057370799e-05</iyz>
+          <izz>0.0056830081865348204</izz>
+        </inertia>
+      </inertial>
+      <collision name='head_link2_collision'>
+        <pose>0.025000000000000001 0 0.040000000000000001 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.14999999999999999 0.16 0.23999999999999999</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name='head_link2_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/fiveages_w2_description/share/fiveages_w2_description/meshes/body/head_pitch.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='head_link2_fixed_joint_lump__head_camera_visual_1'>
+        <pose>0.097847000000000003 0.046703000000000001 0.12364 -2.215400286794897 0 -1.5707963267948959</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>file:///home/guangyun/fa_w2_ws/install/sensor_models/share/sensor_models/meshes/orbbec/336L.glb</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <frame name='chassis_camera_joint' attached_to='chassis_base'>
+      <pose>-0.34379999999999999 -0.00032027999999999999 0.159 -1.5707963267948959 5.5511151231257827e-17 1.5707963267948959</pose>
+    </frame>
+    <frame name='chassis_camera' attached_to='chassis_camera_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='fl_lidar_joint' attached_to='chassis_base'>
+      <pose>-0.221633 -0.200715 0.32507399999999997 0 -0.26179938779914941 0</pose>
+    </frame>
+    <frame name='fl_lidar' attached_to='fl_lidar_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='rr_lidar_joint' attached_to='chassis_base'>
+      <pose>0.221633 0.200715 0.32507399999999997 -9.5705731035005823e-33 -0.26179938779914941 3.1415926535897931</pose>
+    </frame>
+    <frame name='rr_lidar' attached_to='rr_lidar_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='base_link_mount' attached_to='base_link'>
+      <pose>0 0 0 0 0 3.1415926535897931</pose>
+    </frame>
+    <frame name='chassis_base' attached_to='base_link_mount'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='body_fixed_joint' attached_to='base_link'>
+      <pose>0.10525 0 0.22950000000000001 0 0 0</pose>
+    </frame>
+    <frame name='body_base' attached_to='body_fixed_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='left_arm_base_joint' attached_to='arm_base'>
+      <pose>0 0.062 0 -1.5707963267948959 0 0</pose>
+    </frame>
+    <frame name='left_base_link' attached_to='left_arm_base_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='left_hand_flange_joint' attached_to='left_hand_flange'>
+      <pose>0 0 0.021999999999999999 0 0 0</pose>
+    </frame>
+    <frame name='left_hand_hand_base' attached_to='left_hand_flange_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='left_hand_base_joint' attached_to='left_tcp'>
+      <pose>0 0 0 0 0 1.5707963267948959</pose>
+    </frame>
+    <frame name='left_hand_flange' attached_to='left_hand_base_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='left_tcp_joint' attached_to='left_link7'>
+      <pose>0 -0.095000000000000001 0 1.5707963267948957 -1.5707963267948966 0</pose>
+    </frame>
+    <frame name='left_tcp' attached_to='left_tcp_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='right_arm_base_joint' attached_to='arm_base'>
+      <pose>0 -0.062 0 1.5707963267948959 0 0</pose>
+    </frame>
+    <frame name='right_base_link' attached_to='right_arm_base_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='right_hand_flange_joint' attached_to='right_hand_flange'>
+      <pose>0 0 0.021999999999999999 0 0 0</pose>
+    </frame>
+    <frame name='right_hand_hand_base' attached_to='right_hand_flange_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='right_hand_base_joint' attached_to='right_tcp'>
+      <pose>0 0 0 0 0 -1.5707963267948959</pose>
+    </frame>
+    <frame name='right_hand_flange' attached_to='right_hand_base_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='right_tcp_joint' attached_to='right_link7'>
+      <pose>0 -0.095000000000000001 0 1.5707963267948957 -1.5707963267948966 0</pose>
+    </frame>
+    <frame name='right_tcp' attached_to='right_tcp_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='arm_base_joint' attached_to='body_link4'>
+      <pose>7.1612000000000005e-05 0 0.45765 0 0 0</pose>
+    </frame>
+    <frame name='arm_base' attached_to='arm_base_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='body_camera_joint' attached_to='body_link4'>
+      <pose>0.10065 0.024257000000000001 0.28811999999999999 -1.949481299794896 -5.5511151231257827e-17 -1.5707963267948957</pose>
+    </frame>
+    <frame name='body_camera' attached_to='body_camera_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='head_camera_joint' attached_to='head_link2'>
+      <pose>0.097847000000000003 0.046703000000000001 0.12364 -2.215400286794897 0 -1.5707963267948959</pose>
+    </frame>
+    <frame name='head_camera' attached_to='head_camera_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='head_top_camera_joint' attached_to='head_link2'>
+      <pose>0.087773599999999993 0.024568699999999999 0.107989 -2.1002278112113681 0.0016038446958035267 -1.583610269343787</pose>
+    </frame>
+    <frame name='head_top_camera' attached_to='head_top_camera_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='fl_wheel_joint' attached_to='fl_steer'>
+      <pose>0.00071653000000000005 -0.0035660000000000002 -0.13600000000000001 0 0 0</pose>
+    </frame>
+    <frame name='fl_wheel' attached_to='fl_wheel_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='fl_steer_joint' attached_to='base_link'>
+      <pose>0.23072000000000001 0.21737999999999999 0.16600000000000001 0 0 0</pose>
+    </frame>
+    <frame name='fl_steer' attached_to='fl_steer_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='fr_wheel_joint' attached_to='fr_steer'>
+      <pose>-0.00071653000000000005 -0.0035660000000000002 -0.13600000000000001 0 0 0</pose>
+    </frame>
+    <frame name='fr_wheel' attached_to='fr_wheel_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='fr_steer_joint' attached_to='base_link'>
+      <pose>0.22928000000000001 -0.21737999999999999 0.16600000000000001 0 0 0</pose>
+    </frame>
+    <frame name='fr_steer' attached_to='fr_steer_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='rl_wheel_joint' attached_to='rl_steer'>
+      <pose>0.00071653000000000005 0.0035660000000000002 -0.13600000000000001 0 0 0</pose>
+    </frame>
+    <frame name='rl_wheel' attached_to='rl_wheel_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='rl_steer_joint' attached_to='base_link'>
+      <pose>-0.22928000000000001 0.21737999999999999 0.16600000000000001 0 0 0</pose>
+    </frame>
+    <frame name='rl_steer' attached_to='rl_steer_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='rr_wheel_joint' attached_to='rr_steer'>
+      <pose>-0.00071653000000000005 -0.0035660000000000002 -0.13600000000000001 0 0 0</pose>
+    </frame>
+    <frame name='rr_wheel' attached_to='rr_wheel_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='rr_steer_joint' attached_to='base_link'>
+      <pose>-0.23072000000000001 -0.21737999999999999 0.16600000000000001 0 0 0</pose>
+    </frame>
+    <frame name='rr_steer' attached_to='rr_steer_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='base_footprint_joint' attached_to='base_footprint'>
+      <pose>0 0 0.040000000000000001 0 0 0</pose>
+    </frame>
+    <frame name='base_link' attached_to='base_footprint_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+  </model>
+
+  </world>
+</sdf>

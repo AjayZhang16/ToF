@@ -1,0 +1,81 @@
+<!-- 右手前方抓取桌场景：横放水杯轴沿 +Y（相对先前沿 X 再转 90°）。
+     也可用运行时注入：python ... --scene table
+-->
+<mujoco model="FiveAges_W2_table">
+  <include file="scene.xml"/>
+
+  <worldbody>
+    <body name="grasp_table" pos="0.50 -0.55 0">
+      <geom name="table_top" type="box" size="0.28 0.20 0.02" pos="0 0 1.00"
+            rgba="0.55 0.38 0.22 1" contype="1" conaffinity="1"/>
+      <geom name="table_leg_fl" type="box" size="0.025 0.025 0.48" pos="0.255 0.175 0.50"
+            rgba="0.35 0.25 0.15 1" contype="1" conaffinity="1"/>
+      <geom name="table_leg_fr" type="box" size="0.025 0.025 0.48" pos="0.255 -0.175 0.50"
+            rgba="0.35 0.25 0.15 1" contype="1" conaffinity="1"/>
+      <geom name="table_leg_bl" type="box" size="0.025 0.025 0.48" pos="-0.255 0.175 0.50"
+            rgba="0.35 0.25 0.15 1" contype="1" conaffinity="1"/>
+      <geom name="table_leg_br" type="box" size="0.025 0.025 0.48" pos="-0.255 -0.175 0.50"
+            rgba="0.35 0.25 0.15 1" contype="1" conaffinity="1"/>
+      <!-- 托架：轴沿 Y → ±X 侧轨、±Y 端挡 -->
+      <geom name="table_cup_slot_side_0" type="box" size="0.003 0.077 0.009"
+            pos="0.034 0 1.029"
+            rgba="0.42 0.30 0.18 1" contype="1" conaffinity="1" friction="1.5 0.01 0.0001"/>
+      <geom name="table_cup_slot_side_1" type="box" size="0.003 0.077 0.009"
+            pos="-0.034 0 1.029"
+            rgba="0.42 0.30 0.18 1" contype="1" conaffinity="1" friction="1.5 0.01 0.0001"/>
+      <geom name="table_cup_slot_end_0" type="box" size="0.038 0.003 0.009"
+            pos="0 0.071 1.029"
+            rgba="0.42 0.30 0.18 1" contype="1" conaffinity="1" friction="1.5 0.01 0.0001"/>
+      <geom name="table_cup_slot_end_1" type="box" size="0.038 0.003 0.009"
+            pos="0 -0.071 1.029"
+            rgba="0.42 0.30 0.18 1" contype="1" conaffinity="1" friction="1.5 0.01 0.0001"/>
+    </body>
+
+    <!-- 可拖动桌面障碍（Viser gizmo 钉住 freejoint） -->
+    <body name="table_obs_left" pos="0.34 -0.47 1.09">
+      <freejoint name="table_obs_left_free"/>
+      <geom name="table_obs_left_geom" type="box" size="0.045 0.040 0.070"
+            rgba="0.85 0.35 0.25 1" mass="0.5" contype="1" conaffinity="1"/>
+    </body>
+    <body name="table_obs_right" pos="0.66 -0.61 1.09">
+      <freejoint name="table_obs_right_free"/>
+      <geom name="table_obs_right_geom" type="box" size="0.045 0.040 0.070"
+            rgba="0.30 0.55 0.85 1" mass="0.5" contype="1" conaffinity="1"/>
+    </body>
+
+    <!-- 横放再转 90°：绕 X -90°，轴沿 +Y -->
+    <body name="cup" pos="0.50 -0.55 1.050" quat="0.70710678 -0.70710678 0 0">
+      <freejoint name="cup_free"/>
+      <geom name="cup_body" type="cylinder" size="0.028 0.065"
+            rgba="0.72 0.86 0.95 1" mass="0.12"
+            contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="cup_bottom" type="cylinder" size="0.0258 0.006" pos="0 0 -0.059"
+            rgba="0.55 0.70 0.82 1" mass="0.03"
+            contype="1" conaffinity="1"/>
+    </body>
+  </worldbody>
+
+  <!-- 手指运动学钉扎会挤飞杯子：关闭手-杯接触，抓取靠闩锁 -->
+  <contact>
+    <exclude body1="cup" body2="right_tcp"/>
+    <exclude body1="cup" body2="right_hand_flange"/>
+    <exclude body1="cup" body2="right_hand_hand_base"/>
+    <exclude body1="cup" body2="right_hand_thumb_metacarpals_base1"/>
+    <exclude body1="cup" body2="right_hand_thumb_metacarpals_base2"/>
+    <exclude body1="cup" body2="right_hand_thumb_metacarpals"/>
+    <exclude body1="cup" body2="right_hand_thumb_proximal"/>
+    <exclude body1="cup" body2="right_hand_thumb_distal"/>
+    <exclude body1="cup" body2="right_hand_index_proximal"/>
+    <exclude body1="cup" body2="right_hand_index_middle"/>
+    <exclude body1="cup" body2="right_hand_index_distal"/>
+    <exclude body1="cup" body2="right_hand_middle_proximal"/>
+    <exclude body1="cup" body2="right_hand_middle_middle"/>
+    <exclude body1="cup" body2="right_hand_middle_distal"/>
+    <exclude body1="cup" body2="right_hand_ring_proximal"/>
+    <exclude body1="cup" body2="right_hand_ring_middle"/>
+    <exclude body1="cup" body2="right_hand_ring_distal"/>
+    <exclude body1="cup" body2="right_hand_pinky_proximal"/>
+    <exclude body1="cup" body2="right_hand_pinky_middle"/>
+    <exclude body1="cup" body2="right_hand_pinky_distal"/>
+  </contact>
+</mujoco>

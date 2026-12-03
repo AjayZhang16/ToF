@@ -1,0 +1,1858 @@
+<?xml version="1.0" ?>
+<!-- =================================================================================== -->
+<!-- |  FiveAges W2 complete robot description with LinkerHand O7                      | -->
+<!-- |  Source: xacro/robot.xacro type:=linkerhand_o7 (standalone expanded)            | -->
+<!-- =================================================================================== -->
+<robot name="FiveAges W2">
+  <link name="base_footprint"/>
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.04"/>
+  </joint>
+  <link name="base_link"/>
+  <joint name="base_link_mount" type="fixed">
+    <parent link="base_link"/>
+    <child link="chassis_base"/>
+    <origin rpy="0 0 3.141592653589793"/>
+  </joint>
+  <link name="chassis_base">
+    <inertial>
+      <origin xyz="-0.010273 0.00026047 0.1315"/>
+      <mass value="87.15"/>
+      <inertia ixx="0.83411" ixy="-0.00032119" ixz="0.004604" iyy="1.4167" iyz="7.1643E-05" izz="1.7214"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/linkhou_s2/base_link.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.15"/>
+      <geometry>
+        <box size="0.5 0.3 0.2"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.195 0.16"/>
+      <geometry>
+        <box size="0.66 0.16 0.3"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.195 0.16"/>
+      <geometry>
+        <box size="0.66 0.16 0.3"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="rr_steer">
+    <inertial>
+      <origin xyz="-0.00067026 -0.024202 -0.061733"/>
+      <mass value="0.65556"/>
+      <inertia ixx="0.00076736" ixy="-1.7164E-08" ixz="-3.4992E-07" iyy="0.00058611" iyz="-0.00023947" izz="0.00052471"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/linkhou_s2/steer_link.glb" scale="1 -1 1"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="rr_steer_joint" type="fixed">
+    <origin xyz="-0.23072 -0.21738 0.166"/>
+    <parent link="base_link"/>
+    <child link="rr_steer"/>
+  </joint>
+  <link name="rr_wheel">
+    <inertial>
+      <origin xyz="-9.5495E-06 -0.00099178 6.4755E-06"/>
+      <mass value="1.2283"/>
+      <inertia ixx="0.0020567" ixy="-3.2625E-08" ixz="-1.1187E-07" iyy="0.0037677" iyz="1.4797E-07" izz="0.0020568"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/linkhou_s2/wheel.glb" scale="1 -1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0"/>
+      <geometry>
+        <cylinder length="0.046" radius="0.07"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rr_wheel_joint" type="fixed">
+    <origin xyz="-0.00071653 -0.003566 -0.136"/>
+    <parent link="rr_steer"/>
+    <child link="rr_wheel"/>
+  </joint>
+  <link name="rl_steer">
+    <inertial>
+      <origin xyz="0.00067026 0.024202 -0.061733"/>
+      <mass value="0.65556"/>
+      <inertia ixx="0.00076736" ixy="-1.7163E-08" ixz="3.4992E-07" iyy="0.00058611" iyz="0.00023947" izz="0.00052471"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/linkhou_s2/steer_link.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="rl_steer_joint" type="fixed">
+    <origin xyz="-0.22928 0.21738 0.166"/>
+    <parent link="base_link"/>
+    <child link="rl_steer"/>
+  </joint>
+  <link name="rl_wheel">
+    <inertial>
+      <origin xyz="-6.77013827887762E-06 0.000991778701903534 9.34293679251755E-06"/>
+      <mass value="1.22832806539885"/>
+      <inertia ixx="0.0020567891793888" ixy="1.48916704553435E-07" ixz="-1.10605927530389E-07" iyy="0.0037676756883782" iyz="-2.79953606372295E-08" izz="0.00205674185492585"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/linkhou_s2/wheel.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0"/>
+      <geometry>
+        <cylinder length="0.046" radius="0.07"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rl_wheel_joint" type="fixed">
+    <origin xyz="0.00071653 0.003566 -0.136"/>
+    <parent link="rl_steer"/>
+    <child link="rl_wheel"/>
+  </joint>
+  <link name="fr_steer">
+    <inertial>
+      <origin xyz="-0.00067026 -0.024202 -0.061733"/>
+      <mass value="0.65556"/>
+      <inertia ixx="0.00076736" ixy="-1.7163E-08" ixz="-3.4992E-07" iyy="0.00058611" iyz="-0.00023947" izz="0.00052471"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/linkhou_s2/steer_link.glb" scale="1 -1 1"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="fr_steer_joint" type="fixed">
+    <origin xyz="0.22928 -0.21738 0.166"/>
+    <parent link="base_link"/>
+    <child link="fr_steer"/>
+  </joint>
+  <link name="fr_wheel">
+    <inertial>
+      <origin xyz="-6.4606E-06 -0.00099178 9.5769E-06"/>
+      <mass value="1.2283"/>
+      <inertia ixx="0.0020567" ixy="2.462E-08" ixz="-6.9326E-08" iyy="0.0037677" iyz="1.4949E-07" izz="0.0020569"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/linkhou_s2/wheel.glb" scale="1 -1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0"/>
+      <geometry>
+        <cylinder length="0.046" radius="0.07"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fr_wheel_joint" type="fixed">
+    <origin xyz="-0.00071653 -0.003566 -0.136"/>
+    <parent link="fr_steer"/>
+    <child link="fr_wheel"/>
+  </joint>
+  <link name="fl_steer">
+    <inertial>
+      <origin xyz="0.00067026110136939 0.024201895934192 -0.0617332783946613"/>
+      <mass value="0.655558098590739"/>
+      <inertia ixx="0.00076735828499042" ixy="-1.71633678730281E-08" ixz="3.49915403143955E-07" iyy="0.000586107112558297" iyz="0.000239471330998281" izz="0.000524706735782284"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/linkhou_s2/steer_link.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="fl_steer_joint" type="fixed">
+    <origin xyz="0.23072 0.21738 0.166"/>
+    <parent link="base_link"/>
+    <child link="fl_steer"/>
+  </joint>
+  <link name="fl_wheel">
+    <inertial>
+      <origin xyz="-8.3207E-06 0.00099179 8.0258E-06"/>
+      <mass value="1.2283"/>
+      <inertia ixx="0.0020568" ixy="1.515E-07" ixz="-9.5872E-08" iyy="0.0037677" iyz="-1.7122E-09" izz="0.0020567"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/linkhou_s2/wheel.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0"/>
+      <geometry>
+        <cylinder length="0.046" radius="0.07"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fl_wheel_joint" type="fixed">
+    <origin xyz="0.00071653 -0.003566 -0.136"/>
+    <parent link="fl_steer"/>
+    <child link="fl_wheel"/>
+  </joint>
+  <link name="rr_lidar">
+    <inertial>
+      <origin xyz="0.27366 -0.0075 -0.00664"/>
+      <mass value="3696.2"/>
+      <inertia ixx="830.34" ixy="-2.1461E-08" ixz="2.8038E-08" iyy="538.42" iyz="2.5514E-08" izz="538.42"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://sensor_models/meshes/robosense/airy.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="rr_lidar_joint" type="fixed">
+    <origin rpy="0 -0.2617993877991494 3.141592653589793" xyz="0.221633 0.200715 0.325074"/>
+    <parent link="chassis_base"/>
+    <child link="rr_lidar"/>
+  </joint>
+  <link name="fl_lidar">
+    <inertial>
+      <origin xyz="0.27366 -0.0075 -0.00664"/>
+      <mass value="3696.2"/>
+      <inertia ixx="830.34" ixy="-2.1461E-08" ixz="2.8038E-08" iyy="538.42" iyz="2.5514E-08" izz="538.42"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://sensor_models/meshes/robosense/airy.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="fl_lidar_joint" type="fixed">
+    <origin rpy="0 -0.2617993877991494 0" xyz="-0.221633 -0.200715 0.325074"/>
+    <parent link="chassis_base"/>
+    <child link="fl_lidar"/>
+  </joint>
+  <link name="chassis_camera">
+    <visual>
+      <geometry>
+        <mesh filename="package://sensor_models/meshes/linkhou/ds51.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="chassis_camera_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 1.5707963267948966" xyz="-0.3438 -0.00032028 0.159"/>
+    <parent link="chassis_base"/>
+    <child link="chassis_camera"/>
+  </joint>
+  <link name="body_base">
+    <inertial>
+      <origin xyz="-0.000200488559999101 -0.000273639516978452 -0.146062494992026"/>
+      <mass value="8.23744177260185"/>
+      <inertia ixx="0.0427044289140212" ixy="0.000110484904723097" ixz="5.20117375313561E-06" iyy="0.0344639116909607" iyz="-1.07902056768718E-05" izz="0.0490685771548297"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/body/base.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="body_fixed_joint" type="fixed">
+    <origin xyz="0.10525 0 0.2295"/>
+    <parent link="base_link"/>
+    <child link="body_base"/>
+  </joint>
+  <link name="body_link1">
+    <inertial>
+      <origin xyz="-5.26269080900477E-05 -0.000546927086993554 0.159848926806017"/>
+      <mass value="5.6518910145446"/>
+      <inertia ixx="0.129446325951384" ixy="8.587994128406E-06" ixz="9.34570905413505E-06" iyy="0.118974430850637" iyz="0.000463913896532557" izz="0.0161870223281112"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/body/link1.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0 0.17"/>
+      <geometry>
+        <box size="0.15 0.145 0.48"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="body_joint1" type="revolute">
+    <parent link="body_base"/>
+    <child link="body_link1"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="500" lower="-1.352633" upper="0.567" velocity="1"/>
+  </joint>
+  <link name="body_link2">
+    <inertial>
+      <origin xyz="-5.06261699229071E-14 -1.0902390101819E-13 0.172448903272911"/>
+      <mass value="7.6108743790626"/>
+      <inertia ixx="0.168898657844891" ixy="-7.65126788334289E-08" ixz="-2.99913165388078E-14" iyy="0.189588222903554" iyz="-2.80537312130624E-15" izz="0.0218547815193579"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/body/link2.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0 0.18"/>
+      <geometry>
+        <box size="0.16 0.2 0.5"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="body_joint2" type="revolute">
+    <origin xyz="0 0 0.322"/>
+    <parent link="body_link1"/>
+    <child link="body_link2"/>
+    <axis xyz="0 -1 0"/>
+    <limit effort="500" lower="-2.66" upper="1.605" velocity="1"/>
+  </joint>
+  <link name="body_link3">
+    <inertial>
+      <origin xyz="2.24765231915391E-06 -0.017843126813746 0.0199837851518558"/>
+      <mass value="13.7293315804368"/>
+      <inertia ixx="0.0380691419113999" ixy="-6.90768437813021E-08" ixz="3.88596630213136E-06" iyy="0.0443960808652778" iyz="8.97911264129812E-06" izz="0.0332593124725221"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/body/link3.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0 0.032"/>
+      <geometry>
+        <box size="0.13 0.13 0.22"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="body_joint3" type="revolute">
+    <origin xyz="0 0.0019 0.355"/>
+    <parent link="body_link2"/>
+    <child link="body_link3"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="500" lower="-1.745" upper="1.745" velocity="1"/>
+  </joint>
+  <link name="body_link4">
+    <inertial>
+      <origin xyz="-0.0150844595179076 0.00261332042527829 0.274407850772391"/>
+      <mass value="23.7446394325596"/>
+      <inertia ixx="0.320326293119484" ixy="8.41740202015408E-05" ixz="0.000603743723020676" iyy="0.228575723449718" iyz="8.78726038347342E-05" izz="0.136416117968312"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/body/link4.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0091 0 0.25765"/>
+      <geometry>
+        <box size="0.2000 0.32 0.5029"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="body_joint4" type="revolute">
+    <origin xyz="-7.1612E-05 -0.0019 0.14331"/>
+    <parent link="body_link3"/>
+    <child link="body_link4"/>
+    <axis xyz="0 0 -1"/>
+    <limit effort="500" lower="-3.141592653589793" upper="3.141592653589793" velocity="1"/>
+  </joint>
+  <link name="body_camera">
+    <visual>
+      <geometry>
+        <mesh filename="package://sensor_models/meshes/orbbec/336.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="body_camera_joint" type="fixed">
+    <origin rpy="-1.9494812997948965 0 -1.5707963267948966" xyz="0.10065 0.024257 0.28812"/>
+    <parent link="body_link4"/>
+    <child link="body_camera"/>
+  </joint>
+  <link name="head_link1">
+    <inertial>
+      <origin xyz="0.0110684120335558 0.0270955929655894 -0.0849037421704728"/>
+      <mass value="1.76592019732553"/>
+      <inertia ixx="0.00540494211688139" ixy="5.45899583655646E-06" ixz="0.000512508898720623" iyy="0.0045794535946287" iyz="5.71011553188605E-05" izz="0.00441063426341843"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/body/head_yaw.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="head_joint1" type="revolute">
+    <origin xyz="-0.023428 0 0.48475"/>
+    <parent link="body_link4"/>
+    <child link="head_link1"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="500" lower="-0.436" upper="0.436" velocity="1"/>
+  </joint>
+  <link name="head_link2">
+    <inertial>
+      <origin xyz="-0.0151771428301439 -0.00143945296196635 -0.0524451271193214"/>
+      <mass value="1.96836671464479"/>
+      <inertia ixx="0.00378737345531871" ixy="1.23509442005848E-05" ixz="0.000117982756207023" iyy="0.00352320847778892" iyz="-1.03942260573708E-05" izz="0.00568300818653482"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/body/head_pitch.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.025 0 0.04"/>
+      <geometry>
+        <box size="0.15 0.16 0.24"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="head_joint2" type="revolute">
+    <origin xyz="0 0.0 0.15"/>
+    <parent link="head_link1"/>
+    <child link="head_link2"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="500" lower="-0.26" upper="0.26" velocity="1"/>
+  </joint>
+  <link name="head_camera">
+    <visual>
+      <geometry>
+        <mesh filename="package://sensor_models/meshes/orbbec/336L.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="head_camera_joint" type="fixed">
+    <origin rpy="-2.2154002867948965 0 -1.5707963267948966" xyz="0.097847  0.046703 0.12364"/>
+    <parent link="head_link2"/>
+    <child link="head_camera"/>
+  </joint>
+  <link name="arm_base"/>
+  <joint name="arm_base_joint" type="fixed">
+    <origin xyz="7.1612E-05 0 0.45765"/>
+    <parent link="body_link4"/>
+    <child link="arm_base"/>
+  </joint>
+  <link name="head_top_camera"/>
+  <joint name="head_top_camera_joint" type="fixed">
+    <origin rpy="-2.100227811211368 0.0016038446958035316 -1.583610269343787" xyz="0.0877736 0.0245687 0.107989"/>
+    <parent link="head_link2"/>
+    <child link="head_top_camera"/>
+  </joint>
+  <!-- Left Arm -->
+  <joint name="left_arm_base_joint" type="fixed">
+    <parent link="arm_base"/>
+    <child link="left_base_link"/>
+    <origin rpy="-1.5707963267948966 0 0" xyz="0.0 0.062 0"/>
+  </joint>
+  <!-- Right Arm -->
+  <joint name="right_arm_base_joint" type="fixed">
+    <parent link="arm_base"/>
+    <child link="right_base_link"/>
+    <origin rpy="1.5707963267948966 0 0" xyz="0 -0.062 0"/>
+  </joint>
+  <!-- Base Link -->
+  <link name="left_base_link">
+    <inertial>
+      <origin xyz="0.00032267 4.798E-05 0.04066353"/>
+      <mass value="1.1962"/>
+      <inertia ixx="0.00107329" ixy="-1.68E-06" ixz="-1.05E-05" iyy="0.00107003" iyz="-3.43E-06" izz="0.00127315"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://m6_ccs_description/meshes/base.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.041832"/>
+      <geometry>
+        <cylinder length="0.083664" radius="0.051277"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link 1 -->
+  <link name="left_link1">
+    <inertial>
+      <origin xyz="0.00002347 0.00557150 -0.03075998"/>
+      <mass value="1.9705"/>
+      <inertia ixx="0.00492293" ixy="0.00000550" ixz="0.00000193" iyy="0.00526513" iyz="0.00033232" izz="0.00188107"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/arm/link1.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0"/>
+      <geometry>
+        <cylinder length="0.125958" radius="0.057588"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint 1 -->
+  <joint name="left_joint1" type="revolute">
+    <origin rpy="0 0 0" xyz="0 0 0.1745"/>
+    <parent link="left_base_link"/>
+    <child link="left_link1"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="108" lower="-3.106686068549907" upper="3.106686068549907" velocity="3.141592653589793"/>
+  </joint>
+  <!-- Link 2 -->
+  <link name="left_link2">
+    <inertial>
+      <origin xyz="0.00013483 0.06170460 0.00950639"/>
+      <mass value="2.24398"/>
+      <inertia ixx="0.01194933" ixy="0.00000336" ixz="0.00000091" iyy="0.00361581" iyz="-0.00132804" izz="0.01098356"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/arm/link2.glb" scale="1 1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0.099087 0"/>
+      <geometry>
+        <cylinder length="0.078386" radius="0.046717"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint 2 -->
+  <joint name="left_joint2" type="revolute">
+    <origin rpy="1.5707963267948966 0 0"/>
+    <parent link="left_link1"/>
+    <child link="left_link2"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="108" lower="-2.0594885173533086" upper="2.0594885173533086" velocity="3.141592653589793"/>
+  </joint>
+  <!-- Link 3 -->
+  <link name="left_link3">
+    <inertial>
+      <origin xyz="0.00968562 0.00246599 -0.04627302"/>
+      <mass value="1.9242"/>
+      <inertia ixx="0.00718224" ixy="0.00004413" ixz="0.00089552" iyy="0.00762563" iyz="0.00022096" izz="0.00178597"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/arm/link3.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.098932"/>
+      <geometry>
+        <cylinder length="0.089056" radius="0.046717"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0.018119 0 0"/>
+      <geometry>
+        <cylinder length="0.117016" radius="0.049964"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint 3 -->
+  <joint name="left_joint3" type="revolute">
+    <origin rpy="-1.5707963267948966 0 0" xyz="0 0.287 0"/>
+    <parent link="left_link2"/>
+    <child link="left_link3"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="66" lower="-2.9321531433504737" upper="2.9321531433504737" velocity="3.141592653589793"/>
+  </joint>
+  <!-- Link 4 -->
+  <link name="left_link4">
+    <inertial>
+      <origin xyz="0.00850411 -0.04718223 0.00941509"/>
+      <mass value="1.6085"/>
+      <inertia ixx="0.00580480" ixy="-0.00066669" ixz="-0.00012722" iyy="0.00223807" iyz="0.00070523" izz="0.00533060"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/arm/link4.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0.017721 -0.079733 0"/>
+      <geometry>
+        <cylinder length="0.080203" radius="0.041759"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint 4 -->
+  <joint name="left_joint4" type="revolute">
+    <origin rpy="-1.5707963267948966 0 3.141592653589793" xyz="0.018 0 0"/>
+    <parent link="left_link3"/>
+    <child link="left_link4"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="66" lower="-2.4958208303518914" upper="1.0122909661567112" velocity="3.141592653589793"/>
+  </joint>
+  <!-- Link 5 - Mirrored COM and partial inertia -->
+  <link name="left_link5">
+    <inertial>
+      <origin xyz="-0.00051127 -0.00101064 -0.11271739"/>
+      <mass value="2.0883"/>
+      <inertia ixx="0.00626603" ixy="0.00004009" ixz="-5.338e-05" iyy="0.00564387" iyz="6.193e-05" izz="0.00243632"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/arm/link5.glb" scale="1 1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.117153"/>
+      <geometry>
+        <cylinder length="0.14268" radius="0.056747"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint 5 -->
+  <joint name="left_joint5" type="revolute">
+    <origin rpy="-1.5707963267948966 0 3.141592653589793" xyz="0.018 -0.314 0"/>
+    <parent link="left_link4"/>
+    <child link="left_link5"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="18" lower="-2.9321531433504737" upper="2.9321531433504737" velocity="3.141592653589793"/>
+  </joint>
+  <!-- Link 6 - Partially mirrored COM and inertia -->
+  <link name="left_link6">
+    <inertial>
+      <origin xyz="0.00032659 -0.00531336 0.00030182"/>
+      <mass value="0.72496"/>
+      <inertia ixx="0.00046040" ixy="-1.89e-06" ixz="-8.3e-07" iyy="0.00051716" iyz="-0.00000346" izz="0.00042521"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/arm/link6.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0"/>
+      <geometry>
+        <cylinder length="0.108046" radius="0.038348"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint 6 -->
+  <joint name="left_joint6" type="revolute">
+    <origin rpy="1.5707963267948966 -1.5707963267948966 0"/>
+    <parent link="left_link5"/>
+    <child link="left_link6"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="18" lower="-1.0122909661567112" upper="1.0122909661567112" velocity="3.141592653589793"/>
+  </joint>
+  <!-- Link 7 -->
+  <link name="left_link7">
+    <inertial>
+      <origin xyz="-0.00009108 -0.03153255 0.00889371"/>
+      <mass value="0.68606"/>
+      <inertia ixx="0.00173687" ixy="-0.00000345" ixz="-0.00000116" iyy="0.00089035" iyz="0.00030680" izz="0.00139406"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/arm/link7.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 -0.075732 0"/>
+      <geometry>
+        <cylinder length="0.038392" radius="0.041707"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint 7 -->
+  <joint name="left_joint7" type="revolute">
+    <origin rpy="1.5707963267948966 -1.5707963267948966 0"/>
+    <parent link="left_link6"/>
+    <child link="left_link7"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="18" lower="-1.361356816555577" upper="1.361356816555577" velocity="3.141592653589793"/>
+  </joint>
+  <link name="left_tcp"/>
+  <joint name="left_tcp_joint" type="fixed">
+    <origin rpy="1.5707963267948966 -1.5707963267948966 0" xyz="0 -0.095 0"/>
+    <parent link="left_link7"/>
+    <child link="left_tcp"/>
+  </joint>
+  <!-- Base Link -->
+  <link name="right_base_link">
+    <inertial>
+      <origin xyz="0.00032267 4.798E-05 0.04066353"/>
+      <mass value="1.1962"/>
+      <inertia ixx="0.00107329" ixy="-1.68E-06" ixz="-1.05E-05" iyy="0.00107003" iyz="-3.43E-06" izz="0.00127315"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://m6_ccs_description/meshes/base.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.041832"/>
+      <geometry>
+        <cylinder length="0.083664" radius="0.051277"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link 1 -->
+  <link name="right_link1">
+    <inertial>
+      <origin xyz="0.00002347 0.00557150 -0.03075998"/>
+      <mass value="1.9705"/>
+      <inertia ixx="0.00492293" ixy="0.00000550" ixz="0.00000193" iyy="0.00526513" iyz="0.00033232" izz="0.00188107"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/arm/link1.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0"/>
+      <geometry>
+        <cylinder length="0.125958" radius="0.057588"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint 1 -->
+  <joint name="right_joint1" type="revolute">
+    <origin rpy="0 0 0" xyz="0 0 0.1745"/>
+    <parent link="right_base_link"/>
+    <child link="right_link1"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="108" lower="-3.106686068549907" upper="3.106686068549907" velocity="3.141592653589793"/>
+  </joint>
+  <!-- Link 2 -->
+  <link name="right_link2">
+    <inertial>
+      <origin xyz="0.00013483 0.06170460 0.00950639"/>
+      <mass value="2.24398"/>
+      <inertia ixx="0.01194933" ixy="0.00000336" ixz="0.00000091" iyy="0.00361581" iyz="-0.00132804" izz="0.01098356"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/arm/link2.glb" scale="1 1 -1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0.099087 0"/>
+      <geometry>
+        <cylinder length="0.078386" radius="0.046717"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint 2 -->
+  <joint name="right_joint2" type="revolute">
+    <origin rpy="1.5707963267948966 0 0"/>
+    <parent link="right_link1"/>
+    <child link="right_link2"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="108" lower="-2.0594885173533086" upper="2.0594885173533086" velocity="3.141592653589793"/>
+  </joint>
+  <!-- Link 3 -->
+  <link name="right_link3">
+    <inertial>
+      <origin xyz="0.00968562 0.00246599 -0.04627302"/>
+      <mass value="1.9242"/>
+      <inertia ixx="0.00718224" ixy="0.00004413" ixz="0.00089552" iyy="0.00762563" iyz="0.00022096" izz="0.00178597"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/arm/link3.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.098932"/>
+      <geometry>
+        <cylinder length="0.089056" radius="0.046717"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0.018119 0 0"/>
+      <geometry>
+        <cylinder length="0.117016" radius="0.049964"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint 3 -->
+  <joint name="right_joint3" type="revolute">
+    <origin rpy="-1.5707963267948966 0 0" xyz="0 0.287 0"/>
+    <parent link="right_link2"/>
+    <child link="right_link3"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="66" lower="-2.9321531433504737" upper="2.9321531433504737" velocity="3.141592653589793"/>
+  </joint>
+  <!-- Link 4 -->
+  <link name="right_link4">
+    <inertial>
+      <origin xyz="0.00850411 -0.04718223 0.00941509"/>
+      <mass value="1.6085"/>
+      <inertia ixx="0.00580480" ixy="-0.00066669" ixz="-0.00012722" iyy="0.00223807" iyz="0.00070523" izz="0.00533060"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/arm/link4.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0.017721 -0.079733 0"/>
+      <geometry>
+        <cylinder length="0.080203" radius="0.041759"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint 4 -->
+  <joint name="right_joint4" type="revolute">
+    <origin rpy="-1.5707963267948966 0 3.141592653589793" xyz="0.018 0 0"/>
+    <parent link="right_link3"/>
+    <child link="right_link4"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="66" lower="-2.4958208303518914" upper="1.0122909661567112" velocity="3.141592653589793"/>
+  </joint>
+  <!-- Link 5 - Mirrored COM and partial inertia -->
+  <link name="right_link5">
+    <inertial>
+      <origin xyz="0.00051127 0.00101064 -0.11271739"/>
+      <mass value="2.0883"/>
+      <inertia ixx="0.00626603" ixy="0.00004009" ixz="5.338e-05" iyy="0.00564387" iyz="-6.193e-05" izz="0.00243632"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/arm/link5.glb" scale="1 -1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.117153"/>
+      <geometry>
+        <cylinder length="0.14268" radius="0.056747"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint 5 -->
+  <joint name="right_joint5" type="revolute">
+    <origin rpy="-1.5707963267948966 0 3.141592653589793" xyz="0.018 -0.314 0"/>
+    <parent link="right_link4"/>
+    <child link="right_link5"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="18" lower="-2.9321531433504737" upper="2.9321531433504737" velocity="3.141592653589793"/>
+  </joint>
+  <!-- Link 6 - Partially mirrored COM and inertia -->
+  <link name="right_link6">
+    <inertial>
+      <origin xyz="0.00032659 0.00531336 -0.00030182"/>
+      <mass value="0.72496"/>
+      <inertia ixx="0.00046040" ixy="1.89e-06" ixz="8.3e-07" iyy="0.00051716" iyz="-0.00000346" izz="0.00042521"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/arm/link6.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0"/>
+      <geometry>
+        <cylinder length="0.108046" radius="0.038348"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint 6 -->
+  <joint name="right_joint6" type="revolute">
+    <origin rpy="1.5707963267948966 -1.5707963267948966 0"/>
+    <parent link="right_link5"/>
+    <child link="right_link6"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="18" lower="-1.0122909661567112" upper="1.0122909661567112" velocity="3.141592653589793"/>
+  </joint>
+  <!-- Link 7 -->
+  <link name="right_link7">
+    <inertial>
+      <origin xyz="-0.00009108 -0.03153255 0.00889371"/>
+      <mass value="0.68606"/>
+      <inertia ixx="0.00173687" ixy="-0.00000345" ixz="-0.00000116" iyy="0.00089035" iyz="0.00030680" izz="0.00139406"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://fiveages_w2_description/meshes/arm/link7_r.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 -0.075732 0"/>
+      <geometry>
+        <cylinder length="0.038392" radius="0.041707"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint 7 -->
+  <joint name="right_joint7" type="revolute">
+    <origin rpy="1.5707963267948966 -1.5707963267948966 0"/>
+    <parent link="right_link6"/>
+    <child link="right_link7"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="18" lower="-1.361356816555577" upper="1.361356816555577" velocity="3.141592653589793"/>
+  </joint>
+  <link name="right_tcp"/>
+  <joint name="right_tcp_joint" type="fixed">
+    <origin rpy="1.5707963267948966 -1.5707963267948966 0" xyz="0 -0.095 0"/>
+    <parent link="right_link7"/>
+    <child link="right_tcp"/>
+  </joint>
+  <!-- Note: 
+             - gripper_type 不为空时表示使用夹爪（保持原有逻辑）
+             - hand_type 只在需要区分灵巧手时使用（如 linkerhand_o6）
+             - 两者都为空时表示无末端执行器配置
+        -->
+  <link name="left_hand_flange">
+    <inertial>
+      <origin xyz="-0.000388 0.002345 0.0"/>
+      <mass value="0.114"/>
+      <inertia ixx="0.000040105" ixy="0.000000214" ixz="0.0" iyy="0.000085776" iyz="0.0" izz="0.000054044"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/flange.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="left_hand_flange_joint" type="fixed">
+    <origin xyz="0 0 0.022"/>
+    <parent link="left_hand_flange"/>
+    <child link="left_hand_hand_base"/>
+  </joint>
+  <!-- ========================================== -->
+  <!-- 手掌基座 (Hand Base) -->
+  <!-- ========================================== -->
+  <link name="left_hand_hand_base">
+    <inertial>
+      <origin xyz="-0.000897326242450024 -0.000912910200583317 0.0725139361953409"/>
+      <mass value="0.0961317016824249"/>
+      <inertia ixx="0.000102695669168065" ixy="-4.31409372592166e-07" ixz="-1.88110470378979E-06" iyy="6.48454975844519e-05" iyz="8.30780063139162e-07" izz="4.84048917293055e-05"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/base.glb" scale="1 1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/base.glb" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- ========================================== -->
+  <!-- 拇指部分 (Thumb) -->
+  <!-- ========================================== -->
+  <link name="left_hand_thumb_metacarpals_base1">
+    <inertial>
+      <origin xyz="0.0284788894151386 0.00319256506714694 6.34018160309141e-05"/>
+      <mass value="0.008458166602164"/>
+      <inertia ixx="1.40225525565718e-06" ixy="-1.17424349448493e-07" ixz="-2.44371914829917E-08" iyy="9.81539909312112e-07" iyz="7.1653181934508e-08" izz="7.37573294246133e-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_metacarpals_base1.glb" scale="1 1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_metacarpals_base1.glb" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_thumb_joint3" type="revolute">
+    <origin xyz="-0.0116 -0.018174 0.061651"/>
+    <parent link="left_hand_hand_base"/>
+    <child link="left_hand_thumb_metacarpals_base1"/>
+    <axis xyz="-1 0 0"/>
+    <limit effort="100" lower="0" upper="1.1339" velocity="1"/>
+  </joint>
+  <link name="left_hand_thumb_metacarpals_base2">
+    <inertial>
+      <origin xyz="0.00182516382933488 -0.00607106068295837 -0.000214940429845767"/>
+      <mass value="0.00244725544623658"/>
+      <inertia ixx="1.15294300077379e-07" ixy="-1.36533145830047e-08" ixz="3.23841467478572E-09" iyy="9.92749908987612e-08" iyz="1.07600446113149e-08" izz="6.88505588241704e-08"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_metacarpals_base2.glb" scale="1 1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_metacarpals_base2.glb" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_thumb_joint2" type="revolute">
+    <origin rpy="0.22683 0 0" xyz="0.0358 0.00065771 0.0001518"/>
+    <parent link="left_hand_thumb_metacarpals_base1"/>
+    <child link="left_hand_thumb_metacarpals_base2"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="100" lower="0" upper="1.9189" velocity="1"/>
+  </joint>
+  <link name="left_hand_thumb_metacarpals">
+    <inertial>
+      <origin xyz="0.00183661017256971 3.49566626065695e-06 0.0269904788747289"/>
+      <mass value="0.0152012572365745"/>
+      <inertia ixx="2.95371158081021E-06" ixy="-4.54881278719267e-11" ixz="1.58085781844444E-07" iyy="3.84771656182606E-06" iyz="-4.17660185279459e-10" izz="1.32008384606666E-06"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_metacarpals.glb" scale="1 1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_metacarpals.glb" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_thumb_joint1" type="revolute">
+    <origin rpy="0 -0.9163 1.8628" xyz="0.00456 -0.015168 -0.0019302"/>
+    <parent link="left_hand_thumb_metacarpals_base2"/>
+    <child link="left_hand_thumb_metacarpals"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="0.5146" velocity="1"/>
+  </joint>
+  <link name="left_hand_thumb_proximal">
+    <inertial>
+      <origin xyz="0.00159261656614682 -4.26271875718365e-06 0.0151572133876173"/>
+      <mass value="0.00662223485589349"/>
+      <inertia ixx="1.01526067183447E-06" ixy="6.57953741828722e-12" ixz="4.42238344019023E-08" iyy="9.10424298550283E-07" iyz="-2.53232461107778e-11" izz="4.47461469264052E-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_proximal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_proximal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_thumb_mcp" type="revolute">
+    <origin xyz="0.0061722 0 0.047968"/>
+    <parent link="left_hand_thumb_metacarpals"/>
+    <child link="left_hand_thumb_proximal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="0.7152" velocity="1"/>
+    <mimic joint="left_hand_thumb_joint1" multiplier="1.3898" offset="0"/>
+  </joint>
+  <link name="left_hand_thumb_distal">
+    <inertial>
+      <origin xyz="-0.0013880494999034 -1.94438553298426e-06 0.0115761189575842"/>
+      <mass value="0.00512789763491093"/>
+      <inertia ixx="3.30786128125052e-07" ixy="3.38117874372216e-10" ixz="1.0468342808867E-07" iyy="3.23606985378064E-07" iyz="1.2456516130763e-10" izz="2.48874226680203E-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_distal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_distal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_thumb_ip" type="revolute">
+    <origin xyz="-0.00017064 0 0.038665"/>
+    <parent link="left_hand_thumb_proximal"/>
+    <child link="left_hand_thumb_distal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="0.7763" velocity="1"/>
+    <mimic joint="left_hand_thumb_joint1" multiplier="1.5085" offset="0"/>
+  </joint>
+  <!-- ========================================== -->
+  <!-- 食指部分 (Index Finger) -->
+  <!-- ========================================== -->
+  <link name="left_hand_index_proximal">
+    <inertial>
+      <origin xyz="-0.00123185123301241 -2.04548143356575e-06 0.0182404213309983"/>
+      <mass value="0.00316246744707535"/>
+      <inertia ixx="3.57097105403266e-07" ixy="-3.43445484515311e-12" ixz="4.15201790411686e-08" iyy="3.51905930878584e-07" iyz="-1.71663811116817e-10" izz="1.40910674767013e-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_index_joint" type="revolute">
+    <origin xyz="0.0022097 -0.027177 0.12685"/>
+    <parent link="left_hand_hand_base"/>
+    <child link="left_hand_index_proximal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.3607" velocity="1"/>
+  </joint>
+  <link name="left_hand_index_middle">
+    <inertial>
+      <origin xyz="-0.00252079745356534 2.18958247855117e-06 0.0110357094011752"/>
+      <mass value="0.00283043920494194"/>
+      <inertia ixx="2.60908427607277E-07" ixy="-5.76712864978736e-11" ixz="4.02265931111058E-08" iyy="2.33077518753956E-07" iyz="2.86057149655759e-11" izz="1.26672509764601E-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_index_pip" type="revolute">
+    <origin xyz="-0.0010861 0 0.035634"/>
+    <parent link="left_hand_index_proximal"/>
+    <child link="left_hand_index_middle"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.8317" velocity="1"/>
+    <mimic joint="left_hand_index_joint" multiplier="1.3462" offset="0"/>
+  </joint>
+  <link name="left_hand_index_distal">
+    <inertial>
+      <origin xyz="-0.000622398114496395 -4.7582277233893e-06 0.0121501692675341"/>
+      <mass value="0.00314451965833553"/>
+      <inertia ixx="1.63942742295834e-07" ixy="-1.95092189220806e-11" ixz="4.2875333048186E-08" iyy="1.48361206420248e-07" iyz="1.96954369466669e-10" izz="9.79298337097917e-08"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_index_dip" type="revolute">
+    <origin xyz="-0.0052857 0 0.025703"/>
+    <parent link="left_hand_index_middle"/>
+    <child link="left_hand_index_distal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="0.628" velocity="1"/>
+    <mimic joint="left_hand_index_joint" multiplier="0.4615" offset="0"/>
+  </joint>
+  <!-- ========================================== -->
+  <!-- 中指部分 (Middle Finger) -->
+  <!-- ========================================== -->
+  <link name="left_hand_middle_proximal">
+    <inertial>
+      <origin xyz="-0.00123185123301218 -2.04548143201144e-06 0.0182404213309955"/>
+      <mass value="0.00316246744707548"/>
+      <inertia ixx="3.57097105403253e-07" ixy="-3.46899475635862e-12" ixz="4.15201790403923e-08" iyy="3.51905930879004e-07" iyz="-8.52796735517462e-11" izz="1.40910674767359e-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_middle_joint" type="revolute">
+    <origin xyz="0.0022097 -0.0081771 0.13185"/>
+    <parent link="left_hand_hand_base"/>
+    <child link="left_hand_middle_proximal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.3607" velocity="1"/>
+  </joint>
+  <link name="left_hand_middle_middle">
+    <inertial>
+      <origin xyz="-0.00252079745356536 2.18958247860668e-06 0.0110357094011748"/>
+      <mass value="0.00283043920494191"/>
+      <inertia ixx="2.60908427607323E-07" ixy="-5.76712865051872e-11" ixz="4.02265931108534E-08" iyy="2.33077518753998E-07" iyz="2.86057149655804e-11" izz="1.26672509764487E-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_middle_pip" type="revolute">
+    <origin xyz="-0.0010861 0 0.035634"/>
+    <parent link="left_hand_middle_proximal"/>
+    <child link="left_hand_middle_middle"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.8317" velocity="1"/>
+    <mimic joint="left_hand_middle_joint" multiplier="1.3462" offset="0"/>
+  </joint>
+  <link name="left_hand_middle_distal">
+    <inertial>
+      <origin xyz="-0.000622396956367996 -4.75547870656956e-06 0.0121501746972332"/>
+      <mass value="0.00314452215229741"/>
+      <inertia ixx="1.63942843869602e-07" ixy="-1.95108447882703e-11" ixz="4.28753700914127E-08" iyy="1.48361290039306e-07" iyz="1.969296613704e-10" izz="9.79299084563893e-08"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_middle_dip" type="revolute">
+    <origin xyz="-0.0052857 0 0.025703"/>
+    <parent link="left_hand_middle_middle"/>
+    <child link="left_hand_middle_distal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="0.628" velocity="1"/>
+    <mimic joint="left_hand_middle_joint" multiplier="0.4615" offset="0"/>
+  </joint>
+  <!-- ========================================== -->
+  <!-- 无名指部分 (Ring Finger) -->
+  <!-- ========================================== -->
+  <link name="left_hand_ring_proximal">
+    <inertial>
+      <origin xyz="-0.00123185123301686 -2.04548143697969e-06 0.0182404213310381"/>
+      <mass value="0.00316246744706943"/>
+      <inertia ixx="3.57097105403003e-07" ixy="-3.43445465421392e-12" ixz="4.15201790411539e-08" iyy="3.51905930878337e-07" iyz="-8.52603686928918e-11" izz="1.40910674766989e-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_ring_joint" type="revolute">
+    <origin xyz="0.0022097 0.010823 0.12685"/>
+    <parent link="left_hand_hand_base"/>
+    <child link="left_hand_ring_proximal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.3607" velocity="1"/>
+  </joint>
+  <link name="left_hand_ring_middle">
+    <inertial>
+      <origin xyz="-0.00252079745356525 2.18958247852341e-06 0.011035709401175"/>
+      <mass value="0.00283043920494193"/>
+      <inertia ixx="2.60908427607274E-07" ixy="-5.76712865025782e-11" ixz="4.02265931110629E-08" iyy="2.3307751875386E-07" iyz="2.86057149665485e-11" izz="1.26672509764501E-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_ring_pip" type="revolute">
+    <origin xyz="-0.0010861 0 0.035634"/>
+    <parent link="left_hand_ring_proximal"/>
+    <child link="left_hand_ring_middle"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.8317" velocity="1"/>
+    <mimic joint="left_hand_ring_joint" multiplier="1.3462" offset="0"/>
+  </joint>
+  <link name="left_hand_ring_distal">
+    <inertial>
+      <origin xyz="-0.00062239705526124 -4.75697558710575e-06 0.0121501695601819"/>
+      <mass value="0.00314452007951333"/>
+      <inertia ixx="1.63942748831931e-07" ixy="-1.95201740096707e-11" ixz="4.28753293231027E-08" iyy="1.48361196403427e-07" iyz="1.96957355280363e-10" izz="9.79298505176024e-08"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_ring_dip" type="revolute">
+    <origin xyz="-0.0052857 0 0.025703"/>
+    <parent link="left_hand_ring_middle"/>
+    <child link="left_hand_ring_distal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="0.628" velocity="1"/>
+    <mimic joint="left_hand_ring_joint" multiplier="0.4615" offset="0"/>
+  </joint>
+  <!-- ========================================== -->
+  <!-- 小指部分 (Pinky Finger) -->
+  <!-- ========================================== -->
+  <link name="left_hand_pinky_proximal">
+    <inertial>
+      <origin xyz="-0.00123185123301017 -2.04548143162286e-06 0.018240421330975"/>
+      <mass value="0.00316246744707885"/>
+      <inertia ixx="3.57097105403429e-07" ixy="-3.43445483922012e-12" ixz="4.15201790411223e-08" iyy="3.51905930879021e-07" iyz="-8.52603686898309e-11" izz="1.40910674767324e-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_pinky_joint" type="revolute">
+    <origin xyz="0.0022097 0.029823 0.12185"/>
+    <parent link="left_hand_hand_base"/>
+    <child link="left_hand_pinky_proximal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.3607" velocity="1"/>
+  </joint>
+  <link name="left_hand_pinky_middle">
+    <inertial>
+      <origin xyz="-0.00252079745356543 2.18958247849566e-06 0.0110357094011744"/>
+      <mass value="0.00283043920494193"/>
+      <inertia ixx="2.60908427607402E-07" ixy="-5.76712865055921e-11" ixz="4.02265931105376E-08" iyy="2.33077518754123E-07" iyz="2.8605714962065e-11" izz="1.26672509764658E-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_pinky_pip" type="revolute">
+    <origin xyz="-0.0010861 0 0.035634"/>
+    <parent link="left_hand_pinky_proximal"/>
+    <child link="left_hand_pinky_middle"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.8317" velocity="1"/>
+    <mimic joint="left_hand_pinky_joint" multiplier="1.3462" offset="0"/>
+  </joint>
+  <link name="left_hand_pinky_distal">
+    <inertial>
+      <origin xyz="-0.000622397234656704 -4.75744725214611e-06 0.0121501744713063"/>
+      <mass value="0.00314452214586484"/>
+      <inertia ixx="1.63942853705936e-07" ixy="-1.95026824844707e-11" ixz="4.28753747717248E-08" iyy="1.48361304396804e-07" iyz="1.96929872257974e-10" izz="9.79299058734353e-08"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hand_pinky_dip" type="revolute">
+    <origin xyz="-0.0052857 0 0.025703"/>
+    <parent link="left_hand_pinky_middle"/>
+    <child link="left_hand_pinky_distal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="0.628" velocity="1"/>
+    <mimic joint="left_hand_pinky_joint" multiplier="0.4615" offset="0"/>
+  </joint>
+  <joint name="left_hand_base_joint" type="fixed">
+    <origin rpy="0 0 1.5707963267948966"/>
+    <parent link="left_tcp"/>
+    <child link="left_hand_flange"/>
+  </joint>
+  <link name="right_hand_flange">
+    <inertial>
+      <origin xyz="-0.000388 0.002345 0.0"/>
+      <mass value="0.114"/>
+      <inertia ixx="0.000040105" ixy="0.000000214" ixz="0.0" iyy="0.000085776" iyz="0.0" izz="0.000054044"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/flange.glb"/>
+      </geometry>
+    </visual>
+  </link>
+  <joint name="right_hand_flange_joint" type="fixed">
+    <origin xyz="0 0 0.022"/>
+    <parent link="right_hand_flange"/>
+    <child link="right_hand_hand_base"/>
+  </joint>
+  <!-- ========================================== -->
+  <!-- 手掌基座 (Hand Base) -->
+  <!-- ========================================== -->
+  <link name="right_hand_hand_base">
+    <inertial>
+      <origin xyz="-0.000635826168353301 0.000912910200583317 0.0808531524968522"/>
+      <mass value="0.115532510357281"/>
+      <inertia ixx="0.000103865728174833" ixy="4.31409372592166e-07" ixz="-1.88110470378979E-06" iyy="6.66546428907319e-05" iyz="-8.30780063139162e-07" izz="4.97086581300188e-05"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/base.glb" scale="1 -1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/base.glb" scale="1 -1 1"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- ========================================== -->
+  <!-- 拇指部分 (Thumb) -->
+  <!-- ========================================== -->
+  <link name="right_hand_thumb_metacarpals_base1">
+    <inertial>
+      <origin xyz="0.0243580400165841 -0.00319256506714694 -0.00133528896045803"/>
+      <mass value="0.0140456690808547"/>
+      <inertia ixx="4.03793977591736e-06" ixy="1.17424349448493e-07" ixz="-2.44371914829917E-08" iyy="1.52575111360524e-06" iyz="-7.1653181934508e-08" izz="2.85304047365918e-06"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_metacarpals_base1.glb" scale="1 -1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_metacarpals_base1.glb" scale="1 -1 1"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_thumb_joint3" type="revolute">
+    <origin xyz="-0.0116 0.018174 0.061651"/>
+    <parent link="right_hand_hand_base"/>
+    <child link="right_hand_thumb_metacarpals_base1"/>
+    <axis xyz="1 0 0"/>
+    <limit effort="100" lower="0" upper="1.1339" velocity="1"/>
+  </joint>
+  <link name="right_hand_thumb_metacarpals_base2">
+    <inertial>
+      <origin xyz="0.00213681318180131 0.00607106068295837 -0.000263312556487913"/>
+      <mass value="0.00582710539297639"/>
+      <inertia ixx="3.15922714505223e-07" ixy="1.36533145830047e-08" ixz="3.23841467478572E-09" iyy="2.74612320744176e-07" iyz="-1.07600446113149e-08" izz="1.76908032965576e-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_metacarpals_base2.glb" scale="1 -1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_metacarpals_base2.glb" scale="1 -1 1"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_thumb_joint2" type="revolute">
+    <origin rpy="-0.22683 0 0" xyz="0.0358 -0.00065771 0.0001518"/>
+    <parent link="right_hand_thumb_metacarpals_base1"/>
+    <child link="right_hand_thumb_metacarpals_base2"/>
+    <axis xyz="0 0 -1"/>
+    <limit effort="100" lower="0" upper="1.9189" velocity="1"/>
+  </joint>
+  <link name="right_hand_thumb_metacarpals">
+    <inertial>
+      <origin xyz="0.00183660291644091 -3.49566626065695e-06 0.0269904788747289"/>
+      <mass value="0.0152012310446388"/>
+      <inertia ixx="2.95371158081021E-06" ixy="4.54881278719267e-11" ixz="1.58085781844444E-07" iyy="3.84771656182606E-06" iyz="4.17660185279459e-10" izz="1.32008384606666E-06"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_metacarpals.glb" scale="1 -1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_metacarpals.glb" scale="1 -1 1"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_thumb_joint1" type="revolute">
+    <origin rpy="0 -0.9163 -1.8628" xyz="0.00456 0.015168 -0.0019302"/>
+    <parent link="right_hand_thumb_metacarpals_base2"/>
+    <child link="right_hand_thumb_metacarpals"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="0.5146" velocity="1"/>
+  </joint>
+  <link name="right_hand_thumb_proximal">
+    <inertial>
+      <origin xyz="0.00159270655316215 4.26271875718365e-06 0.0151572133876173"/>
+      <mass value="0.00662229628279784"/>
+      <inertia ixx="1.01526067183447E-06" ixy="-6.57953741828722e-12" ixz="4.42238344019023E-08" iyy="9.10424298550283E-07" iyz="2.53232461107778e-11" izz="4.47461469264052E-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_proximal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_proximal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_thumb_mcp" type="revolute">
+    <origin xyz="0.0061722 0 0.047968"/>
+    <parent link="right_hand_thumb_metacarpals"/>
+    <child link="right_hand_thumb_proximal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="0.7152" velocity="1"/>
+    <mimic joint="right_hand_thumb_joint1" multiplier="1.3898" offset="0"/>
+  </joint>
+  <link name="right_hand_thumb_distal">
+    <inertial>
+      <origin xyz="-0.00138915766541476 1.94438553298426e-06 0.0115789718721026"/>
+      <mass value="0.00512930046605133"/>
+      <inertia ixx="3.3096790319488e-07" ixy="-3.38117874372216e-10" ixz="1.0468342808867E-07" iyy="3.23606985378064E-07" iyz="-1.2456516130763e-10" izz="2.48874226680203E-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_distal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/thumb_distal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_thumb_ip" type="revolute">
+    <origin xyz="-0.00017064 0 0.038665"/>
+    <parent link="right_hand_thumb_proximal"/>
+    <child link="right_hand_thumb_distal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="0.7763" velocity="1"/>
+    <mimic joint="right_hand_thumb_joint1" multiplier="1.5085" offset="0"/>
+  </joint>
+  <!-- ========================================== -->
+  <!-- 食指部分 (Index Finger) -->
+  <!-- ========================================== -->
+  <link name="right_hand_index_proximal">
+    <inertial>
+      <origin xyz="-0.000134757090763184 2.04548143356575e-06 0.0104816315652075"/>
+      <mass value="0.00654982590538705"/>
+      <inertia ixx="4.4387863322219e-07" ixy="3.43445484515311e-12" ixz="2.49386934436226e-08" iyy="4.58697796485196e-07" iyz="1.71663811116817e-10" izz="1.74228691388322e-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_index_joint" type="revolute">
+    <origin xyz="0.0022097 0.027177 0.12685"/>
+    <parent link="right_hand_hand_base"/>
+    <child link="right_hand_index_proximal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.3607" velocity="1"/>
+  </joint>
+  <link name="right_hand_index_middle">
+    <inertial>
+      <origin xyz="-0.00252079745356534 -2.18958247855117e-06 0.0110357094011752"/>
+      <mass value="0.00283043635989883"/>
+      <inertia ixx="2.60908427607277E-07" ixy="5.76712864978736e-11" ixz="4.02265931111058E-08" iyy="2.33077518753956E-07" iyz="-2.86057149655759e-11" izz="1.26672509764601E-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_index_pip" type="revolute">
+    <origin xyz="-0.0010861 0 0.035634"/>
+    <parent link="right_hand_index_proximal"/>
+    <child link="right_hand_index_middle"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.8317" velocity="1"/>
+    <mimic joint="right_hand_index_joint" multiplier="1.3462" offset="0"/>
+  </joint>
+  <link name="right_hand_index_distal">
+    <inertial>
+      <origin xyz="-0.000622482641131194 4.7582277233893e-06 0.0121505004635115"/>
+      <mass value="0.00314458616089874"/>
+      <inertia ixx="1.63947556753414e-07" ixy="1.95092189220806e-11" ixz="4.2875333048186E-08" iyy="1.48366028231131e-07" iyz="-1.96954369466669e-10" izz="9.79320068649637e-08"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_index_dip" type="revolute">
+    <origin xyz="-0.0052857 0 0.025703"/>
+    <parent link="right_hand_index_middle"/>
+    <child link="right_hand_index_distal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="0.638" velocity="1"/>
+    <mimic joint="right_hand_index_joint" multiplier="0.4615" offset="0"/>
+  </joint>
+  <!-- ========================================== -->
+  <!-- 中指部分 (Middle Finger) -->
+  <!-- ========================================== -->
+  <link name="right_hand_middle_proximal">
+    <inertial>
+      <origin xyz="-0.000134759525542065 2.04548143201144e-06 0.0104816256254227"/>
+      <mass value="0.00654982976492332"/>
+      <inertia ixx="4.43878677686474e-07" ixy="3.46899475635862e-12" ixz="2.49386340433594e-08" iyy="4.58697936345066e-07" iyz="8.52796735517462e-11" izz="1.74228809222635e-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_middle_joint" type="revolute">
+    <origin xyz="0.0022097 0.0081771 0.13185"/>
+    <parent link="right_hand_hand_base"/>
+    <child link="right_hand_middle_proximal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.3607" velocity="1"/>
+  </joint>
+  <link name="right_hand_middle_middle">
+    <inertial>
+      <origin xyz="-0.00252079745356536 -2.18958247860668e-06 0.0110357094011748"/>
+      <mass value="0.00283043635989613"/>
+      <inertia ixx="2.60908427607323E-07" ixy="5.76712865051872e-11" ixz="4.02265931108534E-08" iyy="2.33077518753998E-07" iyz="-2.86057149655804e-11" izz="1.26672509764487E-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_middle_pip" type="revolute">
+    <origin xyz="-0.0010861 0 0.035634"/>
+    <parent link="right_hand_middle_proximal"/>
+    <child link="right_hand_middle_middle"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.8317" velocity="1"/>
+    <mimic joint="right_hand_middle_joint" multiplier="1.3462" offset="0"/>
+  </joint>
+  <link name="right_hand_middle_distal">
+    <inertial>
+      <origin xyz="-0.000622482698909851 4.75547870656956e-06 0.0121505005518132"/>
+      <mass value="0.00314458619941957"/>
+      <inertia ixx="1.63947561150062e-07" ixy="1.95108447882703e-11" ixz="4.28753700914127E-08" iyy="1.48366032281885e-07" iyz="-1.969296613704e-10" izz="9.79320086242323e-08"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_middle_dip" type="revolute">
+    <origin xyz="-0.0052857 0 0.025703"/>
+    <parent link="right_hand_middle_middle"/>
+    <child link="right_hand_middle_distal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="0.628" velocity="1"/>
+    <mimic joint="right_hand_middle_joint" multiplier="0.4615" offset="0"/>
+  </joint>
+  <!-- ========================================== -->
+  <!-- 无名指部分 (Ring Finger) -->
+  <!-- ========================================== -->
+  <link name="right_hand_ring_proximal">
+    <inertial>
+      <origin xyz="-0.000134757090654265 2.04548143697969e-06 0.0104816315647394"/>
+      <mass value="0.00654982590560025"/>
+      <inertia ixx="4.43878633229728e-07" ixy="3.43445465421392e-12" ixz="2.4938693441459e-08" iyy="4.58697796493645e-07" iyz="8.52603686928918e-11" izz="1.74228691390674e-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_ring_joint" type="revolute">
+    <origin xyz="0.0022097 -0.010823 0.12685"/>
+    <parent link="right_hand_hand_base"/>
+    <child link="right_hand_ring_proximal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.3607" velocity="1"/>
+  </joint>
+  <link name="right_hand_ring_middle">
+    <inertial>
+      <origin xyz="-0.00252079745356525 -2.18958247852341e-06 0.011035709401175"/>
+      <mass value="0.00283043635989883"/>
+      <inertia ixx="2.60908427607274E-07" ixy="5.76712865025782e-11" ixz="4.02265931110629E-08" iyy="2.3307751875386E-07" iyz="-2.86057149665485e-11" izz="1.26672509764501E-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_ring_pip" type="revolute">
+    <origin xyz="-0.0010861 0 0.035634"/>
+    <parent link="right_hand_ring_proximal"/>
+    <child link="right_hand_ring_middle"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.8317" velocity="1"/>
+    <mimic joint="right_hand_ring_joint" multiplier="1.3462" offset="0"/>
+  </joint>
+  <link name="right_hand_ring_distal">
+    <inertial>
+      <origin xyz="-0.000622482751969862 4.75697558710575e-06 0.0121505007069385"/>
+      <mass value="0.00314458625244518"/>
+      <inertia ixx="1.63947569170933e-07" ixy="1.95201740096707e-11" ixz="4.28753293231027E-08" iyy="1.48366039100571e-07" iyz="-1.96957355280363e-10" izz="9.79320099040398e-08"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_ring_dip" type="revolute">
+    <origin xyz="-0.0052857 0 0.025703"/>
+    <parent link="right_hand_ring_middle"/>
+    <child link="right_hand_ring_distal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="0.628" velocity="1"/>
+    <mimic joint="right_hand_ring_joint" multiplier="0.4615" offset="0"/>
+  </joint>
+  <!-- ========================================== -->
+  <!-- 小指部分 (Pinky Finger) -->
+  <!-- ========================================== -->
+  <link name="right_hand_pinky_proximal">
+    <inertial>
+      <origin xyz="-0.000134757090711979 2.04548143162286e-06 0.0104816315647464"/>
+      <mass value="0.00654982590561137"/>
+      <inertia ixx="4.43878633231969e-07" ixy="3.43445483922012e-12" ixz="2.49386934439635e-08" iyy="4.58697796494382e-07" iyz="8.52603686898309e-11" izz="1.7422869138941e-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_proximal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_pinky_joint" type="revolute">
+    <origin xyz="0.0022097 -0.029823 0.12185"/>
+    <parent link="right_hand_hand_base"/>
+    <child link="right_hand_pinky_proximal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.3607" velocity="1"/>
+  </joint>
+  <link name="right_hand_pinky_middle">
+    <inertial>
+      <origin xyz="-0.00252079745356543 -2.18958247849566e-06 0.0110357094011744"/>
+      <mass value="0.00283043635989883"/>
+      <inertia ixx="2.60908427607402E-07" ixy="5.76712865055921e-11" ixz="4.02265931105376E-08" iyy="2.33077518754123E-07" iyz="-2.8605714962065e-11" izz="1.26672509764658E-07"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_middle.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_pinky_pip" type="revolute">
+    <origin xyz="-0.0010861 0 0.035634"/>
+    <parent link="right_hand_pinky_proximal"/>
+    <child link="right_hand_pinky_middle"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="1.8317" velocity="1"/>
+    <mimic joint="right_hand_pinky_joint" multiplier="1.3462" offset="0"/>
+  </joint>
+  <link name="right_hand_pinky_distal">
+    <inertial>
+      <origin xyz="-0.000622482885686896 4.75744725214611e-06 0.0121505009269268"/>
+      <mass value="0.00314458634356863"/>
+      <inertia ixx="1.63947580158185e-07" ixy="1.95026824844707e-11" ixz="4.28753747717248E-08" iyy="1.4836604901918e-07" iyz="-1.96929872257974e-10" izz="9.79320135710845e-08"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://linkerhand_description/meshes/o7/index_distal.glb"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hand_pinky_dip" type="revolute">
+    <origin xyz="-0.0052857 0 0.025703"/>
+    <parent link="right_hand_pinky_middle"/>
+    <child link="right_hand_pinky_distal"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" lower="0" upper="0.628" velocity="1"/>
+    <mimic joint="right_hand_pinky_joint" multiplier="0.4615" offset="0"/>
+  </joint>
+  <joint name="right_hand_base_joint" type="fixed">
+    <origin rpy="0 0 -1.5707963267948966"/>
+    <parent link="right_tcp"/>
+    <child link="right_hand_flange"/>
+  </joint>
+</robot>
