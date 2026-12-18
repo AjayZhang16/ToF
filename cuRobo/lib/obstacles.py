@@ -835,8 +835,14 @@ def filter_cuboids_near_bodies(
     data,
     body_ids: list[int] | tuple[int, ...],
     radius: float,
+    *,
+    max_drop_dim: float | None = None,
 ) -> list:
-    """丢掉中心落在手部邻域内的 ToF Cuboid（体素残留也会被清掉）。"""
+    """丢掉中心落在手部邻域内的 ToF Cuboid（体素残留也会被清掉）。
+
+    ``max_drop_dim`` 若给定，只丢掉最大边长不超过该值的小块，避免把手边的
+    粉墙 / 蓝障整块从场景里删掉。
+    """
     if not cuboids_w or not body_ids or float(radius) <= 0.0:
         return cuboids_w
     centers = []
@@ -850,6 +856,11 @@ def filter_cuboids_near_bodies(
         if pose is None:
             kept.append(c)
             continue
+        dims = getattr(c, "dims", None)
+        if max_drop_dim is not None and dims is not None:
+            if max(float(x) for x in list(dims)[:3]) > float(max_drop_dim):
+                kept.append(c)
+                continue
         p = np.asarray(pose[:3], dtype=np.float64)
         if float(np.linalg.norm(centers_a - p, axis=1).min()) <= r:
             continue

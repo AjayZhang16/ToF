@@ -3,7 +3,7 @@
   <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast"/>
   <visual>
     <headlight diffuse="0.85 0.85 0.85" ambient="0.35 0.35 0.35" specular="0.15 0.15 0.15"/>
-    <global azimuth="140" elevation="-20"/>
+    <global azimuth="140" elevation="-20" offwidth="1920" offheight="1080"/>
   </visual>
   <default>
     <default class="visual">

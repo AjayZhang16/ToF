@@ -5,7 +5,7 @@
   <include file="scene.xml"/>
 
   <worldbody>
-    <body name="grasp_table" pos="0.50 -0.55 0" quat="0.70710678 0 0 0.70710678">
+    <body name="grasp_table" pos="0.55 -0.55 0" quat="0.70710678 0 0 0.70710678">
       <geom name="table_top" type="box" size="0.38 0.28 0.02" pos="0 0 1.08"
             rgba="0.55 0.38 0.22 1" contype="1" conaffinity="1"/>
       <geom name="table_leg_fl" type="box" size="0.025 0.025 0.52" pos="0.355 0.255 0.54"
@@ -34,7 +34,7 @@
     </body>
 
     <!-- 合并障碍：粉墙 + 蓝块沿 +Y 延长堵缝；同一 freejoint，不随桌子旋转 -->
-    <body name="table_obs_left" pos="0.511 -0.416 1.259" quat="0.70710678 -0.70710678 0 0">
+    <body name="table_obs_left" pos="0.561 -0.416 1.259" quat="0.70710678 -0.70710678 0 0">
       <freejoint name="table_obs_left_free"/>
       <geom name="table_obs_left_geom" type="box" size="0.20 0.15 0.02"
             rgba="0.90 0.40 0.65 1" mass="1.4" contype="1" conaffinity="1"/>
@@ -44,8 +44,15 @@
             rgba="0.90 0.40 0.65 1" mass="0.5" contype="1" conaffinity="1"/>
     </body>
 
+    <!-- 场景3：原粉墙位的小正方蓝障（场景1 停到远处） -->
+    <body name="table_obs_blue" pos="0.561 -0.416 1.259" quat="0.70710678 -0.70710678 0 0">
+      <freejoint name="table_obs_blue_free"/>
+      <geom name="table_obs_blue_geom" type="box" size="0.06 0.06 0.06"
+            rgba="0.20 0.45 0.95 1" mass="0.4" contype="1" conaffinity="1"/>
+    </body>
+
     <!-- 横放绕 X -90°，轴沿 +Y；不随桌子旋转 -->
-    <body name="cup" pos="0.50 -0.61 1.130" quat="0.70710678 -0.70710678 0 0">
+    <body name="cup" pos="0.55 -0.61 1.130" quat="0.70710678 -0.70710678 0 0">
       <freejoint name="cup_free"/>
       <geom name="cup_body" type="cylinder" size="0.028 0.065"
             rgba="0.72 0.86 0.95 1" mass="0.12"

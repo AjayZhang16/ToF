@@ -325,7 +325,7 @@ def parse_args():
     p.add_argument(
         "--replan-cost-threshold",
         type=float,
-        default=0.01,
+        default=0.03,
         help="剩余路径碰撞代价超过该值才考虑重规划（与 global_first 一致）",
     )
     p.add_argument(

@@ -531,8 +531,8 @@ def _add_obstacle_cluster(spec, body_name, pos, quat, boxes, rgba=None):
     return root
 
 
-# 右手前方抓取桌：桌面约 z=1.08 m，水杯在右臂可达区 (≈0.50, -0.55)
-_TABLE_CENTER = (0.50, -0.55, 0.0)
+# 右手前方抓取桌：桌面约 z=1.08 m；与场景1 一致，相对最初沿 +X 平移 0.05m
+_TABLE_CENTER = (0.55, -0.55, 0.0)
 _TABLE_TOP_Z = 1.08
 _TABLE_TOP_HALF = (0.38, 0.28, 0.02)  # 半尺寸 → 桌面 76×56×4 cm
 _TABLE_LEG_HALF = (0.025, 0.025, 0.52)
@@ -648,7 +648,7 @@ def _add_table_cup_scene(spec):
     _obs_rgba = (0.90, 0.40, 0.65, 1.0)
     obs = spec.worldbody.add_body(
         name="table_obs_left",
-        pos=[0.511, -0.416, 1.259],
+        pos=[0.561, -0.416, 1.259],
         quat=[0.70710678, -0.70710678, 0.0, 0.0],
     )
     obs.add_freejoint(name="table_obs_left_free")
@@ -669,6 +669,23 @@ def _add_table_cup_scene(spec):
         quat=[0.0, 1.0, 0.0, 0.0],
         rgba=list(_obs_rgba),
         mass=0.5,
+        contype=1,
+        conaffinity=1,
+    )
+
+    # 场景3 用：原粉墙位的小正方蓝障（场景1 会停到远处）
+    blue = spec.worldbody.add_body(
+        name="table_obs_blue",
+        pos=[0.561, -0.416, 1.259],
+        quat=[0.70710678, -0.70710678, 0.0, 0.0],
+    )
+    blue.add_freejoint(name="table_obs_blue_free")
+    blue.add_geom(
+        name="table_obs_blue_geom",
+        type=mujoco.mjtGeom.mjGEOM_BOX,
+        size=[0.06, 0.06, 0.06],
+        rgba=[0.20, 0.45, 0.95, 1.0],
+        mass=0.4,
         contype=1,
         conaffinity=1,
     )
@@ -821,11 +838,28 @@ def open_tof_pipeline(model, prefixes: list[str], seed: int = 0, frame_hz: float
 
 
 def step_tof_frames(readers, simulators, data, dt: float):
-    """用当前 sensordata 推进每只传感器的后处理，返回与前缀对齐的帧。"""
+    """用当前 sensordata 推进每只传感器的后处理，返回与前缀对齐的帧。
+
+    每个控制周期都要调用，用来累计 dt。未到 1/frame_hz 时返回旧帧，
+    frame_id 不变。
+    """
     return [
         sim.update(reader.raw(data), dt)
         for reader, sim in zip(readers, simulators)
     ]
+
+
+def tof_update_due(simulators, dt: float) -> bool:
+    """本拍再推进 dt 后，是否会有 ToF 产出新帧。"""
+    return any(sim.update_due(dt) for sim in simulators)
+
+
+def tof_frames_updated(frames, last_ids) -> bool:
+    """相对上一拍记录的 frame_id，是否出现了新帧。"""
+    ids = [int(getattr(f, "frame_id", -1)) for f in frames]
+    if last_ids is None:
+        return any(i >= 0 for i in ids)
+    return ids != list(last_ids)
 
 
 def collect_processed_hits(model, data, prefixes, frames, cutoff: float = CUTOFF_M):

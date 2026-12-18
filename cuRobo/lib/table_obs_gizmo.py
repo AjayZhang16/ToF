@@ -10,18 +10,30 @@ import numpy as np
 
 TABLE_OBS_BODIES: tuple[str, ...] = (
     "table_obs_left",
+    "table_obs_blue",
+)
+
+# 粉墙默认位姿；场景3 小蓝方块也放这里
+TABLE_OBS_PINK_POSE: tuple[tuple[float, ...], tuple[float, ...]] = (
+    (0.561, -0.416, 1.259),
+    (0.70710678, -0.70710678, 0.0, 0.0),
+)
+TABLE_OBS_BLUE_HOME = TABLE_OBS_PINK_POSE
+TABLE_OBS_PARK_POSE: tuple[tuple[float, ...], tuple[float, ...]] = (
+    (10.0, 10.0, 1.2),
+    (1.0, 0.0, 0.0, 0.0),
 )
 
 # 完整场景预设：障碍 + 可选手臂起点 / 目标
-# 场景1：起点 TCP world=(0.636,-0.025,1.392)；目标 world=(0.376,-0.632,1.167)
+# 场景1：起点 TCP world=(0.636,-0.025,1.392)；目标 world=(0.426,-0.632,1.167)
+# 桌/杯/粉障/目标相对最初位姿沿世界 +X（粉障红轴）共平移 0.05m
 TABLE_SCENE_PRESETS: dict[str, dict] = {
     "场景1": {
         "obstacles": {
             # 合并障碍（粉墙+加长蓝块）body 位姿 = 原粉色
-            "table_obs_left": (
-                (0.511, -0.416, 1.259),
-                (0.70710678, -0.70710678, 0.0, 0.0),
-            ),
+            "table_obs_left": TABLE_OBS_PINK_POSE,
+            # 场景1 不用小蓝方：停远处（set_active 也会再钉一次）
+            "table_obs_blue": TABLE_OBS_PARK_POSE,
         },
         # IK：TCP world=(0.636,-0.025,1.392)
         "arm_q": (
@@ -36,10 +48,10 @@ TABLE_SCENE_PRESETS: dict[str, dict] = {
         "tcp_world": (0.636, -0.025, 1.392),
         "tcp_quat_wxyz": (0.4668, 0.4668, 0.5311, 0.5311),
         # 规划目标（点击场景后移动 /goal/tcp gizmo）
-        "goal_world": (0.376, -0.632, 1.167),
+        "goal_world": (0.426, -0.632, 1.167),
         "goal_quat_wxyz": (0.4668, 0.4668, 0.5311, 0.5311),
         # 水杯相对桌心略向 −Y（不随桌子旋转）
-        "cup_world": (0.50, -0.61, 1.130),
+        "cup_world": (0.55, -0.61, 1.130),
         "cup_quat_wxyz": (0.70710678, -0.70710678, 0.0, 0.0),
     },
 }
@@ -205,6 +217,14 @@ class TableObstacleGizmos:
             for mesh in it["meshes"]:
                 mesh.visible = bool(visible)
 
+    def set_item_visible(self, name: str, visible: bool) -> None:
+        for it in self.items:
+            if it["name"] != name:
+                continue
+            it["ctrl"].visible = bool(visible)
+            for mesh in it["meshes"]:
+                mesh.visible = bool(visible)
+
     def print_poses(self, data: mujoco.MjData, *, prefix: str = "桌面障碍") -> None:
         """打印各障碍世界系位置 / 姿态 / 尺寸。"""
         print(f"{prefix} × {len(self.items)}:")
@@ -234,7 +254,10 @@ class TableObstacleGizmos:
         poses: dict[str, tuple[tuple[float, ...], tuple[float, ...]]],
         data: mujoco.MjData | None = None,
     ) -> int:
-        """按预设写入 gizmo 位姿；若给 data 则立刻 apply 进 MuJoCo。返回命中数量。"""
+        """按预设写入 gizmo +（若给 data）直接写 freejoint qpos 进 MuJoCo。
+
+        注意：不能只改 ctrl 再 apply 回读——Viser 属性有时尚未反射，会把旧位姿写回。
+        """
         n = 0
         by_name = {it["name"]: it for it in self.items}
         for name, (pos, quat) in poses.items():
@@ -246,9 +269,15 @@ class TableObstacleGizmos:
             it["ctrl"].position = tuple(float(x) for x in p.tolist())
             it["ctrl"].wxyz = tuple(float(x) for x in q.tolist())
             _sync_meshes(it, p, q)
+            if data is not None:
+                adr = int(it["qadr"])
+                data.qpos[adr : adr + 3] = p
+                data.qpos[adr + 3 : adr + 7] = q
+                dof = int(it["dofadr"])
+                data.qvel[dof : dof + 6] = 0.0
             n += 1
         if data is not None and n > 0:
-            self.apply(data)
+            mujoco.mj_forward(self.model, data)
         return n
 
     def load_scene(self, scene_name: str, data: mujoco.MjData | None = None) -> int:

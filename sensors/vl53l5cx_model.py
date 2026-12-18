@@ -208,6 +208,11 @@ class VL53L5CXSimulator:
         """最近一帧。还没出帧时 frame_id == -1。"""
         return self._last
 
+    def update_due(self, dt: float) -> bool:
+        """下一次 update(dt) 是否会产出新帧。不改内部状态。"""
+        period = 1.0 / max(float(self.cfg.frame_hz), 1e-9)
+        return (self._acc + float(dt)) >= period
+
     def update(self, distance_m_8x8: np.ndarray, dt: float) -> VL53L5CXFrame:
         """吃进一个 8x8 原始的米制距离网格（-1/NaN 表示无命中），返回最新帧。
 

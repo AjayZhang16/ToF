@@ -27,30 +27,51 @@ fiveages_w2_mujoco/
 source ~/curobo/.venv/bin/activate
 cd ~/Desktop/fiveages_w2_mujoco
 
-# 查看模型
-python -m mujoco.viewer --mjcf models/scene.xml
-
-# 全局优先规划（桌面抓取）
-python cuRobo/apps/live_global_first/main.py --scene table --obs-repr cluster
-
-# Hybrid：全局指路 + MPC 跟踪
-python cuRobo/apps/live_hybrid_mpc/main.py --scene table
-
-# ToF 点云可视化
-python sensors/test/live_tof.py --obstacles
+python cuRobo/apps/live_shell/main.py --scene table --obs-repr cluster
 ```
 
-浏览器打开终端打印的 Viser 地址。
+| 参数 | 作用 |
+|------|------|
+| `--scene table` | 在 `scene.xml` 上注入桌面场景（桌子、杯子、障碍）。可选 `none` / `obstacles` / `table`。 |
+| `--obs-repr cluster` | ToF 点云障碍用聚类 Cuboid 表示。可选 `voxel`（体素）或 `cluster`（聚类）。 |
+
+浏览器打开终端打印的 Viser 地址。Viser「当前 Demo」下拉可切换场景；`--demo grasp|motion_replan|nullspace_mpc|nullspace_custom` 只决定初始项。
 
 ## 主入口一览
 
+### 新入口
+
 | 脚本 | 作用 |
 |------|------|
-| `cuRobo/apps/live_global_first` | 全局轨迹优先，失败切 MPC |
+| `cuRobo/apps/live_shell` | 统一 Live Shell：grasp / motion_replan / nullspace_mpc / nullspace_custom |
+
+### 旧入口
+
+| 脚本 | 作用 |
+|------|------|
+| `cuRobo/apps/live_global_first` | 兼容启动器，内部 `--demo grasp` |
 | `cuRobo/apps/live_hybrid_mpc` | MotionPlanner + MPC 局部跟踪 |
 | `cuRobo/apps/live_motion_replan` | 全轨迹开环 + 受阻重规划 |
 | `cuRobo/apps/live_drag_obstacles` | 拖臂 + ToF 障碍（无规划） |
 | `sensors/test/live_tof.py` | ToF 终端 + MuJoCo 点云 |
+
+## 模型
+
+MuJoCo 整机 MJCF 在 `models/`，网格在 `models/assets/`。
+
+| 文件 | 作用 |
+|------|------|
+| `models/scene.xml` | FiveAges W2 整机：轮式底盘、腰腹、头、左右臂与灵巧手；右臂挂 22 块 VL53L5CX。仿真步长 1 ms。 |
+| `models/scene_table.xml` | 在整机上叠加右手前方桌子、杯槽、水杯、粉墙/蓝障。Demo 启动用 `--scene table` 运行时注入同等布局，不必单独加载此文件。 |
+
+只看模型：
+
+```bash
+python -m mujoco.viewer --mjcf models/scene.xml
+python -m mujoco.viewer --mjcf models/scene_table.xml
+```
+
+cuRobo 规划用右臂模型：`cuRobo/robot/fiveages_w2_right_arm.yml` / `.urdf`（基座 `right_base_link`，工具系 `right_tcp`）。
 
 ## 传感器
 

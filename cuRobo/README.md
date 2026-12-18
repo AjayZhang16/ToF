@@ -8,21 +8,11 @@ MuJoCo 仿真 + Viser + [cuRobo](https://github.com/NVlabs/curobo)（MotionPlann
 
 ```
 cuRobo/
-├── apps/          # ★ 入口（live_global_first / live_hybrid_mpc / …）
+├── apps/          # 入口壳（live_shell 分发 demo；live_hybrid_mpc / …）
+├── demos/         # ★ 场景 + 算法（grasp / motion_replan / nullspace_MPC / nullspace_custom）
 ├── lib/           # obstacles、traj_path_viz、planner_exec、物理与抓取
 ├── robot/         # fiveages_w2_right_arm.yml / .urdf
 └── requirements.txt
 ```
 
-## 推荐运行
-
-```bash
-source ~/curobo/.venv/bin/activate
-cd ~/Desktop/fiveages_w2_mujoco
-
-python cuRobo/apps/live_global_first/main.py --scene table --obs-repr cluster
-python cuRobo/apps/live_hybrid_mpc/main.py --scene table
-python cuRobo/apps/live_drag_obstacles/main.py --obstacles
-```
-
-各子目录 README 有参数说明。主线为 **右臂**。
+启动方式见仓库根目录 [`README.md`](../README.md)。Demo 说明见 [`demos/README.md`](demos/README.md)。主线为 **右臂**。

@@ -57,6 +57,47 @@ class JointTrajectory:
         return pts
 
 
+def _subsample_rows(pts: np.ndarray, max_pts: int) -> np.ndarray:
+    pts = np.asarray(pts, dtype=np.float32)
+    if pts.ndim != 2 or len(pts) <= max_pts:
+        return pts
+    idx = np.linspace(0, len(pts) - 1, max(2, int(max_pts))).astype(np.int64)
+    return pts[idx]
+
+
+def evaluate_replan_similarity(
+    old_tcp: np.ndarray,
+    new_tcp: np.ndarray,
+    goal_pos: np.ndarray,
+    *,
+    path_tol: float = 0.12,
+    reverse_slack: float = 0.06,
+) -> tuple[bool, str]:
+    """重规划轨迹须贴近原剩余路径，且不能明显远离目标。"""
+    old_tcp = np.asarray(old_tcp, dtype=np.float64).reshape(-1, 3)
+    new_tcp = np.asarray(new_tcp, dtype=np.float64).reshape(-1, 3)
+    goal = np.asarray(goal_pos, dtype=np.float64).reshape(3)
+    if len(new_tcp) == 0:
+        return False, "empty_new"
+    d_new = np.linalg.norm(new_tcp - goal[None, :], axis=1)
+    d0 = float(d_new[0])
+    d_max = float(d_new.max())
+    slack = max(0.0, float(reverse_slack))
+    if d_max > d0 + slack:
+        return (
+            False,
+            f"reverse d_max={d_max*1000:.0f}mm d0={d0*1000:.0f}mm "
+            f"slack={slack*1000:.0f}mm",
+        )
+    tol = float(path_tol)
+    if len(old_tcp) >= 2 and tol > 0.0:
+        dist = np.linalg.norm(new_tcp[:, None, :] - old_tcp[None, :, :], axis=2)
+        nn_max = float(dist.min(axis=1).max())
+        if nn_max > tol:
+            return False, f"deviate nn_max={nn_max*1000:.0f}mm tol={tol*1000:.0f}mm"
+    return True, "ok"
+
+
 @dataclass
 class ReplanController:
     planner: object
@@ -326,15 +367,29 @@ class ReplanController:
             pass
         return " | ".join(parts)
 
-    def plan(
+    def tcp_path(self, q_traj: np.ndarray, *, max_pts: int = 32) -> np.ndarray:
+        """关节轨迹对应的 TCP 位置（规划基座系）。"""
+        from curobo.types import JointState
+
+        pts = _subsample_rows(
+            np.asarray(q_traj, dtype=np.float32).reshape(-1, len(self.joint_names)),
+            max_pts,
+        )
+        pos = torch.as_tensor(pts, device=self.device, dtype=torch.float32)
+        js = JointState.from_position(pos, joint_names=self.joint_names)
+        kin = self.planner.compute_kinematics(js)
+        tcp = kin.tool_poses.position.reshape(-1, 3)
+        return tcp.detach().cpu().numpy().astype(np.float64)
+
+    def _plan_once(
         self,
         q_start: np.ndarray,
         pos_b,
         quat_b,
         *,
-        max_attempts: int = 4,
-        enable_trajopt: bool = True,
-        enable_graph_attempt: int = 1,
+        max_attempts: int,
+        enable_trajopt: bool,
+        enable_graph_attempt: int,
     ) -> tuple[JointTrajectory | None, str, float]:
         import time
 
@@ -342,8 +397,6 @@ class ReplanController:
 
         goal = self.goal_from_tcp(pos_b, quat_b)
         start = self.make_js(q_start)
-        # enable_graph_attempt>=1：先用线性种子做 TrajOpt，再启用 RRT 图种子。
-        # 图种子偶发带碰撞（cuRobo#641），全程 graph 容易导致「可达却 FAIL」。
         t0 = time.time()
         result = self.planner.plan_pose(
             goal,
@@ -405,8 +458,78 @@ class ReplanController:
             ms,
         )
 
+    def plan(
+        self,
+        q_start: np.ndarray,
+        pos_b,
+        quat_b,
+        *,
+        max_attempts: int = 4,
+        enable_trajopt: bool = True,
+        enable_graph_attempt: int = 1,
+        prev_traj: JointTrajectory | None = None,
+        path_tol: float = 0.12,
+        reverse_slack: float = 0.06,
+        constraint_tries: int = 3,
+    ) -> tuple[JointTrajectory | None, str, float]:
+        # enable_graph_attempt>=1：先用线性种子做 TrajOpt，再启用 RRT 图种子。
+        # 图种子偶发带碰撞（cuRobo#641），全程 graph 容易导致「可达却 FAIL」。
+        use_constraint = prev_traj is not None and len(prev_traj.position) > 0
+        tries = max(1, int(constraint_tries) if use_constraint else 1)
+        total_ms = 0.0
+        last_detail = "FAIL"
+        old_tcp = None
+        if use_constraint:
+            remain = prev_traj.remaining_positions(
+                stride=1, max_pts=max(2, int(self.check_max_pts)), pad=False
+            )
+            if len(remain) == 0:
+                remain = np.asarray(prev_traj.position[-1:], dtype=np.float32)
+            old_tcp = self.tcp_path(remain)
+        for i in range(tries):
+            # 重规划第 1 次只用线性种子；后续才允许图种子，但仍须过相似度检查。
+            if use_constraint and i == 0:
+                graph_attempt = int(max_attempts)
+            else:
+                graph_attempt = int(enable_graph_attempt)
+            traj, detail, ms = self._plan_once(
+                q_start,
+                pos_b,
+                quat_b,
+                max_attempts=int(max_attempts),
+                enable_trajopt=enable_trajopt,
+                enable_graph_attempt=graph_attempt,
+            )
+            total_ms += ms
+            last_detail = detail
+            if traj is None:
+                if use_constraint and i + 1 < tries:
+                    print(f"重规划第 {i + 1}/{tries} 次失败: {detail}")
+                    continue
+                return None, detail, total_ms
+            if not use_constraint:
+                return traj, detail, total_ms
+            new_tcp = self.tcp_path(traj.position)
+            ok, reason = evaluate_replan_similarity(
+                old_tcp,
+                new_tcp,
+                pos_b,
+                path_tol=float(path_tol),
+                reverse_slack=float(reverse_slack),
+            )
+            if ok:
+                return traj, f"{detail} keep_path", total_ms
+            last_detail = f"REJECT {reason} | {detail}"
+            print(f"重规划约束未满足 ({i + 1}/{tries}): {reason}")
+        return None, last_detail, total_ms
+
     def _waypoints_collision_cost(self, pts: np.ndarray) -> float:
-        """对固定长度路点 batch 做场景碰撞代价（shape 稳定，避免反复编译）。"""
+        """固定长度路点场景碰撞代价。
+
+        按相对首点 TCP 的笛卡尔距离做近高远低加权后取 max：
+        ``max_i( exp(-‖p_i-p_0‖/σ) · c_i )``，σ=0.25m。
+        用 max 而非均值，避免大量近端自由路点把远端碰撞冲掉。
+        """
         from curobo._src.geom.collision.buffer_collision import CollisionBuffer
         from curobo.types import DeviceCfg, JointState
 
@@ -416,7 +539,8 @@ class ReplanController:
         js = JointState.from_position(pos, joint_names=self.joint_names)
         js.velocity = torch.zeros_like(pos)
         js.acceleration = torch.zeros_like(pos)
-        spheres = self.planner.compute_kinematics(js).robot_spheres
+        kin = self.planner.compute_kinematics(js)
+        spheres = kin.robot_spheres
         # 统一成 [1, H, n_spheres, 4]
         if spheres.ndim == 2:
             spheres = spheres.view(1, 1, spheres.shape[0], spheres.shape[1])
@@ -444,7 +568,24 @@ class ReplanController:
             activation_distance=self._act,
             sum_distance=True,
         )
-        return float(cost.max().detach().cpu())
+        # sum_distance → 每路点一个标量；horizon 维与 spheres 对齐
+        h = int(spheres.shape[1])
+        c = cost.reshape(cost.shape[0], -1)[0, :h]
+        tp = getattr(kin, "tool_poses", None)
+        if tp is not None and getattr(tp, "position", None) is not None:
+            # [B, H, L, 3] → 与 spheres 同布局取首个 tool frame
+            tcp_all = tp.position[..., 0, :]
+            if tcp_all.shape[0] == 1 and tcp_all.shape[1] == h:
+                tcp = tcp_all[0]
+            elif tcp_all.shape[0] == h and tcp_all.shape[1] == 1:
+                tcp = tcp_all[:, 0]
+            else:
+                tcp = tcp_all.reshape(-1, 3)[:h]
+            if tcp.shape[0] == h:
+                d = torch.linalg.norm(tcp - tcp[:1], dim=-1)
+                w = torch.exp(-d / 0.25)
+                return float((w * c).max().detach().cpu())
+        return float(c.max().detach().cpu())
 
     def remaining_collides(self, traj: JointTrajectory) -> tuple[bool, float]:
         """检查剩余路点是否碰撞。路点 horizon 固定为 check_max_pts（末点 pad）。"""
@@ -455,8 +596,8 @@ class ReplanController:
         )
         if len(pts) == 0:
             return False, 0.0
-        max_cost = self._waypoints_collision_cost(pts)
-        return max_cost > 1e-4, max_cost
+        cost = self._waypoints_collision_cost(pts)
+        return cost > 1e-4, cost
 
     def warmup_collision_check(self, q: np.ndarray | None = None) -> None:
         """预热固定 H 的碰撞 kernel，避免执行中首次编译卡顿。"""
