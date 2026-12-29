@@ -1,4 +1,4 @@
-"""场景3 Session：自写零空间避障 + TCP 目标坐标系微调。"""
+"""场景4 Session：自写零空间避障 + TCP 目标坐标系微调。"""
 
 from __future__ import annotations
 
@@ -90,7 +90,7 @@ def _jacobian_ik_to_tcp(
     return np.array([float(data.qpos[a]) for a in qadrs], dtype=np.float32)
 
 
-# 场景3 停泊：与 obstacles 里闲置 slot 同套路，切 demo 可还原
+# 场景4 停泊：与 obstacles 里闲置 slot 同套路，切 demo 可还原
 _PARK_XYZ = np.array([10.0, 10.0, 0.0], dtype=np.float64)
 _PARK_BODIES_FIXED = ("grasp_table",)  # 杯槽是其子 body，一起走
 _PARK_FREEJOINTS = ("table_obs_left",)  # 粉墙等 freejoint 障碍
@@ -99,7 +99,7 @@ _PARK_OBS_QUAT = (1.0, 0.0, 0.0, 0.0)
 
 class NullspaceCustomSession(DemoSession):
     id = "nullspace_custom"
-    title = "场景3 · nullspace_custom"
+    title = "场景4 · nullspace_custom"
 
     def __init__(self) -> None:
         self._folder = None

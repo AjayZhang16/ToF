@@ -12,10 +12,11 @@ python cuRobo/apps/live_shell/main.py --scene table --obs-repr cluster
 |------|------|
 | 场景1 · 全局优先抓取 | `grasp`：去目标，以及往返抓取（去→抓→回） |
 | 场景1 · 全局规划重试 | `motion_replan` |
-| 场景2 · nullspace_MPC | MPC 钉 XYZ + 碰撞 |
-| 场景3 · nullspace_custom | 自写零空间 |
+| 场景2 · 紧急避障 | `emergency_stop`：抓取途中突然出现障碍，刹停后 MPC 回 home |
+| 场景3 · nullspace_MPC | MPC 钉 XYZ + 碰撞 |
+| 场景4 · nullspace_custom | 自写零空间 |
 
-`--demo grasp|motion_replan|nullspace_mpc|nullspace_custom` 只决定初始项。
+`--demo grasp|motion_replan|emergency_stop|nullspace_mpc|nullspace_custom` 只决定初始项。
 
 主循环每个 `--opt-dt`（默认 0.03 s）锁步一次：Demo 规划 → 执行一步运动。ToF 仍按 `--sensor-hz`（默认 15 Hz）出帧；只有新帧到达时才重新采样射线并重建点云障碍，中间拍沿用上一帧障碍。路径检查和控制仍每拍进行。
 

@@ -437,8 +437,8 @@
                           <geom class="collision" type="cylinder" size="0.046717 0.039193" pos="0 0.099087 0" quat="0.70710678 0.70710678 0 0"/>
                           <body name="right_vl53l5cx_1" pos="-0.00042245483 0.0023509814 -0.064842712" quat="0.062846467 -0.9979968 -0.00045623943 0.0072450452">
                             <!-- pcb1 on link2_R; +Z along board normal -->
-                            <geom name="right_vl53l5cx_1_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                            <geom name="right_vl53l5cx_1_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                            <geom name="right_vl53l5cx_1_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                            <geom name="right_vl53l5cx_1_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                             <site group="4" name="right_vl53_1_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                             <site group="4" name="right_vl53_1_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                             <site group="4" name="right_vl53_1_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -506,8 +506,8 @@
                           </body>
                           <body name="right_vl53l5cx_2" pos="-7.2580594e-05 0.0023514571 0.064666604" quat="0.99801892 -0.062845956 0.0029310791 -0.00018457212">
                             <!-- pcb2 on link2_R; +Z along board normal -->
-                            <geom name="right_vl53l5cx_2_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                            <geom name="right_vl53l5cx_2_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                            <geom name="right_vl53l5cx_2_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                            <geom name="right_vl53l5cx_2_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                             <site group="4" name="right_vl53_2_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                             <site group="4" name="right_vl53_2_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                             <site group="4" name="right_vl53_2_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -575,8 +575,8 @@
                           </body>
                           <body name="right_vl53l5cx_3" pos="0.030092338 0.10750163 0.035785139" quat="0.92313262 -0.081313803 0.37433541 -0.0329732">
                             <!-- pcb3 on link2_R; +Z along board normal -->
-                            <geom name="right_vl53l5cx_3_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                            <geom name="right_vl53l5cx_3_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                            <geom name="right_vl53l5cx_3_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                            <geom name="right_vl53l5cx_3_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                             <site group="4" name="right_vl53_3_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                             <site group="4" name="right_vl53_3_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                             <site group="4" name="right_vl53_3_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -644,8 +644,8 @@
                           </body>
                           <body name="right_vl53l5cx_4" pos="-0.038856382 0.10750159 0.026096632" quat="0.071792499 -0.43680335 0.035000969 0.89600424">
                             <!-- pcb4 on link2_R; +Z along board normal -->
-                            <geom name="right_vl53l5cx_4_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                            <geom name="right_vl53l5cx_4_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                            <geom name="right_vl53l5cx_4_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                            <geom name="right_vl53l5cx_4_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                             <site group="4" name="right_vl53_4_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                             <site group="4" name="right_vl53_4_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                             <site group="4" name="right_vl53_4_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -713,8 +713,8 @@
                           </body>
                           <body name="right_vl53l5cx_5" pos="-0.021572745 0.10754376 -0.041584466" quat="0.071786265 -0.95659539 -0.021135809 0.28164744">
                             <!-- pcb5 on link2_R; +Z along board normal -->
-                            <geom name="right_vl53l5cx_5_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                            <geom name="right_vl53l5cx_5_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                            <geom name="right_vl53l5cx_5_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                            <geom name="right_vl53l5cx_5_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                             <site group="4" name="right_vl53_5_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                             <site group="4" name="right_vl53_5_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                             <site group="4" name="right_vl53_5_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -789,8 +789,8 @@
                             <geom class="collision" type="cylinder" size="0.049964 0.058508" pos="0.018119 0 0" quat="0.70710678 0.70710678 0 0"/>
                             <body name="right_vl53l5cx_6" pos="-0.045540219 -0.0098333601 -0.10169849" quat="0.47609775 -0.35868434 -0.52281061 0.60938128">
                               <!-- pcb6 on link3_R; +Z along board normal -->
-                              <geom name="right_vl53l5cx_6_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                              <geom name="right_vl53l5cx_6_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                              <geom name="right_vl53l5cx_6_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                              <geom name="right_vl53l5cx_6_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                               <site group="4" name="right_vl53_6_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                               <site group="4" name="right_vl53_6_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                               <site group="4" name="right_vl53_6_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -858,8 +858,8 @@
                             </body>
                             <body name="right_vl53l5cx_7" pos="-0.00038640389 0.04648736 -0.1017244" quat="0.74986418 -0.66086047 -0.023331363 0.020562091">
                               <!-- pcb7 on link3_R; +Z along board normal -->
-                              <geom name="right_vl53l5cx_7_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                              <geom name="right_vl53l5cx_7_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                              <geom name="right_vl53l5cx_7_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                              <geom name="right_vl53l5cx_7_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                               <site group="4" name="right_vl53_7_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                               <site group="4" name="right_vl53_7_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                               <site group="4" name="right_vl53_7_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -927,8 +927,8 @@
                             </body>
                             <body name="right_vl53l5cx_8" pos="0.046576245 0.0045381377 -0.1017244" quat="0.4980017 0.4304493 0.50199035 0.56099322">
                               <!-- pcb8 on link3_R; +Z along board normal -->
-                              <geom name="right_vl53l5cx_8_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                              <geom name="right_vl53l5cx_8_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                              <geom name="right_vl53l5cx_8_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                              <geom name="right_vl53l5cx_8_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                               <site group="4" name="right_vl53_8_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                               <site group="4" name="right_vl53_8_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                               <site group="4" name="right_vl53_8_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -996,8 +996,8 @@
                             </body>
                             <body name="right_vl53l5cx_22" pos="0 -0.0465 -0.1017" quat="0.70710678 0.70710678 0 0">
                               <!-- pcb22 on link3_R opposite pcb7; +Z outward (-Y) -->
-                              <geom name="right_vl53l5cx_22_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                              <geom name="right_vl53l5cx_22_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                              <geom name="right_vl53l5cx_22_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                              <geom name="right_vl53l5cx_22_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                               <site group="4" name="right_vl53_22_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                               <site group="4" name="right_vl53_22_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                               <site group="4" name="right_vl53_22_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -1071,8 +1071,8 @@
                               <geom class="collision" type="cylinder" size="0.041759 0.0401015" pos="0.017721 -0.079733 0" quat="0.70710678 0.70710678 0 0"/>
                               <body name="right_vl53l5cx_9" pos="0.00058079546 -0.0021722731 -0.059043832" quat="0.043150013 -0.70638194 0.70578911 -0.032005606">
                                 <!-- pcb9 on link4_R; +Z along board normal -->
-                                <geom name="right_vl53l5cx_9_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                                <geom name="right_vl53l5cx_9_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                                <geom name="right_vl53l5cx_9_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                                <geom name="right_vl53l5cx_9_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                                 <site group="4" name="right_vl53_9_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                                 <site group="4" name="right_vl53_9_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                                 <site group="4" name="right_vl53_9_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -1140,8 +1140,8 @@
                               </body>
                               <body name="right_vl53l5cx_10" pos="0.058997632 -0.072967251 -0.00060821194" quat="0.70074853 0.052339575 0.70960607 -0.051684455">
                                 <!-- pcb10 on link4_R; +Z along board normal -->
-                                <geom name="right_vl53l5cx_10_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                                <geom name="right_vl53l5cx_10_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                                <geom name="right_vl53l5cx_10_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                                <geom name="right_vl53l5cx_10_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                                 <site group="4" name="right_vl53_10_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                                 <site group="4" name="right_vl53_10_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                                 <site group="4" name="right_vl53_10_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -1209,8 +1209,8 @@
                               </body>
                               <body name="right_vl53l5cx_11" pos="0.010745462 -0.076402815 -0.043074463" quat="0.0135274 -0.001524944 0.99362054 -0.11195044">
                                 <!-- pcb11 on link4_R; +Z along board normal -->
-                                <geom name="right_vl53l5cx_11_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                                <geom name="right_vl53l5cx_11_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                                <geom name="right_vl53l5cx_11_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                                <geom name="right_vl53l5cx_11_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                                 <site group="4" name="right_vl53_11_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                                 <site group="4" name="right_vl53_11_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                                 <site group="4" name="right_vl53_11_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -1278,8 +1278,8 @@
                               </body>
                               <body name="right_vl53l5cx_12" pos="-0.032517529 -0.073023041 0.002267458" quat="0.03826273 0.67205293 0.034813856 -0.738694">
                                 <!-- pcb12 on link4_R; +Z along board normal -->
-                                <geom name="right_vl53l5cx_12_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                                <geom name="right_vl53l5cx_12_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                                <geom name="right_vl53l5cx_12_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                                <geom name="right_vl53l5cx_12_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                                 <site group="4" name="right_vl53_12_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                                 <site group="4" name="right_vl53_12_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                                 <site group="4" name="right_vl53_12_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -1353,8 +1353,8 @@
                                 <geom class="collision" type="cylinder" size="0.056747 0.07134" pos="0 0 -0.117153" quat="1 0 0 0"/>
                                 <body name="right_vl53l5cx_13" pos="-0.057255009 -0.00031497871 -0.17451675" quat="0.52995303 -0.47803146 -0.46813478 0.52104274">
                                   <!-- pcb13 on link5_R; +Z along board normal -->
-                                  <geom name="right_vl53l5cx_13_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                                  <geom name="right_vl53l5cx_13_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                                  <geom name="right_vl53l5cx_13_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                                  <geom name="right_vl53l5cx_13_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                                   <site group="4" name="right_vl53_13_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                                   <site group="4" name="right_vl53_13_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                                   <site group="4" name="right_vl53_13_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -1422,8 +1422,8 @@
                                 </body>
                                 <body name="right_vl53l5cx_14" pos="0.0014959097 0.055202231 -0.16751089" quat="0.67185922 -0.74057603 -0.0082899951 0.0091438562">
                                   <!-- pcb14 on link5_R; +Z along board normal -->
-                                  <geom name="right_vl53l5cx_14_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                                  <geom name="right_vl53l5cx_14_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                                  <geom name="right_vl53l5cx_14_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                                  <geom name="right_vl53l5cx_14_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                                   <site group="4" name="right_vl53_14_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                                   <site group="4" name="right_vl53_14_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                                   <site group="4" name="right_vl53_14_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -1491,8 +1491,8 @@
                                 </body>
                                 <body name="right_vl53l5cx_15" pos="0.056498495 -0.0039334479 -0.16656088" quat="0.54695009 0.49772127 0.44815843 0.50226801">
                                   <!-- pcb15 on link5_R; +Z along board normal -->
-                                  <geom name="right_vl53l5cx_15_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                                  <geom name="right_vl53l5cx_15_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                                  <geom name="right_vl53l5cx_15_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                                  <geom name="right_vl53l5cx_15_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                                   <site group="4" name="right_vl53_15_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                                   <site group="4" name="right_vl53_15_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                                   <site group="4" name="right_vl53_15_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -1560,8 +1560,8 @@
                                 </body>
                                 <body name="right_vl53l5cx_16" pos="-0.0592342 -0.00029590701 -0.079858812" quat="0.52995303 -0.47803146 -0.46813478 0.52104274">
                                   <!-- pcb16 on link5_R; +Z along board normal -->
-                                  <geom name="right_vl53l5cx_16_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                                  <geom name="right_vl53l5cx_16_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                                  <geom name="right_vl53l5cx_16_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                                  <geom name="right_vl53l5cx_16_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                                   <site group="4" name="right_vl53_16_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                                   <site group="4" name="right_vl53_16_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                                   <site group="4" name="right_vl53_16_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -1629,8 +1629,8 @@
                                 </body>
                                 <body name="right_vl53l5cx_17" pos="0.00062806564 0.056391411 -0.10687291" quat="0.73576468 -0.67715616 -0.007710419 0.007100795">
                                   <!-- pcb17 on link5_R; +Z along board normal -->
-                                  <geom name="right_vl53l5cx_17_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                                  <geom name="right_vl53l5cx_17_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                                  <geom name="right_vl53l5cx_17_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                                  <geom name="right_vl53l5cx_17_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                                   <site group="4" name="right_vl53_17_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                                   <site group="4" name="right_vl53_17_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                                   <site group="4" name="right_vl53_17_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -1698,8 +1698,8 @@
                                 </body>
                                 <body name="right_vl53l5cx_18" pos="0.055535642 0.0027297855 -0.081315587" quat="0.51310832 0.45896162 0.48653904 0.5379162">
                                   <!-- pcb18 on link5_R; +Z along board normal -->
-                                  <geom name="right_vl53l5cx_18_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                                  <geom name="right_vl53l5cx_18_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                                  <geom name="right_vl53l5cx_18_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                                  <geom name="right_vl53l5cx_18_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                                   <site group="4" name="right_vl53_18_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                                   <site group="4" name="right_vl53_18_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                                   <site group="4" name="right_vl53_18_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -1767,8 +1767,8 @@
                                 </body>
                                 <body name="right_vl53l5cx_19" pos="0 -0.0565 -0.175" quat="0.70710678 0.70710678 0 0">
                                   <!-- pcb19 on link5_R underside; +Z outward (-Y) -->
-                                  <geom name="right_vl53l5cx_19_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                                  <geom name="right_vl53l5cx_19_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                                  <geom name="right_vl53l5cx_19_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                                  <geom name="right_vl53l5cx_19_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                                   <site group="4" name="right_vl53_19_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                                   <site group="4" name="right_vl53_19_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                                   <site group="4" name="right_vl53_19_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -1836,8 +1836,8 @@
                                 </body>
                                 <body name="right_vl53l5cx_20" pos="0 -0.0565 -0.125" quat="0.70710678 0.70710678 0 0">
                                   <!-- pcb20 on link5_R underside; +Z outward (-Y) -->
-                                  <geom name="right_vl53l5cx_20_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                                  <geom name="right_vl53l5cx_20_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                                  <geom name="right_vl53l5cx_20_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                                  <geom name="right_vl53l5cx_20_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                                   <site group="4" name="right_vl53_20_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                                   <site group="4" name="right_vl53_20_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                                   <site group="4" name="right_vl53_20_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>
@@ -1905,8 +1905,8 @@
                                 </body>
                                 <body name="right_vl53l5cx_21" pos="0 -0.0565 -0.075" quat="0.70710678 0.70710678 0 0">
                                   <!-- pcb21 on link5_R underside; +Z outward (-Y) -->
-                                  <geom name="right_vl53l5cx_21_case" class="visual" type="box" size="0.032 0.015 0.0075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
-                                  <geom name="right_vl53l5cx_21_lens" class="visual" type="cylinder" size="0.00675 0.003" pos="0 0 0.0095" rgba="0.15 0.35 0.85 1"/>
+                                  <geom name="right_vl53l5cx_21_case" class="visual" type="box" size="0.0032 0.0015 0.00075" pos="0 0 0" rgba="0.08 0.08 0.08 1"/>
+                                  <geom name="right_vl53l5cx_21_lens" class="visual" type="cylinder" size="0.000675 0.0003" pos="0 0 0.00095" rgba="0.15 0.35 0.85 1"/>
                                   <site group="4" name="right_vl53_21_z00" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00071481349 -0.00071481349 0.0017257124" zaxis="-0.35740674 -0.35740674 0.86285621"/>
                                   <site group="4" name="right_vl53_21_z01" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00051442023 -0.00073961648 0.0017855921" zaxis="-0.25721012 -0.36980824 0.89279607"/>
                                   <site group="4" name="right_vl53_21_z02" type="sphere" size="0.0006" rgba="0.1 0.95 0.3 0.12" pos="-0.00031014901 -0.00075610805 0.0018254063" zaxis="-0.1550745 -0.37805403 0.91270316"/>

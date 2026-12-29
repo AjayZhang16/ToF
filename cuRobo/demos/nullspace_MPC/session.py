@@ -1,4 +1,4 @@
-"""场景2 Session：MPC 钉 TCP + 碰撞冗余避障（布局与场景3相同）。"""
+"""场景3 Session：MPC 钉 TCP + 碰撞冗余避障（布局与场景4相同）。"""
 
 from __future__ import annotations
 
@@ -85,7 +85,7 @@ def _jacobian_ik_to_tcp(
     return np.array([float(data.qpos[a]) for a in qadrs], dtype=np.float32)
 
 
-# 与场景3相同的停泊套路
+# 与场景4相同的停泊套路
 _PARK_XYZ = np.array([10.0, 10.0, 0.0], dtype=np.float64)
 _PARK_BODIES_FIXED = ("grasp_table",)
 _PARK_FREEJOINTS = ("table_obs_left",)
@@ -94,7 +94,7 @@ _PARK_OBS_QUAT = (1.0, 0.0, 0.0, 0.0)
 
 class NullspaceMpcSession(DemoSession):
     id = "nullspace_mpc"
-    title = "场景2 · nullspace_MPC"
+    title = "场景3 · nullspace_MPC"
 
     def __init__(self) -> None:
         self._folder = None
@@ -168,7 +168,7 @@ class NullspaceMpcSession(DemoSession):
         self._folder = server.gui.add_folder(self.title)
         with self._folder:
             self._status = server.gui.add_markdown(
-                "**MPC 驻点避障**（布局=场景3）：默认钉 **XYZ**（姿态自由）；可勾选固定姿态。"
+                "**MPC 驻点避障**（布局=场景4）：默认钉 **XYZ**（姿态自由）；可勾选固定姿态。"
             )
             self._hold_md = server.gui.add_markdown("hold TCP: —")
             self._fix_ori_cb = server.gui.add_checkbox(
@@ -272,7 +272,7 @@ class NullspaceMpcSession(DemoSession):
                 self._data.qvel[dof : dof + 6] = 0.0
         mujoco.mj_forward(self._model, self._data)
         self._parked = True
-        print("[nullspace_mpc] 已停泊桌子+杯槽+杯子+粉墙；蓝方→粉墙位（同场景3）")
+        print("[nullspace_mpc] 已停泊桌子+杯槽+杯子+粉墙；蓝方→粉墙位（同场景4）")
 
     def _restore_table_and_cup(self) -> None:
         import mujoco

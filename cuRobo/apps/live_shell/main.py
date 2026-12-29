@@ -46,6 +46,7 @@ from live_tof import (  # noqa: E402
 )
 from robot import RIGHT_ARM_YML  # noqa: E402
 
+from demos.emergency_stop.session import EmergencyStopSession  # noqa: E402
 from demos.grasp.session import GraspSession  # noqa: E402
 from demos.motion_replan.session import MotionReplanSession  # noqa: E402
 from demos.nullspace_custom.session import NullspaceCustomSession  # noqa: E402
@@ -82,12 +83,19 @@ ARM_HOME = np.array([0.0, -0.5, 0.0, -1.2, 0.0, 0.0, 0.0], dtype=np.float32)
 TCP_BODY = "right_tcp"
 BASE_BODY = "right_base_link"
 
-DEMO_OPTIONS = ("grasp", "motion_replan", "nullspace_mpc", "nullspace_custom")
+DEMO_OPTIONS = (
+    "grasp",
+    "motion_replan",
+    "emergency_stop",
+    "nullspace_mpc",
+    "nullspace_custom",
+)
 DEMO_LABELS = {
     "grasp": "场景1 · 全局优先抓取",
     "motion_replan": "场景1 · 全局规划重试",
-    "nullspace_mpc": "场景2 · nullspace_MPC",
-    "nullspace_custom": "场景3 · nullspace_custom",
+    "emergency_stop": "场景2 · 紧急避障",
+    "nullspace_mpc": "场景3 · nullspace_MPC",
+    "nullspace_custom": "场景4 · nullspace_custom",
 }
 # 旧 CLI 别名
 DEMO_ALIASES = {"nullspace": "nullspace_mpc"}
@@ -193,7 +201,7 @@ class MujocoSceneObstacleViz:
 
 def parse_args():
     p = argparse.ArgumentParser(
-        description="Live shell：UI 内切换 Demo（grasp / motion_replan / nullspace_mpc / nullspace_custom）"
+        description="Live shell：UI 内切换 Demo（grasp / motion_replan / emergency_stop / nullspace_mpc / nullspace_custom）"
     )
     p.add_argument("--xml", type=Path, default=DEFAULT_XML)
     p.add_argument(
@@ -318,7 +326,7 @@ def parse_args():
     p.add_argument(
         "--demo",
         default="grasp",
-        help="初始选中的 demo（grasp|motion_replan|nullspace_mpc|nullspace_custom；仍可在 UI 切换）",
+        help="初始选中的 demo（grasp|motion_replan|emergency_stop|nullspace_mpc|nullspace_custom；仍可在 UI 切换）",
     )
     p.add_argument("--list-demos", action="store_true")
     return p.parse_args()
@@ -562,6 +570,7 @@ def main(argv: list[str] | None = None) -> int:
     sessions = {
         "grasp": GraspSession(),
         "motion_replan": MotionReplanSession(),
+        "emergency_stop": EmergencyStopSession(),
         "nullspace_mpc": NullspaceMpcSession(),
         "nullspace_custom": NullspaceCustomSession(),
     }

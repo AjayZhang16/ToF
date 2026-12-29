@@ -14,6 +14,7 @@ from table_obs_gizmo import (
 PICK_DWELL_S = 1.0
 PICK_GRIP_SETTLE_S = 0.6
 PICK_GRIP_AMOUNT = 0.15  # 往返抓取闭合量；≥ latch_grip 即判成功
+GOAL_MPC_SWITCH_M = 0.03  # 「开始」：TCP 距目标小于此值时切 MPC 并一直保持
 
 
 def _pose_base_from_world(p_w, q_w, R_wb, p_wb, q_wb):
@@ -73,6 +74,9 @@ class GraspSession(DemoSession):
         self._table_obs_gizmo = None
         self._data = None
         self._blue_parked = False
+        # 「开始」专用：进入目标 3 cm 后切到保持 MPC，直到点停止
+        self._hold_at_goal = False
+        self._mpc_hold = False
         self._grip_slider = None
         self._grip_status = None
         self._reset_cup_btn = None
@@ -129,7 +133,7 @@ class GraspSession(DemoSession):
                     self._handles.append(b)
             start_btn = server.gui.add_button("确认：开始（全局优先）")
             pick_seq_btn = server.gui.add_button("往返抓取（起点→目标→抓→回起点）")
-            stop_btn = server.gui.add_button("停止")
+            stop_btn = server.gui.add_button("停止算法")
             physics_on = ctx.physics is not None
             self._physics_on = physics_on
             with server.gui.add_folder("右手抓取"):
@@ -283,15 +287,44 @@ class GraspSession(DemoSession):
 
     def _stop_motion(self) -> None:
         self._active = False
+        self._mpc_hold = False
         if self._plan_path_viz is not None:
             self._plan_path_viz.clear()
         if self._goal_ctrl is not None and self._visible and self._show_gizmo:
             self._goal_ctrl.visible = bool(self._show_gizmo.value)
 
+    def _update_goal_hold(self, ctx: ShellContext, err: float) -> None:
+        """「开始」模式：进入目标 3 cm 后切 MPC，之后一直求解，直到点「停止算法」。"""
+        c = self._ctrl
+        if self._mpc_hold or c is None:
+            return
+        if err >= GOAL_MPC_SWITCH_M:
+            return
+        scene = ctx.extras.get("scene_cuboids") or []
+        try:
+            pos_b, quat_b = _pose_base_from_world(
+                self._locked_goal["position"],
+                self._locked_goal["wxyz"],
+                ctx.R_wb,
+                ctx.p_wb,
+                ctx.q_wb,
+            )
+            c.hold_mpc(ctx.q_hold, pos_b, quat_b, scene)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[grasp] 切保持 MPC 失败: {exc}")
+            return
+        self._mpc_hold = True
+        print(
+            f"\n[grasp] 距目标 {err*1000:.1f}mm < {GOAL_MPC_SWITCH_M*100:.0f}cm，"
+            "切 MPC 并保持，点「停止算法」结束"
+        )
+
     def _begin_move_to(
-        self, ctx: ShellContext, pos_w, quat_w, *, label: str
+        self, ctx: ShellContext, pos_w, quat_w, *, label: str, hold_at_goal: bool = False
     ) -> bool:
         c = self._ensure_ctrl(ctx)
+        self._hold_at_goal = bool(hold_at_goal)
+        self._mpc_hold = False
         scene = ctx.extras.get("scene_cuboids") or []
         pos_b, quat_b = _pose_base_from_world(
             pos_w, quat_w, ctx.R_wb, ctx.p_wb, ctx.q_wb
@@ -340,7 +373,9 @@ class GraspSession(DemoSession):
             ),
             check_stride=int(getattr(args, "check_stride", 4)),
             check_max_pts=int(getattr(args, "check_max_pts", 48)),
-            pose_weight_factor=float(getattr(args, "pose_weight_factor", 0.15)),
+            pose_weight_factor=1.0,
+            pose_position_scale=1.0,
+            pose_orientation_scale=40.0,
             use_cuda_graph=not bool(getattr(args, "no_cuda_graph", False)),
             soft_dq=float(getattr(args, "soft_dq", 0.35)),
             soft_cooldown_s=float(getattr(args, "soft_cooldown_s", 0.6)),
@@ -434,7 +469,7 @@ class GraspSession(DemoSession):
             self._cancel_pick()
             self._stop_motion()
             if self._status:
-                self._status.content = "**状态**：已停止。"
+                self._status.content = "**状态**：算法已停止。"
             print("[grasp] 已停止")
 
         if self._want["reset_cup"]:
@@ -497,6 +532,7 @@ class GraspSession(DemoSession):
                     self._gizmo_pose["position"],
                     self._gizmo_pose["wxyz"],
                     label="全局优先",
+                    hold_at_goal=True,
                 )
             except Exception as exc:  # noqa: BLE001
                 self._active = False
@@ -614,10 +650,14 @@ class GraspSession(DemoSession):
                 f"err={err*1000:.0f}mm {st.detail}"
             )
             if self._status:
+                hold = "  保持中（点「停止算法」结束）" if self._mpc_hold else ""
                 self._status.content = (
                     f"**状态**：{st.mode}  err={err*1000:.0f}mm  "
-                    f"replan={self._replan_count}"
+                    f"replan={self._replan_count}{hold}"
                 )
+        if self._hold_at_goal:
+            self._update_goal_hold(ctx, err)
+            return
         reach = float(getattr(ctx.args, "reach_tol", 0.01))
         if err < reach:
             print(f"\n[grasp] 到达目标 err={err*1000:.1f}mm")

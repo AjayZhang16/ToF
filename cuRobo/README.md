@@ -9,7 +9,7 @@ MuJoCo 仿真 + Viser + [cuRobo](https://github.com/NVlabs/curobo)（MotionPlann
 ```
 cuRobo/
 ├── apps/          # 入口壳（live_shell 分发 demo；live_hybrid_mpc / …）
-├── demos/         # ★ 场景 + 算法（grasp / motion_replan / nullspace_MPC / nullspace_custom）
+├── demos/         # ★ 场景 + 算法（grasp / motion_replan / emergency_stop / nullspace_MPC / nullspace_custom）
 ├── lib/           # obstacles、traj_path_viz、planner_exec、物理与抓取
 ├── robot/         # fiveages_w2_right_arm.yml / .urdf
 └── requirements.txt

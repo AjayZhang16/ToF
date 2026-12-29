@@ -37,12 +37,24 @@ class GlobalFirstController:
     max_cuboids: int = 96
     opt_dt: float = 0.03
     plan_activation: float = 0.03
+    # MPC 碰撞激活距离；MotionPlanner 仍用 plan_activation。
+    mpc_collision_activation: float = 0.03
     check_activation: float = 0.01
     check_stride: int = 4
     check_max_pts: int = 48
     use_cuda_graph: bool = True
     use_graph_seed: bool = True
-    pose_weight_factor: float = 0.15
+    # 整段 horizon 都按终端同等钉位姿。位置权重保持 cuRobo 默认 5000；
+    # 姿态权重放大 40 倍。位置权重再高会压过碰撞项，MPC 会忽视障碍。
+    pose_weight_factor: float = 1.0
+    pose_position_scale: float = 1.0
+    pose_orientation_scale: float = 40.0
+    # 到达终点进入保持后，换成零空间勾选姿态锁定时的权重。
+    hold_pose_scale: float = 40.0
+    hold_scene_collision_weight: float = 1000.0
+    hold_collision_activation: float = 0.08
+    # MPC 每拍只执行求解位移的这一比例。0.8 约为原求解速度的八成。
+    mpc_speed_scale: float = 0.8
     plan_attempts: int = 4
     soft_dq: float = 0.35
     soft_cooldown_s: float = 0.6
@@ -59,6 +71,8 @@ class GlobalFirstController:
     # 重规划须贴近原剩余轨迹；允许小幅绕障，拦住明显反向。
     replan_path_tol: float = 0.12
     replan_reverse_slack: float = 0.06
+    # MPC 模式下是否周期性回试全局；紧急避障回 home 时关掉，全程 MPC。
+    allow_global_retry: bool = True
 
     planner: object | None = field(default=None, init=False, repr=False)
     mpc: object | None = field(default=None, init=False, repr=False)
@@ -79,6 +93,16 @@ class GlobalFirstController:
     _traj_acc: float = field(default=0.0, init=False)
     _block_streak: int = field(default=0, init=False)
     _last_replan_t: float = field(default=-1e9, init=False)
+    _pose_w_live: list = field(default_factory=list, init=False, repr=False)
+    _scene_w_live: list = field(default_factory=list, init=False, repr=False)
+    _scene_act_live: list = field(default_factory=list, init=False, repr=False)
+    _move_pos_w: float = field(default=5000.0, init=False)
+    _move_ori_w: float = field(default=8000.0, init=False)
+    _move_scene_w: float = field(default=10000.0, init=False)
+    _move_act: float = field(default=0.03, init=False)
+    _hold_weights: bool = field(default=False, init=False)
+    _weight_mode_applied: str = field(default="", init=False)
+    _pose_weight_ready: bool = field(default=False, init=False)
 
     def _drop_solvers(self) -> None:
         """释放 planner/MPC，便于切换 use_cuda_graph 后重建。"""
@@ -89,6 +113,12 @@ class GlobalFirstController:
         self.global_traj = None
         self.mpc_horizon_q = None
         self._traj_checker = None
+        self._pose_w_live = []
+        self._scene_w_live = []
+        self._scene_act_live = []
+        self._hold_weights = False
+        self._weight_mode_applied = ""
+        self._pose_weight_ready = False
 
     def ensure_loaded(self, q_init: np.ndarray) -> None:
         if self.mpc is not None and self.planner is not None:
@@ -147,7 +177,9 @@ class GlobalFirstController:
             interpolation_steps=4,
             num_seeds=1,
             non_terminal_tool_pose_weight_factor=float(self.pose_weight_factor),
-            optimizer_collision_activation_distance=float(self.plan_activation),
+            optimizer_collision_activation_distance=float(
+                self.mpc_collision_activation
+            ),
         )
         gs = bool(self.use_graph_seed)
         try:
@@ -178,6 +210,9 @@ class GlobalFirstController:
                 )
             gs = False
             self.use_graph_seed = False
+        # 须在创建求解器、捕获 CUDA Graph 之前改代价配置。
+        self._scale_pose_cost(m_cfg.optimizer_rollout_configs)
+        self._disable_sweep(m_cfg.optimizer_rollout_configs)
         self.mpc = ModelPredictiveControl(m_cfg)
         self.joint_names = list(self.mpc.joint_names)
         self.servo = JointTargetServo(
@@ -197,6 +232,8 @@ class GlobalFirstController:
                 print(f"warmup_graph_seed 跳过: {exc}")
         if hasattr(self.mpc, "enable_tool_pose_tracking"):
             self.mpc.enable_tool_pose_tracking()
+        self._capture_mpc_weights()
+        self._apply_mpc_weights(hold=False)
 
         self._traj_checker = ReplanController(
             planner=self.planner,
@@ -228,8 +265,164 @@ class GlobalFirstController:
             f"冷却={self.replan_cooldown_s:g}s\n"
             f"  plan_act={self.plan_activation*100:.1f}cm  "
             f"check_act={self.check_activation*100:.1f}cm  "
-            f"opt_dt={self.opt_dt:g}s"
+            f"opt_dt={self.opt_dt:g}s\n"
+            f"  MPC 位姿: factor={self.pose_weight_factor:g}  "
+            f"pos×{self.pose_position_scale:g}  ori×{self.pose_orientation_scale:g}  "
+            f"mpc_act={self.mpc_collision_activation*100:.1f}cm  sweep=off\n"
+            f"  保持段=零空间姿态锁定  pos×{self.hold_pose_scale:g}  "
+            f"ori×{self.hold_pose_scale:g}  scene_w={self.hold_scene_collision_weight:g}  "
+            f"act={self.hold_collision_activation*100:.0f}cm"
         )
+
+    def _scale_pose_cost(self, rollout_configs) -> None:
+        """分别缩放 tool_pose 的位置、姿态权重（默认 5000、200）。"""
+        scaled = set()
+        for cfg in rollout_configs:
+            pose = cfg.cost_cfg.tool_pose_cfg if cfg.cost_cfg is not None else None
+            if pose is None or id(pose) in scaled:
+                continue
+            w = pose.weight.clone()
+            w[0] = w[0] * float(self.pose_position_scale)
+            if w.numel() > 1:
+                w[1] = w[1] * float(self.pose_orientation_scale)
+            pose.weight = w
+            scaled.add(id(pose))
+
+    def _unique_tensors(self, tensors) -> list:
+        unique = {}
+        for w in tensors:
+            if w is None or not torch.is_tensor(w):
+                continue
+            unique[w.data_ptr()] = w
+        return list(unique.values())
+
+    def _capture_mpc_weights(self) -> None:
+        """记下优化器里的位姿、环境碰撞权重和激活距离。"""
+        self._pose_w_live = []
+        self._scene_w_live = []
+        self._scene_act_live = []
+        self._hold_weights = False
+        self._weight_mode_applied = ""
+        self._pose_weight_ready = False
+        core = getattr(self.mpc, "core", None)
+        rollouts = getattr(core, "optimizer_rollouts", None) if core is not None else None
+        if not rollouts:
+            print("MPC 两套权重跳过：优化器未暴露代价权重")
+            return
+        pose_tensors = []
+        scene_tensors = []
+        act_tensors = []
+        for rollout in rollouts:
+            getter = getattr(rollout, "get_cost_component_by_name", None)
+            if not callable(getter):
+                continue
+            for cost in getter("tool_pose"):
+                pose_tensors.extend(
+                    (
+                        getattr(cost, "_weight", None),
+                        getattr(getattr(cost, "config", None), "weight", None),
+                    )
+                )
+            for cost in getter("scene_collision"):
+                cfg = getattr(cost, "config", None)
+                scene_tensors.extend(
+                    (
+                        getattr(cost, "_weight", None),
+                        getattr(cfg, "weight", None),
+                    )
+                )
+                act_tensors.append(getattr(cfg, "activation_distance", None))
+        self._pose_w_live = self._unique_tensors(pose_tensors)
+        self._scene_w_live = self._unique_tensors(scene_tensors)
+        self._scene_act_live = self._unique_tensors(act_tensors)
+        if not self._pose_w_live or not self._scene_w_live or not self._scene_act_live:
+            print("MPC 两套权重跳过：未找齐位姿或碰撞权重")
+            return
+        pose0 = self._pose_w_live[0].detach().view(-1)
+        self._move_pos_w = float(pose0[0].item())
+        self._move_ori_w = float(pose0[1].item()) if pose0.numel() > 1 else 0.0
+        self._move_scene_w = float(self._scene_w_live[0].detach().view(-1)[0].item())
+        self._move_act = float(self._scene_act_live[0].detach().view(-1)[0].item())
+        self._pose_weight_ready = True
+
+    def _fill_tensors(self, tensors, value: float) -> None:
+        for w in tensors:
+            w.view(-1).fill_(float(value))
+
+    def _set_tool_pose_mode(self, *, hold: bool) -> None:
+        """移动段和保持段都钉位置和姿态。保持段对应零空间勾选姿态锁定。"""
+        if self.mpc is None:
+            return
+        from curobo.types import ToolPoseCriteria
+
+        device_cfg = getattr(self.mpc, "device_cfg", None)
+        kwargs = {}
+        if device_cfg is not None:
+            kwargs["device_cfg"] = device_cfg
+        criteria = {
+            frame: ToolPoseCriteria.track_pose(
+                non_terminal_scale=float(self.pose_weight_factor), **kwargs
+            )
+            for frame in self.mpc.tool_frames
+        }
+        update = getattr(self.mpc, "update_tool_pose_criteria", None)
+        if callable(update):
+            update(criteria)
+        elif hold and hasattr(self.mpc, "enable_tool_pose_tracking"):
+            self.mpc.enable_tool_pose_tracking()
+
+    def _apply_mpc_weights(self, *, hold: bool) -> None:
+        """移动用抓取 MPC 权重，到达终点后的保持段用零空间姿态锁定权重。"""
+        if not self._pose_weight_ready:
+            return
+        mode = "hold" if hold else "move"
+        if hold:
+            base = self._move_pos_w / max(float(self.pose_position_scale), 1e-8)
+            pos_w = base * float(self.hold_pose_scale)
+            ori_base = self._move_ori_w / max(float(self.pose_orientation_scale), 1e-8)
+            ori_w = ori_base * float(self.hold_pose_scale)
+            scene_w = float(self.hold_scene_collision_weight)
+            act = float(self.hold_collision_activation)
+        else:
+            pos_w = float(self._move_pos_w)
+            ori_w = float(self._move_ori_w)
+            scene_w = float(self._move_scene_w)
+            act = float(self._move_act)
+        for w in self._pose_w_live:
+            flat = w.view(-1)
+            flat[0] = pos_w
+            if flat.numel() > 1:
+                flat[1] = ori_w
+        self._fill_tensors(self._scene_w_live, scene_w)
+        self._fill_tensors(self._scene_act_live, act)
+        if mode != self._weight_mode_applied:
+            self._set_tool_pose_mode(hold=hold)
+            self._weight_mode_applied = mode
+            label = "零空间保持" if hold else "移动"
+            print(
+                f"MPC 权重切到{label}  pos={pos_w:g}  ori={ori_w:g}  "
+                f"scene={scene_w:g}  act={act*100:.0f}cm"
+            )
+
+    def _tcp_goal_error_m(self) -> float | None:
+        if self.mpc is None or self.current_js is None or self.goal_pos_b is None:
+            return None
+        poses = self.mpc.compute_kinematics(self.current_js).tool_poses
+        tcp = poses.position.reshape(-1, 3)[0].detach().cpu().numpy().astype(np.float64)
+        return float(np.linalg.norm(tcp - np.asarray(self.goal_pos_b, dtype=np.float64)))
+
+    @staticmethod
+    def _disable_sweep(rollout_configs) -> None:
+        """关闭环境碰撞的扫掠与速度度量，只按各预测时刻的位置算碰撞。"""
+        for cfg in rollout_configs:
+            if cfg.constraint_cfg is None:
+                continue
+            scene = cfg.constraint_cfg.scene_collision_cfg
+            if scene is None:
+                continue
+            scene.use_sweep = False
+            scene.use_sweep_kernel = False
+            scene.use_speed_metric = False
 
     def _make_js(self, q, velocity=None, acceleration=None):
         from curobo.types import JointState
@@ -370,6 +563,7 @@ class GlobalFirstController:
             self.current_js.velocity.zero_()
         self.servo.reset(self.current_js)
         assert self.goal_pos_b is not None and self.goal_quat_b is not None
+        self._apply_mpc_weights(hold=bool(self._hold_weights))
         ok = self.set_mpc_goal(self.goal_pos_b, self.goal_quat_b, use_graph_seed=True)
         self.mode = "mpc"
         self.mpc_horizon_q = None
@@ -425,6 +619,9 @@ class GlobalFirstController:
         self.goal_quat_b = np.asarray(quat_b, dtype=np.float64).reshape(4)
         self.replan_count = 0
         self.global_fail_streak = 0
+        self.allow_global_retry = True
+        self._hold_weights = False
+        self._apply_mpc_weights(hold=False)
         self.mpc_horizon_q = None
         self._step_i = 0
         self._traj_acc = 0.0
@@ -457,6 +654,43 @@ class GlobalFirstController:
         stats.global_fail_streak = self.global_fail_streak
         stats.detail = f"{last_detail} | fallback MPC seed={'ok' if ok_mpc else 'fail'}"
         return bool(ok_mpc), stats
+
+    def start_mpc(
+        self, q: np.ndarray, pos_b, quat_b, scene_cuboids: list
+    ) -> tuple[bool, GFStats]:
+        """跳过全局规划，直接用 MPC 走向目标（紧急避障后回 home 用）。"""
+        self.ensure_loaded(q)
+        stats = GFStats()
+        t0 = time.time()
+        self.update_scene(scene_cuboids, reset_graph=True)
+        stats.scene_ms = (time.time() - t0) * 1000.0
+        self.goal_pos_b = np.asarray(pos_b, dtype=np.float64).reshape(3)
+        self.goal_quat_b = np.asarray(quat_b, dtype=np.float64).reshape(4)
+        self.replan_count = 0
+        self.global_fail_streak = 0
+        self.global_traj = None
+        self._block_streak = 0
+        self._hold_weights = False
+        self._apply_mpc_weights(hold=False)
+        ok = self._enter_mpc(np.asarray(q, dtype=np.float32).reshape(-1), "直接 MPC")
+        stats.mode = self.mode
+        stats.detail = f"direct MPC seed={'ok' if ok else 'fail'}"
+        return bool(ok), stats
+
+    def hold_mpc(self, q: np.ndarray, pos_b, quat_b, scene_cuboids: list) -> bool:
+        """到达目标附近后切到 MPC 并一直保持：不再回试全局规划。"""
+        self.ensure_loaded(q)
+        self.update_scene(scene_cuboids)
+        self.goal_pos_b = np.asarray(pos_b, dtype=np.float64).reshape(3)
+        self.goal_quat_b = np.asarray(quat_b, dtype=np.float64).reshape(4)
+        self.global_traj = None
+        self._block_streak = 0
+        self.allow_global_retry = False
+        self._hold_weights = True
+        self._apply_mpc_weights(hold=True)
+        return self._enter_mpc(
+            np.asarray(q, dtype=np.float32).reshape(-1), "接近目标，保持 MPC"
+        )
 
     def _nearest_global_index(self) -> int | None:
         if self.global_traj is None or self.current_js is None:
@@ -569,6 +803,12 @@ class GlobalFirstController:
         if self.current_js is not None and self.current_js.velocity is not None:
             vel = self.current_js.velocity
         self.current_js = self._make_js(q_meas, velocity=vel)
+        self._apply_mpc_weights(hold=bool(self._hold_weights))
+        err_m = None
+        try:
+            err_m = self._tcp_goal_error_m()
+        except Exception:  # noqa: BLE001
+            err_m = None
 
         t0 = time.time()
         result = self.mpc.optimize_action_sequence(self.current_js)
@@ -622,6 +862,15 @@ class GlobalFirstController:
             stats.detail = f"soft_skip dq={planned_dq:.3f}"
             return q_meas, stats
 
+        scale = float(self.mpc_speed_scale)
+        if scale < 1.0:
+            q_half = q_meas.astype(np.float64) + scale * (
+                q_cmd_raw - q_meas.astype(np.float64)
+            )
+            vel_half = None if vel_t is None else vel_t * scale
+            acc_half = None if acc_t is None else acc_t * scale
+            cmd = self._make_js(q_half, velocity=vel_half, acceleration=acc_half)
+
         if bool(self.direct_cmd):
             self.current_js = cmd
             if self.current_js.velocity is not None:
@@ -635,7 +884,18 @@ class GlobalFirstController:
         q_cmd = (
             self.current_js.position.detach().cpu().numpy().reshape(-1).astype(np.float32)
         )
-        stats.detail = f"mpc_ok H={h} idx={idx} dq={planned_dq:.4f}"
+        if self._hold_weights:
+            base = self._move_pos_w / max(float(self.pose_position_scale), 1e-8)
+            pos_w = base * float(self.hold_pose_scale)
+            mode = "hold"
+        else:
+            pos_w = self._move_pos_w
+            mode = "move"
+        err_txt = "" if err_m is None else f" tcp={err_m*1000:.1f}mm"
+        stats.detail = (
+            f"mpc_ok H={h} idx={idx} dq={planned_dq:.4f} speed×{scale:g}"
+            f" w={mode} pos_w={pos_w:g}{err_txt}"
+        )
         return q_cmd, stats
 
     def step(
@@ -758,7 +1018,11 @@ class GlobalFirstController:
 
         # MPC 模式（含刚从 global 切过来）
         retry_every = max(1, int(self.global_retry_every))
-        if self._step_i > 0 and (self._step_i % retry_every == 0):
+        if (
+            self.allow_global_retry
+            and self._step_i > 0
+            and (self._step_i % retry_every == 0)
+        ):
             print(
                 f"MPC 中尝试全局规划（每 {retry_every} 拍）…"
             )

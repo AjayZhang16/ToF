@@ -1,4 +1,4 @@
-"""场景3 布局预设（可与 nullspace_MPC 同桌对照）。"""
+"""场景4 布局预设（可与 nullspace_MPC 同桌对照）。"""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ SCENE3_TCP_WORLD = (0.624, -0.285, 1.391)
 SCENE3_TCP_QUAT_WXYZ = (0.4668, 0.4668, 0.5311, 0.5311)
 
 NULLSPACE_CUSTOM_PRESETS: dict[str, dict] = {
-    "场景3": {
+    "场景4": {
         "obstacles": {
             # 小蓝方在原粉墙位（粉墙本身已停远处）
             "table_obs_blue": TABLE_OBS_BLUE_HOME,

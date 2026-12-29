@@ -1,4 +1,4 @@
-"""场景2：MPC 任务冗余驻点避障。
+"""场景3：MPC 任务冗余驻点避障。
 
 主任务：只钉 TCP 的 XYZ（姿态自由，ToolPoseCriteria.track_position）；
 次任务：scene_collision / self_collision 在同一优化里推开身体。

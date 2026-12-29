@@ -35,12 +35,22 @@ _REGISTRY: dict[str, tuple[str, str, DemoInfo]] = {
             entry="demos.motion_replan.run:main",
         ),
     ),
+    "emergency_stop": (
+        "demos.emergency_stop.run",
+        "main",
+        DemoInfo(
+            id="emergency_stop",
+            title="场景2 · 紧急避障",
+            description="桌子+水杯；MotionPlanner 抓取途中突然出现障碍，刹停后用 MPC 回 home。",
+            entry="demos.emergency_stop.run:main",
+        ),
+    ),
     "nullspace_mpc": (
         "demos.nullspace_MPC.run",
         "main",
         DemoInfo(
             id="nullspace_mpc",
-            title="场景2 · nullspace_MPC",
+            title="场景3 · nullspace_MPC",
             description="MPC 钉 XYZ + scene_collision 任务冗余避障。",
             entry="demos.nullspace_MPC.run:main",
         ),
@@ -50,7 +60,7 @@ _REGISTRY: dict[str, tuple[str, str, DemoInfo]] = {
         "main",
         DemoInfo(
             id="nullspace_custom",
-            title="场景3 · nullspace_custom",
+            title="场景4 · nullspace_custom",
             description="自写零空间：钉 XYZ + (I-J⁺J) 避障；算法待接入。",
             entry="demos.nullspace_custom.run:main",
         ),

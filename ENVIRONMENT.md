@@ -62,6 +62,7 @@ python sensors/test/live_tof.py --obstacles
 | `cuRobo/apps/live_shell/main.py` | Demo 分发壳（`--demo grasp` / `motion_replan` / `nullspace_mpc` / `nullspace_custom`） |
 | `cuRobo/demos/grasp/` | 场景1：全局轨迹优先，失败切 MPC |
 | `cuRobo/demos/motion_replan/` | 场景1：全局规划全轨迹，受阻后同目标多次重试 |
+| `cuRobo/demos/emergency_stop/` | 场景2：抓取途中突然出现障碍，刹停后 MPC 回 home |
 | `cuRobo/apps/live_global_first/main.py` | 兼容入口 → grasp |
 | `cuRobo/apps/live_hybrid_mpc/main.py` | MotionPlanner 指路 + MPC 跟踪 |
 | `cuRobo/apps/live_motion_replan/main.py` | 全轨迹开环 + 受阻重规划 |
@@ -80,7 +81,7 @@ fiveages_w2_mujoco/
 ├── sensors/                # ToF
 ├── cuRobo/
 │   ├── apps/               # live_shell 等入口
-│   ├── demos/              # 场景+算法（grasp / motion_replan / nullspace_MPC / nullspace_custom）
+│   ├── demos/              # 场景+算法（grasp / motion_replan / emergency_stop / nullspace_MPC / nullspace_custom）
 │   ├── lib/
 │   ├── robot/              # 右臂 yml/urdf
 │   └── requirements.txt

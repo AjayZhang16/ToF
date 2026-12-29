@@ -1,4 +1,4 @@
-# 场景2 · nullspace_MPC（MPC 任务冗余避障）
+# 场景3 · nullspace_MPC（MPC 任务冗余避障）
 
 主任务：默认只钉 TCP 的 **XYZ**（`ToolPoseCriteria.track_position`），可勾选「固定末端姿态」同时跟踪朝向。  
 次任务：`scene_collision` / `self_collision` 在同一条 MPC 优化里推开身体。
@@ -24,7 +24,7 @@ cd ~/Desktop/fiveages_w2_mujoco
 python cuRobo/apps/live_shell/main.py --scene table --obs-repr cluster
 ```
 
-Viser 里切到 **场景2 · nullspace_MPC**。切入后布局与场景3相同：桌子/粉墙停泊，蓝方在粉墙位，预设「场景3」IK 到 `(0.624, -0.285, 1.391)`。  
+Viser 里切到 **场景3 · nullspace_MPC**。切入后布局与场景4相同：桌子/粉墙停泊，蓝方在粉墙位，预设「场景3」IK 到 `(0.624, -0.285, 1.391)`。  
 首次开始会加载 MPC。若 CUDA Graph 捕获失败，会自动关闭 Graph 并重建求解器后重试。临时关闭可用 `--no-cuda-graph`。
 
 ## 查看求解代价
@@ -40,10 +40,10 @@ Viser 里切到 **场景2 · nullspace_MPC**。切入后布局与场景3相同�
 | 开始 / 停止 | 启停 MPC 驻点 |
 | 固定末端姿态 | 关=只钉 XYZ（默认）；开=位置+姿态一起钉 |
 | 每批刷新末端目标 | 关=锁定启动 TCP；开=使用每批预测起点的 TCP |
-| 预设「场景3」 | 与场景3同布局（蓝方 + TCP） |
+| 预设「场景3」 | 与场景4同布局（蓝方 + TCP） |
 
 ## 文件
 
 - `controller.py` — `MpcNullspaceAlgorithm` + `NullspaceHoldController`
 - `session.py` — live_shell 插件
-- `presets.py` — 「场景2」布局
+- `presets.py` — 「场景3」布局

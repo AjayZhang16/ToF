@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Demo「nullspace / 场景2」框架：驻点避障 UI + 占位控制器（算法待接入）。
+"""Demo「nullspace_MPC / 场景3」框架：驻点避障 UI + 占位控制器（算法待接入）。
 
 用法::
 
@@ -167,14 +167,14 @@ class MujocoSceneObstacleViz:
 
 def parse_args():
     p = argparse.ArgumentParser(
-        description="场景2框架：驻点/零空间避障（算法占位）"
+        description="场景3框架：驻点/零空间避障（算法占位）"
     )
     p.add_argument("--xml", type=Path, default=DEFAULT_XML)
     p.add_argument(
         "--scene",
         choices=("none", "obstacles", "table"),
         default="table",
-        help="附加场景（场景2默认 table）",
+        help="附加场景（场景3默认 table）",
     )
     p.add_argument("--obstacles", action="store_true")
     p.add_argument("--physics", action=argparse.BooleanOptionalAction, default=None)
@@ -263,14 +263,14 @@ def main() -> int:
 
     # —— 与场景1不同的 UI：无全局开始 / 往返抓取 / 目标 gizmo / 抓取 ——
     status = server.gui.add_markdown(
-        "**场景2 · 零空间驻点避障（框架）**\n"
+        "**场景3 · 零空间驻点避障（框架）**\n"
         "算法未接入：开始后关节保持，仅跑通启停与场景加载。"
     )
     show_mj = server.gui.add_checkbox("显示 MuJoCo 场景物体", initial_value=True)
     show_table_obs = server.gui.add_checkbox(
         "显示桌面障碍 gizmo", initial_value=(scene_mode == "table")
     )
-    with server.gui.add_folder("场景2 预设"):
+    with server.gui.add_folder("场景3 预设"):
         preset_btns = {
             name: server.gui.add_button(name) for name in NULLSPACE_SCENE_PRESETS
         }
@@ -354,7 +354,7 @@ def main() -> int:
         f"Nullspace demo 框架  scene={scene_mode}  physics={'ON' if use_physics else 'OFF'}  "
         f"Viser=http://localhost:{int(args.port)}"
     )
-    print("提示：点「场景2」加载预设，再点「开始：驻点避障（占位）」。")
+    print("提示：点「场景3」加载预设，再点「开始：驻点避障（占位）」。")
 
     try:
         while True:

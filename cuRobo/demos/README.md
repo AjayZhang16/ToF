@@ -6,8 +6,9 @@
 |----|------|--------|
 | `grasp` | `grasp/` | 场景1：桌子抓取，全局规划优先，失败回退 MPC |
 | `motion_replan` | `motion_replan/` | 场景1：全局规划全轨迹，受阻后同目标多次重试 |
-| `nullspace_mpc` | `nullspace_MPC/` | 场景2：MPC 钉末端，用碰撞软代价做冗余避障 |
-| `nullspace_custom` | `nullspace_custom/` | 场景3：自写雅可比零空间，固定末端后绕障 |
+| `emergency_stop` | `emergency_stop/` | 场景2：MotionPlanner 抓取途中突然出现障碍，刹停后用 MPC 避障回 home |
+| `nullspace_mpc` | `nullspace_MPC/` | 场景3：MPC 钉末端，用碰撞软代价做冗余避障 |
+| `nullspace_custom` | `nullspace_custom/` | 场景4：自写雅可比零空间，固定末端后绕障 |
 
 ## 运行
 
@@ -18,11 +19,11 @@ cd ~/Desktop/fiveages_w2_mujoco
 python cuRobo/apps/live_shell/main.py --scene table --obs-repr cluster
 ```
 
-Viser「当前 Demo」下拉切换。`--demo grasp|motion_replan|nullspace_mpc|nullspace_custom` 只决定初始项（旧名 `nullspace` 映射到 MPC）。
+Viser「当前 Demo」下拉切换。`--demo grasp|motion_replan|emergency_stop|nullspace_mpc|nullspace_custom` 只决定初始项（旧名 `nullspace` 映射到 MPC）。
 
-四个 Demo 都走同一条感知链路：右臂 VL53L5CX 点云 → 过滤本体 / 手 / 杯子附近点 → 体素或聚类 Cuboid → 送进规划场景。机身 collision 默认也会收成基座系 Cuboid，让右臂能躲肚子和左臂。
+五个 Demo 都走同一条感知链路：右臂 VL53L5CX 点云 → 过滤本体 / 手 / 杯子附近点 → 体素或聚类 Cuboid → 送进规划场景。机身 collision 默认也会收成基座系 Cuboid，让右臂能躲肚子和左臂。
 
-`live_shell` 主循环是锁步的：每个 `--opt-dt` 周期让当前 Demo 规划并执行 **一步** 运动。ToF 按 `--sensor-hz`（默认 15 Hz）出帧；只有新帧到达时才重新读取点云并重建障碍，中间拍沿用上一帧。路径检查仍每拍做。场景2 在锁步下等本批 MPC 算完后只下发第一步，不再预取下一批。
+`live_shell` 主循环是锁步的：每个 `--opt-dt` 周期让当前 Demo 规划并执行 **一步** 运动。ToF 按 `--sensor-hz`（默认 15 Hz）出帧；只有新帧到达时才重新读取点云并重建障碍，中间拍沿用上一帧。路径检查仍每拍做。场景3 在锁步下等本批 MPC 算完后只下发第一步，不再预取下一批。
 
 ## 约定
 
@@ -50,6 +51,7 @@ Viser「当前 Demo」下拉切换。`--demo grasp|motion_replan|nullspace_mpc|n
 2. 执行中检查剩余轨迹是否被当前障碍挡住；确认受阻后从实际关节状态重规划。碰撞检查按实测关节看剩余段，跟点仍按指令索引往前走。重规划优先线性种子 TrajOpt，并要求新轨迹贴近原剩余路径、不明显远离目标；不满足则保留旧轨迹。
 3. 全局规划连续失败达到阈值（默认 3 次）后切到 MPC，继续往同一目标走。
 4. MPC 运行中周期性再试全局；一旦成功，切回沿全局轨迹执行。
+5. 「确认：开始」：TCP 距目标小于 3 cm 时切到 MPC 并一直求解，不再回试全局，也不因到达而停止。只有点「停止算法」才结束。「往返抓取」仍按 `reach_tol` 判定到达后停下抓取。
 
 障碍来自 ToF Cuboid 和机身场景，不是写死的桌子网格。规划失败或受阻时，MPC 做局部避障跟踪。
 
@@ -60,12 +62,12 @@ Viser「当前 Demo」下拉切换。`--demo grasp|motion_replan|nullspace_mpc|n
 - 右手开合、抓紧 / 松开、重置杯子
 - 显示 / 隐藏规划轨迹：全局模式画 MotionPlanner 剩余路径，MPC 模式画完整预测 horizon
 - 加载障碍预设「场景1」
-- 停止当前运动
+- 「停止算法」：唯一会结束「确认：开始」运动的按钮
 - 公共壳里还可看点云、拖桌面障碍、录制 MuJoCo
 
 ### 文件
 
-- `controller.py` — 全局优先 + MPC 回退
+- `controller.py` — 全局优先 + MPC 回退；`hold_mpc` 用于目标附近持续保持
 - `session.py` — live_shell 插件
 - `run.py` — 可独立启动的完整抓取循环
 
@@ -107,14 +109,49 @@ Viser「当前 Demo」下拉切换。`--demo grasp|motion_replan|nullspace_mpc|n
 
 ---
 
-## 场景2 · `nullspace_mpc`（MPC 驻点避障）
+## 场景2 · `emergency_stop`（紧急避障）
+
+目录：`emergency_stop/`
+
+### 场景
+
+模拟机械臂正常抓取时，前方突然出现障碍。桌子、杯槽、杯子保持原位；粉墙 `table_obs_left` 和蓝障 `table_obs_blue` 先停到远处。起点、杯子、目标直接取自场景1 的预设，方便对照。
+
+### 算法
+
+1. **接近**：MotionPlanner 规划到目标的全局轨迹并开环跟踪。这一段是纯全局，不重规划，也不切 MPC。
+2. **发现**：每拍把最新 ToF 障碍灌进规划器，检查剩余轨迹的碰撞代价。连续 `replan_confirm_checks`（默认 2）次超过 `replan_cost_threshold`（默认 0.03）才算被挡住，抑制 ToF 毛刺。
+3. **刹停**：关节空间受控减速（`--stop-steps` / `--stop-decay`），停住 0.8 s。
+4. **回 home**：跳过全局规划，直接用 MPC 把末端送回出发时的位姿，途中避开障碍。该段关闭周期性回试全局（`allow_global_retry=False`）。回到 2 cm 内算完成，25 s 未到则超时停下。
+
+没有障碍时：走到目标 → 停 1 s → 抓紧 → 同样用 MPC 回 home。
+
+「突然出现」的障碍是小蓝障。默认走完轨迹 30% 时，在剩余路径前方 25 cm 处自动放下；也可点「立即在路径前方放障碍」，或直接在 Viser 里拖蓝障。ToF 先要看到它，才会触发刹停。
+
+### 功能
+
+- 预设「场景2」：加载起点、杯子位置和目标，并停泊粉墙与蓝障
+- 「开始」：抓取 → 遇障停 → MPC 回 home
+- 「立即在路径前方放障碍」「撤走障碍」「停止」
+- 「走到 30% 时自动出现障碍」开关
+
+### 文件
+
+- `session.py` — live_shell 插件，含阶段状态机
+- `geometry.py` — 路径前方取点、受阻连续确认（纯函数，有单测）
+- `presets.py` — 场景布局、障碍出现距离
+- `run.py` — 兼容入口
+
+---
+
+## 场景3 · `nullspace_mpc`（MPC 驻点避障）
 
 目录：`nullspace_MPC/`  
 更细的权重、四步缓存和代价日志见 [`nullspace_MPC/README.md`](nullspace_MPC/README.md)。
 
 ### 场景
 
-与场景3相同，方便对照算法：桌子、杯槽、杯子、粉墙停泊到远处；原粉墙位放小正方蓝障 `table_obs_blue`（半边 6 cm）。  
+与场景4相同，方便对照算法：桌子、杯槽、杯子、粉墙停泊到远处；原粉墙位放小正方蓝障 `table_obs_blue`（半边 6 cm）。  
 预设「场景3」把末端放到 `(0.624, -0.285, 1.391)`。开始后锁住该 TCP，拖蓝障靠近手臂，观察冗余避障。
 
 ### 算法
@@ -142,19 +179,19 @@ Viser「当前 Demo」下拉切换。`--demo grasp|motion_replan|nullspace_mpc|n
 
 - `controller.py` — `MpcNullspaceAlgorithm` + `NullspaceHoldController`
 - `session.py` — live_shell 插件
-- `presets.py` — 与场景3同布局
+- `presets.py` — 与场景4同布局
 
 ---
 
-## 场景3 · `nullspace_custom`（自写零空间避障）
+## 场景4 · `nullspace_custom`（自写零空间避障）
 
 目录：`nullspace_custom/`  
 补充说明见 [`nullspace_custom/README.md`](nullspace_custom/README.md)。
 
 ### 场景
 
-与场景2相同：桌子 / 杯子 / 粉墙停泊，蓝方在粉墙原位。  
-预设「场景3」把末端 IK 到 `(0.624, -0.285, 1.391)`，目标坐标系也落在同一点。可拖 gizmo 微调臂位，再点「臂 → 目标坐标系（IK）」对齐。
+与场景3相同：桌子 / 杯子 / 粉墙停泊，蓝方在粉墙原位。  
+预设「场景4」把末端 IK 到 `(0.624, -0.285, 1.391)`，目标坐标系也落在同一点。可拖 gizmo 微调臂位，再点「臂 → 目标坐标系（IK）」对齐。
 
 ### 算法
 
@@ -173,13 +210,13 @@ Viser「当前 Demo」下拉切换。`--demo grasp|motion_replan|nullspace_mpc|n
 - 「固定末端姿态」：默认关，只固定位置；运行中可切换。中途勾选会回到本次启动时的朝向，不重设位置目标
 - 「臂 → 目标坐标系（IK）」
 - 显示 TCP 目标坐标系
-- 预设「场景3」
+- 预设「场景4」
 
 ### 文件
 
 - `controller.py` — 差分 IK 零空间
 - `session.py` — live_shell 插件、停泊 / 还原桌子
-- `presets.py` — 场景3 初值
+- `presets.py` — 场景4 初值
 
 ---
 
@@ -193,11 +230,11 @@ Viser「当前 Demo」下拉切换。`--demo grasp|motion_replan|nullspace_mpc|n
 | 回退 | MPC 局部跟踪，并可再切回全局 | 无 MPC，只重试全局 |
 | 失败 | 启动失败也可进 MPC | 规划失败或重试用尽则停 |
 
-## 场景2 与场景3
+## 场景3 与场景4
 
 两者场景布局和「钉住末端再躲蓝障」的任务相同，算法不同：
 
-| | 场景2 `nullspace_mpc` | 场景3 `nullspace_custom` |
+| | 场景3 `nullspace_mpc` | 场景4 `nullspace_custom` |
 |--|----------------------|--------------------------|
 | 方法 | MPC 软代价优化 | 自写雅可比零空间投影 |
 | 末端 | 位置跟踪，可选姿态；执行前按硬阈值筛轨迹 | 位置主任务，可选六维位姿主任务 |
@@ -208,11 +245,11 @@ Viser「当前 Demo」下拉切换。`--demo grasp|motion_replan|nullspace_mpc|n
 
 ## 调参
 
-日常启动用 `live_shell` 默认值即可。需要改时，在启动命令后追加 CLI 参数；场景3 的算法增益目前写在 `nullspace_custom/controller.py`，没有对应命令行开关。
+日常启动用 `live_shell` 默认值即可。需要改时，在启动命令后追加 CLI 参数；场景4 的算法增益目前写在 `nullspace_custom/controller.py`，没有对应命令行开关。
 
 ### 公共：ToF 障碍与机身场景
 
-这些参数四个 Demo 共用，决定「规划器看见什么」。障碍太碎、太大或漏检，后面的规划 / 避障都会跟着变。
+这些参数五个 Demo 共用，决定「规划器看见什么」。障碍太碎、太大或漏检，后面的规划 / 避障都会跟着变。
 
 | 参数 | 本项目 | 说明 |
 |------|--------|------|
@@ -224,7 +261,7 @@ Viser「当前 Demo」下拉切换。`--demo grasp|motion_replan|nullspace_mpc|n
 | `--obs-confirm-frames` / `--obs-lose-frames` | `3` / `5` | 障碍出现要连续确认几帧，消失要连续丢失几帧。确认越大越稳、反应越慢；丢失越大障碍残留越久。 |
 | `--robot-filter-margin` | `0.03` m | 丢掉打在本体附近的点。太小会把胳膊当障碍；太大可能滤掉贴臂的真实障碍。 |
 | `--hand-filter-radius` | `0.06` m | 忽略手 / TCP 附近假障碍。只清小块；粉墙、蓝障这类大块会留下。调到 `0.15` 时，靠近末端的真实障碍也会被删掉，MPC 会像没看见障碍。 |
-| `--cup-filter-radius` | `0.10` m | 忽略杯子附近点。场景1抓取需要；场景2/3 杯子离持位 TCP 较远，影响较小。 |
+| `--cup-filter-radius` | `0.10` m | 忽略杯子附近点。场景1抓取需要；场景3/4 杯子离持位 TCP 较远，影响较小。 |
 | `--body-scene` | 默认开 | 把机身 collision 收成 Cuboid 送进规划。关掉后右臂可能捅肚子或碰左臂。 |
 | `--body-scene-inflate` | `0.01` m | 机身 Cuboid 外扩。调大更保守，也可能让起点附近更挤。 |
 | `--max-cuboids` | `96` | 规划 cache 上限（再加机身块数）。障碍过多会灌不进去。 |
@@ -248,11 +285,11 @@ Viser「当前 Demo」下拉切换。`--demo grasp|motion_replan|nullspace_mpc|n
 | `--replan-reverse-slack` | `0.06` m | 重规划允许 TCP 相对目标暂时变远的上限。调大允许更多回撤绕障；调小更不容易突然反向。 |
 | `--soft-dq` | `0.35` rad | MPC 单步关节增量过大时的软复位阈值。调小更不容易猛甩，也可能跟不上。 |
 | `--soft-cooldown-s` | `0.6` s | 两次软复位的冷却。 |
-| `--pose-weight-factor` | `0.15` | MPC 非终端位姿权重相对终端的比例。调大整段 horizon 更盯末端；调小更允许中途偏一点去躲障。场景1回退 MPC 用这个值。 |
-| `--reach-tol` | 抓取默认 `0.01` m | 判定到达目标的 TCP 误差。 |
+| MPC 权重 | 两套 | 移动段用场景1 原权重：位置 `5000`，姿态 `8000`，环境碰撞 `10000`，激活 `3 cm`。进入终点保持后换成零空间勾选姿态锁定时的权重：位置 `200000`，姿态 `8000`，环境碰撞 `1000`，激活 `8 cm`。`--pose-weight-factor` 不再作用于场景1。 |
+| `--reach-tol` | 抓取默认 `0.01` m | 只用于「往返抓取」的到达判定。「确认：开始」改用 3 cm 切 MPC 保持，不受此参数影响。 |
 | `--check-stride` / `--check-max-pts` | `4` / `48` | 轨迹碰撞检查的采样步长和点数。更密更安全，更耗时。 |
 
-场景1 的 MotionPlanner / MPC 碰撞激活都用 `plan_collision_activation`（3 cm），和场景2 的 8 cm 不是同一套。
+场景1 的 MotionPlanner 碰撞激活仍用 `plan_collision_activation`（3 cm）。移动段 MPC 碰撞激活是 3 cm，并关闭扫掠碰撞代价。MPC 每拍只执行求解关节位移的 0.8 倍，运动速度约为原来的八成。「确认：开始」进入终点 3 cm 并切到保持 MPC 后，权重换成零空间姿态锁定套，直到点「停止算法」。
 
 ### 场景1 · `motion_replan`
 
@@ -270,7 +307,21 @@ Viser「当前 Demo」下拉切换。`--demo grasp|motion_replan|nullspace_mpc|n
 
 该 Demo 的碰撞检查沿用 `ReplanController.remaining_collides`（代价 `> 1e-4` 即视为受阻），不用 `grasp` 的 `--replan-cost-threshold` / 连续确认 / 冷却。重规划约束与 `grasp` 相同。
 
-### 场景2 · `nullspace_mpc`
+### 场景2 · `emergency_stop`
+
+规划、MPC 和刹停参数沿用 `grasp` / `motion_replan` 的 CLI，改完需要重新进 Demo 才生效。
+
+| 参数 / 常量 | 默认 | 作用 |
+|-------------|------|------|
+| `--replan-cost-threshold` | `0.03` | 剩余轨迹碰撞代价超过它才算被挡。调小更敏感，ToF 毛刺也更容易误触发刹停。 |
+| `--replan-confirm-checks` | `2` | 连续几次超阈值才刹停。 |
+| `--stop-steps` / `--stop-decay` | `16` / `0.72` | 受控刹停的步数与每步速度衰减。衰减越小停得越急。 |
+| `--plan-collision-activation` | `0.03` m | 全局规划和 MPC 回 home 的碰撞激活距离。 |
+| `SUDDEN_OBS_AHEAD_M` | `0.25` m | 障碍放在剩余路径前方多远（`presets.py`）。需落在 ToF 能测到的范围内（`--max-obstacle-range` 默认 0.40 m）。 |
+| `SUDDEN_OBS_AUTO_FRAC` | `0.30` | 自动出现障碍时已走完的轨迹比例（`presets.py`）。 |
+| `HOLD_S` / `HOME_REACH_TOL` | `0.8` s / `0.02` m | 刹停后停住时间；MPC 回 home 的到位阈值（`session.py`）。 |
+
+### 场景3 · `nullspace_mpc`
 
 末端跟踪和碰撞权重在算法里写死，`live_shell` 不会把场景1 的 `--pose-weight-factor 0.15` 传进来。可从命令行改的主要是步长、筛选阈值和日志。
 
@@ -291,9 +342,9 @@ Viser「当前 Demo」下拉切换。`--demo grasp|motion_replan|nullspace_mpc|n
 
 帧间硬检查的激活距离固定为 `0`，只看是否新增穿透，和上面 8 cm 软代价分开。
 
-### 场景3 · `nullspace_custom`
+### 场景4 · `nullspace_custom`
 
-参数在 `CustomNullspaceAlgorithm` 默认值里。`live_shell` 里 `CustomNullspaceAlgorithm()` 不读 CLI。要改就改 `controller.py` 后重新进场景3。
+参数在 `CustomNullspaceAlgorithm` 默认值里。`live_shell` 里 `CustomNullspaceAlgorithm()` 不读 CLI。要改就改 `controller.py` 后重新进场景4。
 
 | 参数 | 本项目 | 说明 |
 |------|--------|------|
@@ -301,7 +352,7 @@ Viser「当前 Demo」下拉切换。`--demo grasp|motion_replan|nullspace_mpc|n
 | `kp_pos` | `4.0` | 位置主任务增益：`ẋ = kp_pos * (p_hold - p_now)`。调大末端回拉更快，也可能和避障抢关节速度；调小末端更容易被推开。 |
 | `kp_rot` | `4.0` | 固定姿态时的姿态回拉增益。只在勾选「固定末端姿态」后生效。 |
 | `damp` | `1e-3` | 阻尼伪逆。调大数值更稳、跟踪略钝；接近奇异时更需要阻尼。固定姿态时，零空间投影改用无阻尼伪逆，避免推斥漏进位姿任务。 |
-| `activation` | `0.08` m | 间隙小于 8 cm 才开始推斥。与场景2 激活距离对齐，方便对照。调大更早绕开。 |
+| `activation` | `0.08` m | 间隙小于 8 cm 才开始推斥。与场景3 激活距离对齐，方便对照。调大更早绕开。 |
 | `avoid_gain` | `4.5` m/s | 推斥基础速度，再乘距离权重（越近越大）。调大躲得更快更猛；太大容易抖或把末端带跑。 |
 | `penetrate_boost` | `1.5` | 已经穿透时额外放大推力。调大更快脱离重叠。 |
 | `max_qdot_avoid` | `3.5` | 次任务关节速度范数上限。限制避障猛甩。 |
@@ -313,7 +364,7 @@ Viser「当前 Demo」下拉切换。`--demo grasp|motion_replan|nullspace_mpc|n
 
 - CLI 参数在启动 `live_shell` 时传入，例如：  
   `python cuRobo/apps/live_shell/main.py --scene table --obs-repr cluster --max-obstacle-range 0.55`
-- 场景2 的 `scene_collision_weight`、`pose_cost_scale`、`collision_activation` 目前在 session 里按算法默认值创建，改这些要动 `nullspace_MPC/controller.py` 或 `session.py`。
-- 场景3 增益只在 `nullspace_custom/controller.py`。
+- 场景3 的 `scene_collision_weight`、`pose_cost_scale`、`collision_activation` 目前在 session 里按算法默认值创建，改这些要动 `nullspace_MPC/controller.py` 或 `session.py`。
+- 场景4 增益只在 `nullspace_custom/controller.py`。
 - 先改感知（障碍是否进场景），再改算法权重。障碍没进来时，加大避障增益也躲不开。
 
